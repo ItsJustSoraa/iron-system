@@ -933,6 +933,102 @@ body{padding-bottom:100px}
 .mix b{font-size:14px;font-weight:700;line-height:1.2}.mix small{font-size:12px;color:#93b3d2}
 .mix[aria-pressed=true]{border-color:var(--hit);box-shadow:0 0 12px rgb(73 197 255 / .45),inset 0 0 0 1px var(--hit)}
 @media (max-width:380px){.mindex{grid-template-columns:repeat(2,minmax(0,1fr))}.mhead{grid-template-columns:1fr}.mzoom{max-width:220px;margin:0 auto}}
+
+/* ---------- nutrients ---------- */
+.nsum{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.nsum>div{border:1px solid rgb(90 190 255 / .3);background:rgb(6 20 44 / .55);padding:10px 12px;border-radius:2px}
+.nsum b{display:block;font:700 26px/1.1 var(--sys);color:#fff;font-variant-numeric:tabular-nums}
+.nsum small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.nsum .bad{border-color:rgb(255 77 94 / .55);background:rgb(255 77 94 / .07)}
+.nsum .bad b{color:#ffb3ba}
+.nrows{display:grid;gap:6px}
+.nr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;width:100%;padding:10px 12px;border:1px solid rgb(90 190 255 / .22);border-radius:2px;background:rgb(6 20 44 / .5);color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.nr:hover{border-color:rgb(120 210 255 / .65)}
+.nr:focus-visible{outline:2px solid var(--hit);outline-offset:2px}
+.nr .nn{font-weight:650;min-width:0}
+.nr>b{font:600 14px var(--sys);color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nr .abar{grid-column:1/-1;margin:6px 0 2px}
+.nr small{grid-column:1/-1;font-size:13px;color:var(--mute);line-height:1.35}
+.nr.ok small{color:var(--hit)}
+.nr.low small{color:#ffe3a1}
+.nr.low{border-color:rgb(255 208 74 / .35)}
+.nr.bad{border-color:rgb(255 77 94 / .6);background:rgb(255 77 94 / .06)}
+.nr.bad small{color:#ff9aa4}
+.nr.bad .abar i{background:linear-gradient(90deg,#c4271f,var(--red));box-shadow:0 0 8px rgb(255 77 94 / .7)}
+.fsplit{height:16px;margin:2px 0 0}
+.split i.fs-sat,.splitk i.fs-sat,.fexp i.fs-sat{background:#d4891f}
+.split i.fs-trans,.splitk i.fs-trans,.fexp i.fs-trans{background:#e8434d}
+.split i.fs-mono,.splitk i.fs-mono,.fexp i.fs-mono{background:#2c9fdc}
+.split i.fs-poly,.splitk i.fs-poly,.fexp i.fs-poly{background:#2bb37a}
+.split i.fs-oth,.splitk i.fs-oth{background:repeating-linear-gradient(135deg,#4a5d7a 0 3px,#2a3a55 3px 6px)}
+.fsplit+.splitk{margin-bottom:14px}
+.fexp{display:grid;grid-template-columns:14px minmax(0,1fr);gap:12px;margin:14px 0}
+.fexp>i{width:14px;height:14px;margin-top:4px}
+.fexp b{display:block;font-weight:700;color:#fff}
+.fexp p{margin:4px 0 0}
+.nhead{border:1px solid rgb(90 190 255 / .35);background:rgb(6 20 44 / .6);padding:12px 14px;margin:4px 0 14px;border-radius:2px}
+.nhead b{font:700 28px var(--sys);color:#fff;margin-right:8px;font-variant-numeric:tabular-nums}
+.nhead span{color:var(--mute)}
+.nhead small{display:block;margin-top:4px;color:var(--hit);font-size:14px}
+.nhead.bad{border-color:rgb(255 77 94 / .6)}
+.nhead.bad small{color:#ff9aa4}
+.nhead.low small{color:#ffe3a1}
+.nsrc{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px solid rgb(90 190 255 / .15)}
+.nsrc span{flex:1 1 auto;min-width:0}
+.nsrc b{flex:none;font:600 14px var(--sys);white-space:nowrap;font-variant-numeric:tabular-nums}
+.frow>span:first-child{min-width:0}
+.frow .fk{flex:none}
+.pex{display:block;flex-basis:100%;margin-top:6px;color:var(--mute);font-size:13px}
+.labmore{margin:12px 0 4px;border:1px solid rgb(90 190 255 / .25);padding:8px 12px;border-radius:2px}
+.labmore summary{cursor:pointer;font-weight:650;color:var(--hit)}
+.labmore .pform{margin-top:8px}
+.nlink{margin-top:12px}
+/* ---------- supplements ---------- */
+.scard{border:1px solid rgb(90 190 255 / .3);background:rgb(6 20 44 / .55);border-radius:2px;padding:12px 14px;margin:0 0 10px}
+.scard.done{border-color:rgb(73 197 255 / .55);box-shadow:inset 0 0 18px rgb(73 197 255 / .08)}
+.sch{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.sch b{display:block;font-weight:700;color:#fff;font-size:17px}
+.sch small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.stake{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;margin:12px 0 0;padding:8px 14px;border:1px solid rgb(255 208 74 / .55);background:rgb(255 208 74 / .06);color:#fff;font:600 16px var(--sys);letter-spacing:.04em;border-radius:2px;cursor:pointer;text-align:start}
+.stake i{display:grid;place-items:center;width:28px;height:28px;border:2px solid var(--gold);font-style:normal;font-weight:800;color:var(--gold);flex:none}
+.stake.on{border-color:var(--hit);background:rgb(73 197 255 / .12)}
+.stake.on i{background:var(--hit);border-color:var(--hit);color:#03101f;box-shadow:0 0 12px rgb(73 197 255 / .7)}
+.stake:focus-visible{outline:2px solid var(--hit);outline-offset:2px}
+.sdoses{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.stake.sm{width:52px;min-height:52px;margin:0;justify-content:center;padding:0}
+.stake.sm i{border:0;width:auto;height:auto;background:none;box-shadow:none;color:inherit}
+.stake.sm.on i{background:none;color:#03101f}
+.stake.sm.on{background:var(--hit);color:#03101f}
+.smeta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;font-size:13px;color:var(--mute)}
+.smeta b{color:var(--gold);font:700 15px var(--sys)}
+.shist{display:grid;grid-template-columns:repeat(14,10px);gap:3px}
+.shist i{display:block;width:10px;height:14px;border:1px solid rgb(90 190 255 / .35)}
+.shist i.all{background:var(--hit);border-color:var(--hit)}
+.shist i.half{background:linear-gradient(0deg,var(--hit) 50%,transparent 50%)}
+.shist i.none{background:rgb(255 77 94 / .18);border-color:rgb(255 77 94 / .45)}
+.shist i.pre{opacity:.25}
+.shist i.now{outline:1px solid #fff;outline-offset:1px}
+.ssat{margin-top:12px}
+.ssat>span:first-child{font-size:14px}
+.ssat b{color:#fff}
+.ssat small{display:block;margin-top:4px;color:var(--mute);font-size:13px}
+.sn{margin:8px 0 0!important;font-size:13px}
+.spre,.spick{display:flex;flex-wrap:wrap;gap:8px}
+.clines li{display:block;padding:8px 0;line-height:1.45}
+.schk{display:flex;flex-direction:row;align-items:center;gap:10px;margin:12px 0 0;font-weight:500;color:var(--ink)}
+.pform .schk{align-self:end;min-height:46px;margin:0;font-size:15px;color:var(--ink)}
+.schk input{width:20px;height:20px;min-height:20px;padding:0;flex:none;accent-color:var(--hit);-webkit-appearance:auto;appearance:auto}
+.sheet p.fl,dialog p.fl{margin:22px 0 8px}
+.salert{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 74px);z-index:60;width:min(92vw,420px);transform:translate(-50%,-20px);opacity:0;pointer-events:none;padding:14px 16px;border:1px solid rgb(255 208 74 / .8);background:linear-gradient(180deg,rgb(30 22 4 / .96),rgb(10 8 2 / .97));box-shadow:0 0 0 1px rgb(255 208 74 / .2),0 0 26px rgb(255 208 74 / .35);transition:opacity .25s,transform .25s var(--ease)}
+.salert.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.salert .sah{display:flex;align-items:center;gap:10px;font:700 14px var(--sys);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.salert .sah i{display:grid;place-items:center;width:24px;height:24px;border:1px solid var(--gold);font-style:normal}
+.salert p{margin:10px 0 12px;color:#fff3cf}
+.salert b{color:#fff}
+@media (prefers-reduced-motion:reduce){.salert{transition:none}}
+@media (max-width:380px){.shist{grid-template-columns:repeat(14,8px);gap:2px}.shist i{width:8px}}
+.seg2.hubseg button{padding:0;letter-spacing:0}
+@media (max-width:370px){.seg2.hubseg button{font-size:12.5px}}
 /* site: Home Screen safe areas and camera */
 body{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .rest{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
@@ -1919,7 +2015,7 @@ function setSettingSoon(patch) {
 function goLocal() {
   mode = 'local'
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist() } catch (e) {}
-  if (!dl) dl = { save: async ({ filename, data }) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' })); a.download = filename; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove() }, 1500) } }
+  if (!dl) dl = { save: async ({ filename, data }) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: /\.ics$/.test(filename) ? 'text/calendar' : 'application/json' })); a.download = filename; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove() }, 1500) } }
   loadCache()
   ver++; ready = true
   syncActive(false)
@@ -2699,12 +2795,7 @@ function unitsFor(src, id) {
     const u = g => ({ k: f.k * g / 100, p: f.p * g / 100, c: f.c * g / 100, f: f.f * g / 100, fib: f.fib * g / 100, na: f.na * g / 100, g })
     return { name: f.name, units: [...f.por.map(([l, g]) => ({ l, ...u(g) })), { l: '100 g', ...u(100) }, { l: 'oz', ...u(28.35) }, { l: 'g', ...u(1) }] }
   }
-  if (src === 'lib') {
-    const x = S.foods.get(id); if (!x) return null
-    const units = [{ l: x.serving || 'serving', k: x.serv.k, p: x.serv.p, c: x.serv.c, f: x.serv.f, fib: x.serv.fib, na: x.serv.na, g: x.grams || null }]
-    if (x.grams > 0) units.push({ l: 'g', k: x.serv.k / x.grams, p: x.serv.p / x.grams, c: x.serv.c / x.grams, f: x.serv.f / x.grams, fib: x.serv.fib != null ? x.serv.fib / x.grams : undefined, na: x.serv.na != null ? x.serv.na / x.grams : undefined, g: 1 })
-    return { name: x.name, brand: x.brand, units }
-  }
+  if (src === 'lib') { const x = S.foods.get(id); return x ? labUnits(x) : null }
   return null
 }
 async function openPortion(src, id, entryId, copy) {
@@ -2715,6 +2806,7 @@ async function openPortion(src, id, entryId, copy) {
   else {
     if (src === 'usda' && !FOODS) { sheet('<h2>Loading…</h2><p class="muted">Opening the food database.</p>'); await loadFoods() }
     info = unitsFor(src, id)
+    if (src === 'usda' && !MICRO) loadMicro().then(() => portionCalc())
     if (!info && e) info = { name: e.name, brand: e.brand, units: [{ l: e.unit, ...e.base }] }
   }
   if (!info) { toast('That food isn’t available anymore'); return }
@@ -2738,7 +2830,7 @@ function portionSheet(e, ui) {
 function portionCalc() {
   const o = $('pprev'); if (!o || !fp || !fp.units) return
   const u = fp.units[+($('punit') || {}).value || 0], q = num(($('pqty') || {}).value) || 0
-  o.innerHTML = `<b>${fmtK(u.k * q)}</b><span>cal</span><span>Protein ${r1(u.p * q)} g</span><span>Carbs ${r1(u.c * q)} g</span><span>Fat ${r1(u.f * q)} g</span>`
+  o.innerHTML = `<b>${fmtK(u.k * q)}</b><span>cal</span><span>Protein ${r1(u.p * q)} g</span><span>Carbs ${r1(u.c * q)} g</span><span>Fat ${r1(u.f * q)} g</span>${portionExtra(u, q)}`
   const b = $('paddb'); if (b && !fp.edit) b.textContent = 'Add to ' + mealName(fp.meal).toLowerCase()
 }
 function portionSave() {
@@ -2751,6 +2843,7 @@ function saveEntry(u, q) {
   const doc = { date: fp.date || today(), at: old ? old.at : Date.now(), meal: fp.meal, name: String(fp.name).slice(0, 120), src: fp.src, unit: String(u.l).slice(0, 60), qty: Math.round(q * 1000) / 1000, base: { k: u.k, p: u.p, c: u.c, f: u.f }, updated: Date.now() }
   if (u.fib != null && isFinite(u.fib)) doc.base.fib = u.fib
   if (u.na != null && isFinite(u.na)) doc.base.na = u.na
+  for (const k of NK) if (k !== 'fib' && k !== 'na' && typeof u[k] === 'number' && isFinite(u[k])) doc.base[k] = u[k]
   if (fp.ref != null && fp.ref !== '') doc.ref = String(fp.ref)
   if (fp.brand) doc.brand = String(fp.brand).slice(0, 60)
   if (u.g) doc.g = u.g
@@ -3017,19 +3110,21 @@ function openProduct(x) {
     <label for="xf">Fat (g)<input id="xf" inputmode="decimal" autocomplete="off" value="${v(x.serv && x.serv.f)}"></label>
     <label for="xfib">Fiber (g)<input id="xfib" inputmode="decimal" autocomplete="off" value="${v(x.serv && x.serv.fib)}"></label>
     <label for="xna">Sodium (mg)<input id="xna" inputmode="decimal" autocomplete="off" value="${v(x.serv && x.serv.na)}"></label>
+    ${labFields(x)}
   </div>
   ${x.barcode && x.how !== 'new' ? `<p class="muted">Barcode ${esc(x.barcode)}</p>` : ''}
   <div class="row end">${ex ? `<button class="btn danger" data-act="flibdel" data-id="${esc(ex.id)}">Delete</button><button class="btn go" data-act="xsave" data-v="0">Save</button>` : `<button class="btn" data-act="xsave" data-v="0">Save</button><button class="btn go" data-act="xsave" data-v="1">Save and add to ${mealName(fp.meal).toLowerCase()}</button>`}</div>`)
 }
 function productSave(andAdd) {
   const p = fp && fp.prod; if (!p) return
-  const g = id => (($(id) || {}).value || '').trim(), n = id => cleanN(num(g(id)))
+  const g = id => (($(id) || {}).value || '').trim(), n = id => g(id) === '' ? null : cleanN(num(g(id)))
   const name = g('xname'), k = n('xk')
   if (!name) { toast('Give the product a name'); return }
   if (k == null || k > 5000) { toast('Enter the calories per serving'); return }
   const doc = { name: name.slice(0, 100), serving: g('xserv').slice(0, 40) || 'serving', serv: { k, p: n('xp') || 0, c: n('xc') || 0, f: n('xf') || 0 }, updated: Date.now() }
   if (n('xfib') != null) doc.serv.fib = n('xfib')
   if (n('xna') != null) doc.serv.na = n('xna')
+  labRead(doc.serv, n)
   const gr = n('xg'); if (gr > 0) doc.grams = gr
   if (g('xbrand')) doc.brand = g('xbrand').slice(0, 60)
   if (p.barcode) doc.barcode = String(p.barcode)
@@ -3205,7 +3300,7 @@ function ringFx(m) {
 const IDEAS = [['Chicken, broilers or fryers, breast, meat only, cooked, roasted', 'Chicken breast'], ['Yogurt, Greek, plain, nonfat', 'Greek yogurt'], ['Egg, whole, cooked, hard-boiled', 'Hard-boiled eggs'], ['Fish, tuna, light, canned in water, drained solids', 'Canned tuna'], ['Cheese, cottage, lowfat, 2% milkfat', 'Cottage cheese'], ['Beans, black, mature seeds, cooked, boiled, without salt', 'Black beans']]
 let ideasWanted = false
 function vMissing(t, g) {
-  if (!g) return `<section class="win"><div class="bar"><span>What you’re missing</span></div><p class="muted" style="margin:0 0 12px">Set a calorie goal and this shows exactly how much protein, carbs, fat and fiber you still need today.</p><button class="btn go" data-act="fgoals">Set your goal</button></section>`
+  if (!g) return `<section class="win"><div class="bar"><span>What you’re missing</span></div><p class="muted" style="margin:0 0 12px">Set a calorie goal and this shows exactly how much protein, carbs, fat and fiber you still need today.</p><div class="facts"><button class="btn go" data-act="fgoals">Set your goal</button><button class="btn" data-act="tab" data-v="nutr">See vitamins, minerals and fats</button></div></section>`
   const fibT = Math.round(g.kcal / 1000 * 14), naMax = 2300
   const row = (lab, have, goal, unit, kind) => {
     const left = goal - have, pct = goal ? Math.min(100, have / goal * 100) : 0
@@ -3230,23 +3325,25 @@ function vMissing(t, g) {
     ${row('Fat', t.f, g.f, 'g')}
     ${row('Fiber', t.fib, fibT, 'g', 'min')}
     ${row('Sodium', t.na, naMax, 'mg', 'limit')}
+    ${satRow(t, g)}
   </div>
+  <button class="btn sm nlink" data-act="tab" data-v="nutr">See all vitamins, minerals and fats</button>
   ${t.nofib || t.nona ? `<p class="muted" style="margin:8px 0 0">Fiber and sodium only count foods that list them (${pl(Math.max(t.nofib, t.nona), 'entry')} today ${Math.max(t.nofib, t.nona) === 1 ? 'doesn’t' : 'don’t'}).`.replace('entrys', 'entries') + '</p>' : ''}
   ${split ? `<p class="fl">Where your calories came from</p><div class="split" role="img" aria-label="Protein ${split[0]}%, carbs ${split[1]}%, fat ${split[2]}% of calories"><i class="sp" style="width:${split[0]}%"></i><i class="sc" style="width:${split[1]}%"></i><i class="sf" style="width:${split[2]}%"></i></div>
   <div class="splitk"><span><i class="sp"></i>Protein ${split[0]}%</span><span><i class="sc"></i>Carbs ${split[1]}%</span><span><i class="sf"></i>Fat ${split[2]}%</span></div>
   <p class="muted" style="margin:4px 0 0">Your goal split is ${gsp[0]}% protein, ${gsp[1]}% carbs and ${gsp[2]}% fat.</p>` : ''}
   ${ideas ? `<p class="fl">Easy ways to close your protein gap</p>${ideas}` : ''}
-  <p class="src">Fiber target is 14 g per 1,000 calories and the sodium limit is 2,300 mg a day, both from the Dietary Guidelines for Americans.</p>
+  <p class="src">Fiber target is 14 g per 1,000 calories (National Academies). The sodium limit of 2,300 mg a day and the saturated fat limit of 10% of calories come from the Dietary Guidelines for Americans, 2025–2030.</p>
 </section>`
 }
 
 /* ---------- hub navigation ---------- */
 const HUBS = ['home', 'nutrition', 'exercise', 'quests']
-const hubOf = v => v === 'home' ? 'home' : v === 'food' || v === 'nbody' ? 'nutrition' : v === 'quests' ? 'quests' : 'exercise'
+const hubOf = v => v === 'home' ? 'home' : v === 'food' || v === 'nbody' || v === 'nutr' || v === 'supps' ? 'nutrition' : v === 'quests' ? 'quests' : 'exercise'
 const HUBV = { home: 'home', nutrition: 'food', exercise: 'train', quests: 'quests' }
 function hubSeg() {
   const h = hubOf(tab)
-  if (h === 'nutrition') return seg2('nu', 'Nutrition sections', [['food', 'Today'], ['nbody', 'Body']], tab, 'tab', ' hubseg')
+  if (h === 'nutrition') return seg2('nu', 'Nutrition sections', [['food', 'Today'], ['nutr', 'Nutrients'], ['supps', 'Supps'], ['nbody', 'Body']], tab, 'tab', ' hubseg')
   if (h === 'exercise') return seg2('ex', 'Exercise sections', [['train', 'Today'], ['plan', 'Plan'], ['muscles', 'Muscles'], ['stats', 'Progress']], tab === 'log' ? 'stats' : tab, 'tab', ' hubseg')
   return ''
 }
@@ -3293,6 +3390,7 @@ function vHub() {
     rows.push([t.p >= g.p ? 'ok' : 'part', t.p >= g.p ? 'Protein goal hit' : `${fmtK(g.p - t.p)} g protein to go`, `${fmtK(t.p)} of ${g.p} g`, 'tab:food'])
   } else rows.push(['todo', 'No calorie goal', 'Set one to see what’s left today', 'fgoals'])
   rows.push([cToday.length ? 'ok' : cm >= 150 ? 'ok' : 'part', cToday.length ? `Cardio done: ${Math.round(cToday.reduce((a, c) => a + c.min, 0))} min` : 'No cardio today', `${cm} of 150 min this week`, 'cardio'])
+  { const sr = suppRow(); if (sr) rows.push(sr) }
   rows.push([qdone === qs.length ? 'ok' : 'part', `${qdone} of ${qs.length} daily quests`, qdone === qs.length ? 'All clear' : qs.filter(q => !dn.has(q)).map(q => DQ[q].t).join(', '), 'tab:quests'])
   const ic = { ok: '✓', todo: '!', bad: '!', run: '▶', part: '', rday: '' }
   return `${localNote()}${vStatus(st, thisWeek)}
@@ -3300,7 +3398,8 @@ function vHub() {
   <div class="bar"><span>Today</span><span>${esc(new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' }))}</span></div>
   <div class="trows">${rows.map(([s, ti, sub, a]) => { const [act, v] = a.split(':'); return `<button class="trow ${s}" data-act="${act}"${v ? ` data-v="${v}"` : ''}><i class="ti" aria-hidden="true">${ic[s]}</i><span><b>${esc(ti)}</b><small>${esc(sub)}</small></span><span class="go-ic" aria-hidden="true">›</span></button>` }).join('')}</div>
   <div class="facts">${active ? '<button class="btn go" data-act="resume">Resume workout</button>' : `<button class="btn go" data-act="${ni && ni.k === 0 ? 'startr' : 'tab'}" ${ni && ni.k === 0 ? `data-id="${esc(ni.r.id)}"` : 'data-v="train"'}>Start workout</button>`}<button class="btn" data-act="fadd" data-v="">Log food</button><button class="btn" data-act="cardio">Log cardio</button></div>
-</section>`
+</section>
+${vSuppAsk()}`
 }
 
 /* ---------- views ---------- */
@@ -3342,7 +3441,7 @@ function render(force) {
   if (chRO) chRO.disconnect()
   hideTip()
   if (!ready) m.innerHTML = vLoading()
-  else m.innerHTML = tab === 'home' ? vHub() : tab === 'quests' ? vQuests() : tab === 'nbody' ? vNBody() : tab === 'train' ? (active ? vWorkout() : vHome()) : tab === 'food' ? vFood() : tab === 'muscles' ? vMuscles() : tab === 'plan' ? vPlan() : vProgress()
+  else m.innerHTML = tab === 'home' ? vHub() : tab === 'quests' ? vQuests() : tab === 'nbody' ? vNBody() : tab === 'nutr' ? vNutr() : tab === 'supps' ? vSupps() : tab === 'train' ? (active ? vWorkout() : vHome()) : tab === 'food' ? vFood() : tab === 'muscles' ? vMuscles() : tab === 'plan' ? vPlan() : vProgress()
   icons(m)
   after(m)
   drawCharts()
@@ -4450,6 +4549,8 @@ function cleanSettings(s) {
   if (s.eqd && typeof s.eqd === 'object') out.eqd = Object.fromEntries(['bb', 'db', 'mc', 'cb'].filter(t => s.eqd[t]).map(t => [t, eqOf(s.eqd[t])]))
   if (s.plan && GOALS[s.plan.goal] && /^\d{4}-\d\d-\d\d$/.test(s.plan.start)) out.plan = { goal: s.plan.goal, len: Math.min(6, Math.max(4, Number(s.plan.len) || 5)), start: s.plan.start, ...(s.plan.days ? { days: normDays(s.plan.days) } : {}) }
   if (s.builder && typeof s.builder === 'object') out.builder = { ...DEFB, ...Object.fromEntries(Object.entries(s.builder).filter(([k]) => k in DEFB).map(([k, v]) => [k, k === 'days' ? normDays(v) : typeof DEFB[k] === 'number' ? Number(v) || DEFB[k] : String(v)])) }
+  const sp = cleanSupps(s.supps); if (sp.length) out.supps = sp
+  if (s.suppAsk) out.suppAsk = 1
   return out
 }
 function restoreText(t) {
@@ -4460,9 +4561,10 @@ function restoreText(t) {
   const bs = (Array.isArray(j.body) ? j.body : []).filter(b => b && /^\d{4}-\d\d-\d\d$/.test(b.date))
   const cs = (Array.isArray(j.cardio) ? j.cardio : []).filter(c => c && c.id && typeof c.at === 'number' && Number(c.min) > 0)
   const ds = (Array.isArray(j.daily) ? j.daily : []).filter(d => d && /^\d{4}-\d\d-\d\d$/.test(d.date) && Array.isArray(d.done))
+  const ss = (Array.isArray(j.daily) ? j.daily : []).filter(d => d && /^\d{4}-\d\d-\d\d$/.test(d.date) && d.taken && typeof d.taken === 'object')
   const fl = (Array.isArray(j.foodlog) ? j.foodlog : []).filter(e => e && e.id && /^\d{4}-\d\d-\d\d$/.test(e.date) && e.base && Number(e.qty) > 0)
   const fd = (Array.isArray(j.foods) ? j.foods : []).filter(x => x && x.id && x.name && x.serv)
-  pendingRestore = { ws, rs, bs, cs, ds, fl, fd, settings: j.settings }
+  pendingRestore = { ws, rs, bs, cs, ds, ss, fl, fd, settings: j.settings }
   sheet(`<h2>Restore this backup?</h2><p>It has ${pl(ws.length, 'session')}, ${pl(rs.length, 'routine')} and ${bs.length} body ${bs.length === 1 ? 'entry' : 'entries'}. Matching entries here are replaced; everything else stays.</p><div class="row end"><button class="btn ghost" data-act="close">Cancel</button><button class="btn go" data-act="dorestore">Restore</button></div>`)
 }
 async function doRestore() {
@@ -4475,9 +4577,10 @@ async function doRestore() {
   for (const b of p.bs || []) { const e = { date: b.date, updated: Date.now() }; for (const k of ['w', 'bf', ...MEAS.map(m => m[0])]) { const v = Number(b[k]); if (b[k] != null && isFinite(v) && v > 0) e[k] = v } await put('body', 'b' + b.date, e) }
   for (const c of p.cs || []) { const e = { date: /^\d{4}-\d\d-\d\d$/.test(c.date) ? c.date : today(new Date(c.at)), at: c.at, type: CTYPE.some(x => x[0] === c.type) ? c.type : 'treadmill', min: Number(c.min), updated: Date.now() }; for (const k of ['km', 'inc', 'cal', 'hr']) { const v = Number(c[k]); if (c[k] != null && isFinite(v) && v >= 0) e[k] = v } await put('cardio', String(c.id), e) }
   for (const d of p.ds || []) await put('daily', 'd' + d.date, { date: d.date, done: d.done.filter(x => DQ[x]).slice(0, 6), updated: Date.now() })
+  for (const d of p.ss || []) await put('daily', 's' + d.date, { date: d.date, taken: Object.fromEntries(Object.entries(d.taken).filter(([, v]) => Number(v) > 0).slice(0, 30).map(([k, v]) => [String(k).slice(0, 30), Math.min(4, Math.round(Number(v)))])), updated: Date.now() })
   const nn = v => { const n = Number(v); return isFinite(n) && n >= 0 ? n : 0 }
-  for (const e of p.fl || []) await put('foodlog', String(e.id), { date: e.date, at: Number(e.at) || parseDay(e.date).getTime(), meal: MEALS.some(m => m[0] === e.meal) ? e.meal : 'snack', name: String(e.name || 'Food').slice(0, 120), src: ['usda', 'lib', 'ai', 'quick'].includes(e.src) ? e.src : 'quick', ...(e.ref ? { ref: String(e.ref) } : {}), ...(e.brand ? { brand: String(e.brand).slice(0, 60) } : {}), unit: String(e.unit || 'serving').slice(0, 60), qty: nn(e.qty), base: { k: nn(e.base.k), p: nn(e.base.p), c: nn(e.base.c), f: nn(e.base.f) }, ...(e.est ? { est: true } : {}), updated: Date.now() })
-  for (const x of p.fd || []) await put('foods', String(x.id), { name: String(x.name).slice(0, 100), serving: String(x.serving || 'serving').slice(0, 40), serv: { k: nn(x.serv.k), p: nn(x.serv.p), c: nn(x.serv.c), f: nn(x.serv.f) }, ...(Number(x.grams) > 0 ? { grams: Number(x.grams) } : {}), ...(x.brand ? { brand: String(x.brand).slice(0, 60) } : {}), ...(x.barcode ? { barcode: String(x.barcode).replace(/\D/g, '').slice(0, 14) } : {}), updated: Date.now() })
+  for (const e of p.fl || []) await put('foodlog', String(e.id), { date: e.date, at: Number(e.at) || parseDay(e.date).getTime(), meal: MEALS.some(m => m[0] === e.meal) ? e.meal : 'snack', name: String(e.name || 'Food').slice(0, 120), src: ['usda', 'lib', 'ai', 'quick'].includes(e.src) ? e.src : 'quick', ...(e.ref ? { ref: String(e.ref) } : {}), ...(e.brand ? { brand: String(e.brand).slice(0, 60) } : {}), unit: String(e.unit || 'serving').slice(0, 60), qty: nn(e.qty), base: cleanBase(e.base), ...(e.est ? { est: true } : {}), updated: Date.now() })
+  for (const x of p.fd || []) await put('foods', String(x.id), { name: String(x.name).slice(0, 100), serving: String(x.serving || 'serving').slice(0, 40), serv: cleanBase(x.serv), ...(Number(x.grams) > 0 ? { grams: Number(x.grams) } : {}), ...(x.brand ? { brand: String(x.brand).slice(0, 60) } : {}), ...(x.barcode ? { barcode: String(x.barcode).replace(/\D/g, '').slice(0, 14) } : {}), updated: Date.now() })
   if (p.settings && typeof p.settings === 'object') await put('meta', 'settings', cleanSettings(p.settings))
   closeSheet(); toast('Backup restored'); render(true)
 }
@@ -4537,8 +4640,10 @@ function act(a, el) {
   if (a === 'range') { statRange = v; animNext = true; render(true); return }
   if (a === 'meas') { measKey = v; animNext = true; render(true); return }
   if (a === 'science') { openScience(); return }
+  if (['nview', 'nutinfo', 'fatinfo', 'sdismiss'].includes(a)) { nutrAct(a, el); return }
   if (a === 'resume') { tab = 'train'; closeSheet(); render(true); const n = document.querySelector('.set.next'); if (n) n.scrollIntoView({ block: 'center' }); return }
   if (!ready) return
+  if (nutrAct(a, el)) return
   switch (a) {
     case 'start': begin(null); break
     case 'startr': { const r = S.routines.get(id); if (r && Array.isArray(r.items)) begin(r); break }
@@ -4721,6 +4826,569 @@ const flushNow = () => {
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) flushNow(); else { tick(); keepAwake() } })
 addEventListener('pagehide', flushNow)
+
+/* ---------- nutrients: every vitamin, mineral and fat type ---------- */
+const NUTS = [
+  ['sf', 'Saturated fat', 'g', 'fat'], ['tf', 'Trans fat', 'g', 'fat'], ['mf', 'Monounsaturated fat', 'g', 'fat'], ['pf', 'Polyunsaturated fat', 'g', 'fat'], ['ch', 'Cholesterol', 'mg', 'fat'],
+  ['na', 'Sodium', 'mg', 'lim'], ['as', 'Added sugars', 'g', 'lim'], ['sug', 'Total sugars', 'g', 'lim'], ['fib', 'Fiber', 'g', 'lim'],
+  ['va', 'Vitamin A', 'mcg', 'vit'], ['vc', 'Vitamin C', 'mg', 'vit'], ['vd', 'Vitamin D', 'mcg', 'vit'], ['ve', 'Vitamin E', 'mg', 'vit'], ['vk', 'Vitamin K', 'mcg', 'vit'],
+  ['b1', 'Thiamin (B1)', 'mg', 'vit'], ['b2', 'Riboflavin (B2)', 'mg', 'vit'], ['b3', 'Niacin (B3)', 'mg', 'vit'], ['b5', 'Pantothenic acid (B5)', 'mg', 'vit'], ['b6', 'Vitamin B6', 'mg', 'vit'],
+  ['fol', 'Folate (B9)', 'mcg', 'vit'], ['b12', 'Vitamin B12', 'mcg', 'vit'], ['cho', 'Choline', 'mg', 'vit'],
+  ['ca', 'Calcium', 'mg', 'min'], ['fe', 'Iron', 'mg', 'min'], ['mgn', 'Magnesium', 'mg', 'min'], ['ph', 'Phosphorus', 'mg', 'min'], ['ka', 'Potassium', 'mg', 'min'],
+  ['zn', 'Zinc', 'mg', 'min'], ['cu', 'Copper', 'mcg', 'min'], ['mn', 'Manganese', 'mg', 'min'], ['se', 'Selenium', 'mcg', 'min']
+]
+const NK = NUTS.map(n => n[0]), NUT = Object.fromEntries(NUTS.map(([k, n, u, g]) => [k, { n, u, g }]))
+// label fields: the ones every US Nutrition Facts label lists, then the optional ones
+const LAB1 = ['sf', 'tf', 'ch', 'sug', 'as', 'vd', 'ca', 'fe', 'ka']
+const LAB2 = ['mf', 'pf', 'va', 'vc', 've', 'vk', 'b1', 'b2', 'b3', 'b5', 'b6', 'fol', 'b12', 'cho', 'mgn', 'ph', 'zn', 'cu', 'mn', 'se']
+
+// Dietary Reference Intakes (National Academies). Value per [male, female]; a 2-array is [14-18 y, adults], a 5-array is 14-18, 19-30, 31-50, 51-70, 71+.
+const DRI = {
+  va: { m: 900, f: 700, ul: [2800, 3000], sup: 1 },
+  vc: { m: [75, 90], f: [65, 75], ul: [1800, 2000] },
+  vd: { m: [15, 15, 15, 15, 20], f: [15, 15, 15, 15, 20], ul: 100 },
+  ve: { m: 15, f: 15, ul: [800, 1000], sup: 1 },
+  vk: { m: [75, 120], f: [75, 90], ai: 1 },
+  b1: { m: 1.2, f: [1, 1.1] },
+  b2: { m: 1.3, f: [1, 1.1] },
+  b3: { m: 16, f: 14, ul: [30, 35], sup: 1 },
+  b5: { m: 5, f: 5, ai: 1 },
+  b6: { m: [1.3, 1.3, 1.3, 1.7, 1.7], f: [1.2, 1.3, 1.3, 1.5, 1.5], ul: [80, 100] },
+  fol: { m: 400, f: 400, ul: [800, 1000], sup: 1 },
+  b12: { m: 2.4, f: 2.4 },
+  cho: { m: 550, f: [400, 425], ai: 1, ul: [3000, 3500] },
+  ca: { m: [1300, 1000, 1000, 1000, 1200], f: [1300, 1000, 1000, 1200, 1200], ul: [3000, 2500, 2500, 2000, 2000] },
+  fe: { m: [11, 8], f: [15, 18, 18, 8, 8], ul: 45 },
+  mgn: { m: [410, 400, 420, 420, 420], f: [360, 310, 320, 320, 320], ul: 350, sup: 1 },
+  ph: { m: [1250, 700], f: [1250, 700], ul: [4000, 4000, 4000, 4000, 3000] },
+  ka: { m: [3000, 3400], f: [2300, 2600], ai: 1 },
+  zn: { m: 11, f: [9, 8], ul: [34, 40] },
+  cu: { m: [890, 900], f: [890, 900], ul: [8000, 10000] },
+  mn: { m: [2.2, 2.3], f: [1.6, 1.8], ai: 1, ul: [9, 11] },
+  se: { m: 55, f: 55, ul: 400 }
+}
+const NBAND = a => a < 19 ? 0 : a <= 30 ? 1 : a <= 50 ? 2 : a <= 70 ? 3 : 4
+const npick = (v, b) => Array.isArray(v) ? (v.length === 5 ? v[b] : v[b === 0 ? 0 : 1]) : v
+const nAge = () => { const a = Number((S.settings.nutri || {}).age); return a >= 13 && a <= 100 ? a : null }
+const nKcal = () => { const g = nutri(); return g && g.kcal > 0 ? g.kcal : 2000 }
+function nTarget(k) {
+  const kc = nKcal(), b = NBAND(nAge() || 30), f = sexF()
+  if (k === 'na') return { lim: 2300 }
+  if (k === 'sf') return { lim: kc * .1 / 9 }
+  if (k === 'as') return { lim: kc * .1 / 4 }
+  if (k === 'tf') return { low: 1 }
+  if (k === 'ch') return { ref: 300 }
+  if (k === 'fib') return { t: kc * 14 / 1000, ai: 1 }
+  const d = DRI[k]; if (!d) return {}
+  return { t: npick(f ? d.f : d.m, b), ai: !!d.ai, ul: d.ul != null ? npick(d.ul, b) : null, sup: !!d.sup }
+}
+
+const NINFO = {
+  sf: ['Raises LDL, the cholesterol that builds up in arteries. Swapping it for unsaturated fat lowers heart disease risk.', 'Fatty and processed meat, butter, cheese, cream, ice cream, coconut and palm oil, pastries'],
+  tf: ['Raises LDL and lowers HDL, the protective cholesterol. It is the most harmful fat, so keep it as low as possible.', 'Small natural amounts in beef, lamb and dairy. Artificial trans fat was removed from US foods in 2018, but some imported or older products still list it'],
+  mf: ['A healthy fat. It helps lower LDL when it replaces saturated fat.', 'Olive oil, avocado, almonds, cashews, peanuts, peanut butter, canola oil'],
+  pf: ['A healthy fat that includes the omega-3 and omega-6 fats your body can’t make. It lowers LDL when it replaces saturated fat.', 'Salmon, sardines, walnuts, flax and chia seeds (omega-3); sunflower seeds, soybean and corn oil (omega-6)'],
+  ch: ['Made by your body and found in animal foods. For most people it affects blood cholesterol less than saturated fat does. There’s no set limit; 300 mg is the reference on food labels.', 'Eggs, shrimp, organ meats, meat, full-fat dairy'],
+  na: ['Balances fluids and helps nerves and muscles work. Too much raises blood pressure. Heavy sweaters lose more, but most people get far more than they need.', 'Bread, deli meat, pizza, soups, sauces, cheese, snacks and restaurant food supply most of it'],
+  as: ['Sugar added during processing or at the table. It adds calories with no nutrients. The 2025–2030 Dietary Guidelines say no amount is needed and to keep any meal under 10 g.', 'Soda, energy drinks, candy, desserts, sweetened yogurt and cereal, flavored coffee drinks, sauces'],
+  sug: ['All sugar, including the natural sugar in fruit and milk. Natural sugar comes with fiber, water and nutrients, so the number to watch is added sugar.', 'Fruit, milk and yogurt (natural), plus anything sweetened'],
+  fib: ['Keeps digestion regular, feeds gut bacteria, helps you stay full and lowers LDL. The target is 14 g for every 1,000 calories you eat.', 'Beans, lentils, oats, whole grains, berries, pears, apples with skin, broccoli, chia seeds'],
+  va: ['Needed for vision in low light, immune defense and healthy skin.', 'Sweet potato, carrots, spinach, kale, cantaloupe, eggs, milk, liver'],
+  vc: ['Builds collagen for tendons and skin, helps heal wounds and helps you absorb iron from plants.', 'Bell peppers, oranges, kiwi, strawberries, broccoli, tomatoes'],
+  vd: ['Lets you absorb calcium for strong bones and supports muscle function. Few foods have it; sun on skin makes it too.', 'Salmon, trout, sardines, fortified milk and cereal, eggs, UV-exposed mushrooms'],
+  ve: ['An antioxidant that protects cells from damage.', 'Sunflower seeds, almonds, peanuts, spinach, avocado, plant oils'],
+  vk: ['Needed for blood clotting and bone health.', 'Kale, spinach, collards, broccoli, Brussels sprouts, lettuce'],
+  b1: ['Helps turn carbs into energy and keeps nerves working.', 'Pork, whole and fortified grains, beans, sunflower seeds, trout'],
+  b2: ['Helps release energy from food and keeps skin and eyes healthy.', 'Milk, yogurt, eggs, lean meat, mushrooms, fortified cereal'],
+  b3: ['Helps turn food into energy and supports the nervous system.', 'Chicken, turkey, tuna, salmon, beef, peanuts, brown rice'],
+  b5: ['Part of the machinery that makes energy from fat, carbs and protein.', 'Chicken, beef, mushrooms, avocado, eggs, potatoes, whole grains'],
+  b6: ['Helps your body use protein and make red blood cells and brain chemicals.', 'Chickpeas, tuna, salmon, chicken, potatoes, bananas'],
+  fol: ['Needed to make DNA and new cells, including red blood cells. Very important before and during pregnancy.', 'Lentils, beans, spinach, asparagus, broccoli, avocado, fortified grains'],
+  b12: ['Keeps nerves and red blood cells healthy. Only animal foods have it naturally, so vegans need fortified food or a supplement.', 'Clams, beef, salmon, tuna, milk, yogurt, eggs, fortified cereal'],
+  cho: ['Builds cell membranes and a brain chemical that controls muscle. Most people get less than the target.', 'Eggs, beef, chicken, fish, soybeans, potatoes, broccoli'],
+  ca: ['Builds bones and teeth and lets muscles contract.', 'Milk, yogurt, cheese, fortified plant milk, tofu made with calcium, canned salmon with bones, kale'],
+  fe: ['Carries oxygen in your blood to working muscles. Low iron causes fatigue. Women before menopause need more than twice what men need.', 'Beef, oysters, beans, lentils, spinach, fortified cereal, tofu'],
+  mgn: ['Used in muscle contraction, energy production, sleep and bone health. Many people fall short.', 'Pumpkin seeds, almonds, spinach, cashews, black beans, dark chocolate, whole grains'],
+  ph: ['Builds bones and teeth and is part of how cells store energy. Almost everyone gets enough.', 'Meat, fish, dairy, beans, nuts, whole grains'],
+  ka: ['Balances fluids, keeps blood pressure in check and helps muscles and nerves fire. Most people get too little.', 'Potatoes, beans, bananas, yogurt, spinach, avocado, salmon, coconut water'],
+  zn: ['Supports immunity, wound healing, testosterone and taste.', 'Oysters, beef, crab, pork, pumpkin seeds, chickpeas, cashews'],
+  cu: ['Helps make red blood cells and keeps nerves and immunity healthy.', 'Liver, oysters, cashews, sunflower seeds, dark chocolate, potatoes, mushrooms'],
+  mn: ['Helps build bone and process carbs, protein and cholesterol.', 'Oats, brown rice, pineapple, nuts, beans, tea'],
+  se: ['An antioxidant that supports the thyroid and immunity.', 'Brazil nuts, tuna, sardines, shrimp, eggs, chicken, whole grains']
+}
+
+/* ---- nutrient data for USDA foods (loaded on demand) ---- */
+let MICRO = null, microP = null, FMAP = null
+function loadMicro() {
+  if (!microP) microP = fetch('food/micro.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json() }).then(j => {
+    const m = new Map()
+    j.ids.forEach((id, i) => { const r = j.v[i]; if (!r) return; const o = {}; r.forEach((x, n) => { if (x != null) o[j.keys[n]] = x }); m.set(id, o) })
+    MICRO = m; ver++
+    return m
+  }).catch(() => { microP = null; return null })
+  return microP
+}
+let microWanted = false
+function wantMicro() {
+  if (MICRO || microWanted) return
+  microWanted = true
+  Promise.all([loadMicro(), loadFoods()]).then(() => { microWanted = false; if (['food', 'nutr', 'supps'].includes(tab)) render(true) })
+}
+function entryNut(e) {
+  const b = e.base || {}, out = {}
+  for (const k of NK) if (typeof b[k] === 'number' && isFinite(b[k])) out[k] = b[k]
+  if (e.src === 'usda' && e.ref && MICRO) {
+    const m = MICRO.get(+e.ref)
+    if (m) {
+      let g = Number(e.g)
+      if (!(g > 0) && FOODS) { if (!FMAP) FMAP = new Map(FOODS.map(f => [f.id, f])); const f = FMAP.get(+e.ref); if (f && f.k > 0) g = (b.k || 0) / f.k * 100 }
+      if (g > 0) for (const k in m) if (out[k] == null) out[k] = m[k] * g / 100
+    }
+  }
+  return out
+}
+function nutDay(d) {
+  const es = foodEntries(d), v = {}, cov = {}
+  let kc = 0
+  for (const e of es) {
+    const q = Number(e.qty) || 0, w = Math.max(1, (e.base.k || 0) * q), n = entryNut(e)
+    kc += w
+    for (const k of NK) if (n[k] != null) { v[k] = (v[k] || 0) + n[k] * q; cov[k] = (cov[k] || 0) + w }
+  }
+  const sup = suppNut(d)
+  for (const k in sup) v[k] = (v[k] || 0) + sup[k]
+  return { v, cov, kc, sup, n: es.length, fat: es.reduce((a, e) => a + (e.base.f || 0) * (e.qty || 0), 0) }
+}
+function nutWeek(end) {
+  const days = [...Array(7).keys()].map(i => { const x = parseDay(end); x.setDate(x.getDate() - 6 + i); return today(x) })
+  const ds = days.map(nutDay).filter(x => x.n > 0), n = ds.length, v = {}, cov = {}, sup = {}
+  let kc = 0, fat = 0
+  for (const x of ds) { kc += x.kc; fat += x.fat; for (const k in x.v) v[k] = (v[k] || 0) + x.v[k]; for (const k in x.cov) cov[k] = (cov[k] || 0) + x.cov[k]; for (const k in x.sup) sup[k] = (sup[k] || 0) + x.sup[k] }
+  if (n) { for (const k in v) v[k] /= n; for (const k in sup) sup[k] /= n; fat /= n }
+  return { v, cov, kc, sup, n, days: n, fat }
+}
+const nAmt = (x, u) => x == null ? '0' : x >= 100 ? fmtK(x) : x >= 10 ? String(Math.round(x)) : String(Math.round(x * 10) / 10)
+function nState(k, x, T, t) {
+  const v = x.v[k] || 0, u = NUT[k].u, cov = x.kc > 0 ? (x.cov[k] || 0) / x.kc : 0, part = x.n > 0 && cov < .85
+  const supV = x.sup[k] || 0, ulV = T.sup ? supV : v
+  let st = 'part', msg = '', pct = 0, of = ''
+  if (T.lim != null) {
+    pct = Math.min(100, v / T.lim * 100); of = ` / ${nAmt(T.lim)}`
+    if (v > T.lim) { st = 'bad'; msg = `${nAmt(v - T.lim)} ${u} over the limit` }
+    else if (v > T.lim * .8) { st = 'part'; msg = `Close to the limit: ${nAmt(T.lim - v)} ${u} left` }
+    else { st = 'ok'; msg = `${nAmt(T.lim - v)} ${u} left under the limit` }
+  } else if (T.low) {
+    pct = v > 0 ? 100 : 0; st = v > .05 ? 'part' : 'ok'; msg = v > .05 ? 'Keep it as low as possible' : 'None logged'
+  } else if (T.ref) {
+    pct = Math.min(100, v / T.ref * 100); of = ''; st = 'info'; msg = `${Math.round(v / T.ref * 100)}% of the ${T.ref} mg food-label reference`
+  } else if (T.t) {
+    pct = Math.min(100, v / T.t * 100); of = ` / ${nAmt(T.t)}`
+    if (v >= T.t) { st = 'ok'; msg = 'Target met' } else { st = v >= T.t * .5 ? 'part' : 'low'; msg = `${nAmt(T.t - v)} ${u} to go` }
+    if (T.ul && ulV > T.ul) { st = 'bad'; msg = `Above the safe upper limit of ${nAmt(T.ul)} ${u}${T.sup ? ' from supplements' : ''}` }
+  } else { st = 'info'; pct = 0; msg = k === 'sug' ? 'Includes the natural sugar in fruit and milk' : k === 'mf' || k === 'pf' ? 'Healthy fat: get most of your fat from this type' : '' }
+  if (part && x.n) msg += k === 'as' || k === 'tf' ? ' · only counted from product labels' : st === 'bad' ? '' : ' · missing from some foods, so likely higher'
+  if (supV > 0) msg += ` · ${nAmt(supV)} ${u} from supplements`
+  return { v, st, msg, pct, of, u }
+}
+function nRow(k, x, t) {
+  const T = nTarget(k), s = nState(k, x, T, t)
+  return `<button class="nr ${s.st}" data-act="nutinfo" data-v="${k}"><span class="nn">${esc(NUT[k].n)}</span><b>${nAmt(s.v)}${s.of} ${s.u}</b>${T.lim != null || T.t || T.ref ? `<span class="abar"><i data-w="${s.pct.toFixed(1)}" data-k="nu-${k}"${s.st === 'bad' ? ' class="hot"' : ''}></i></span>` : ''}<small>${s.msg}</small></button>`
+}
+let nutrView = 'day'
+function vNutr() {
+  wantMicro()
+  const d = foodDay || today(), isToday = d === today(), wk = nutrView === 'week', x = wk ? nutWeek(d) : nutDay(d)
+  const vit = NK.filter(k => NUT[k].g === 'vit'), min = NK.filter(k => NUT[k].g === 'min')
+  const met = [...vit, ...min].filter(k => { const T = nTarget(k); return (x.v[k] || 0) >= T.t }).length
+  const over = NK.map(k => nState(k, x, nTarget(k)).st).filter(s => s === 'bad').length
+  const prof = S.settings.profile || {}, age = nAge(), b = NBAND(age || 30)
+  const who = `${prof.sex ? (sexF() ? 'women' : 'men') : 'men'} ${['14 to 18', '19 to 30', '31 to 50', '51 to 70', 'over 70'][b]}`
+  const loading = !MICRO && x.n > 0
+  // fat composition
+  const sf = x.v.sf || 0, tf = x.v.tf || 0, mf = x.v.mf || 0, pf = x.v.pf || 0, tot = Math.max(x.fat, sf + tf + mf + pf), other = Math.max(0, tot - sf - tf - mf - pf)
+  const seg = [['sat', 'Saturated', sf], ['trans', 'Trans', tf], ['mono', 'Mono', mf], ['poly', 'Poly', pf], ['oth', 'Not listed', other]].filter(s => s[2] > .05)
+  const kc = x.kc > 1 ? x.kc : 0
+  return `${localNote()}${hubSeg()}<section class="win">
+  <div class="bar"><span>Nutrients</span><span class="dnav"><button class="mini" data-act="fday" data-v="-1" aria-label="Previous day">‹</button><b>${isToday ? 'Today' : esc(fmtDate(parseDay(d).getTime()))}</b><button class="mini" data-act="fday" data-v="1" aria-label="Next day"${isToday ? ' disabled' : ''}>›</button></span></div>
+  ${seg2('nv', 'Show', [['day', 'This day'], ['week', '7-day average']], nutrView, 'nview')}
+  ${x.n ? `<div class="nsum"><div><b>${met}</b><small>of ${vit.length + min.length} vitamins and minerals at target</small></div><div class="${over ? 'bad' : ''}"><b>${over}</b><small>${over === 1 ? 'nutrient' : 'nutrients'} over a limit</small></div></div>
+  ${wk ? `<p class="muted" style="margin:10px 0 0">Daily average over the ${pl(x.days, 'day')} you logged food in the week ending ${isToday ? 'today' : esc(fmtDate(parseDay(d).getTime()))}. Vitamin and mineral targets are meant to be met on average, so this view matters most.</p>` : ''}`
+    : `<p class="muted" style="margin:0">No food logged ${wk ? 'in these 7 days' : isToday ? 'yet today' : 'this day'}. Log meals in Today and every vitamin, mineral and fat type shows up here.</p><button class="btn go" data-act="fadd" data-v="" style="margin-top:12px">Log food</button>`}
+  ${loading ? '<p class="scanning" style="margin-top:10px">Loading nutrient data…</p>' : ''}
+  <p class="src">Targets are for ${who}${!prof.sex || !age ? `. ${!prof.sex && !age ? 'Set your sex in Body and your age in the goal planner' : !prof.sex ? 'Set your sex in Body' : 'Add your age in the goal planner'} for exact numbers` : ''}.</p>
+</section>
+<section class="win">
+  <div class="bar"><span>Fats</span><span>${nAmt(x.fat)} g total</span></div>
+  ${tot > .05 ? `<div class="split fsplit" role="img" aria-label="${seg.map(s => `${s[1]} ${nAmt(s[2])} g`).join(', ')}">${seg.map(s => `<i class="fs-${s[0]}" style="width:${(s[2] / tot * 100).toFixed(1)}%"></i>`).join('')}</div>
+  <div class="splitk">${seg.map(s => `<span><i class="fs-${s[0]}"></i>${s[1]} ${nAmt(s[2])} g</span>`).join('')}</div>` : ''}
+  <div class="nrows">${['sf', 'tf', 'mf', 'pf', 'ch'].map(k => nRow(k, x)).join('')}</div>
+  <button class="btn sm" data-act="fatinfo" style="margin-top:12px">What’s the difference between fats?</button>
+</section>
+<section class="win">
+  <div class="bar"><span>Sodium, sugar and fiber</span></div>
+  <div class="nrows">${['na', 'as', 'sug', 'fib'].map(k => nRow(k, x)).join('')}</div>
+</section>
+<section class="win">
+  <div class="bar"><span>Vitamins</span><span>${vit.filter(k => (x.v[k] || 0) >= nTarget(k).t).length} of ${vit.length} met</span></div>
+  <div class="nrows">${vit.map(k => nRow(k, x)).join('')}</div>
+</section>
+<section class="win">
+  <div class="bar"><span>Minerals</span><span>${min.filter(k => (x.v[k] || 0) >= nTarget(k).t).length} of ${min.length} met</span></div>
+  <div class="nrows">${min.map(k => nRow(k, x)).join('')}</div>
+</section>
+<p class="muted fsrc">Targets are the Recommended Dietary Allowances and Adequate Intakes from the <a href="https://www.nationalacademies.org/read/25353/chapter/28" target="_blank" rel="noopener noreferrer">National Academies Dietary Reference Intakes</a>, which also set the safe upper limits. Sodium, saturated fat and added sugar limits come from the <a href="https://realfood.gov/" target="_blank" rel="noopener noreferrer">Dietary Guidelines for Americans, 2025–2030</a>: under 2,300 mg of sodium, and saturated fat and added sugar each under 10% of calories (${fmtK(nKcal())} cal${nutri() ? ' is your goal' : ' is the label reference until you set a goal'}). Food values come from the USDA National Nutrient Database (Release 28) and the labels you enter. Tap any nutrient to see what it does and where to get it.</p>`
+}
+function openNut(k) {
+  const info = NINFO[k], N = NUT[k]; if (!info || !N) return
+  const d = foodDay || today(), wk = nutrView === 'week', x = wk ? nutWeek(d) : nutDay(d), T = nTarget(k), s = nState(k, x, T)
+  const es = wk ? [] : foodEntries(d).map(e => ({ e, v: (entryNut(e)[k] || 0) * (e.qty || 0) })).filter(o => o.v > 0).sort((a, b) => b.v - a.v).slice(0, 5)
+  const tl = T.lim != null ? `Limit: under ${nAmt(T.lim)} ${N.u} a day` : T.low ? 'Target: as low as possible' : T.ref ? `Food-label reference: ${T.ref} mg a day` : T.t ? `${T.ai ? 'Adequate intake' : 'Recommended'}: ${nAmt(T.t)} ${N.u} a day` : ''
+  sheet(`<div class="sh-head"><h2>${esc(N.n)}</h2><button class="mini" data-act="close">Close</button></div>
+  <div class="nhead ${s.st}"><b>${nAmt(s.v)} ${N.u}</b><span>${wk ? 'daily average, last 7 days' : d === today() ? 'today' : esc(fmtDate(parseDay(d).getTime()))}</span><small>${s.msg}</small></div>
+  <p>${esc(info[0])}</p>
+  <h3>Good sources</h3><p>${esc(info[1])}.</p>
+  <h3>How much</h3><p>${tl}${T.ul ? `. Safe upper limit: ${nAmt(T.ul)} ${N.u}${T.sup ? ' from supplements and fortified food' : ' from all sources'}` : ''}.</p>
+  ${es.length ? `<h3>Where yours came from</h3>${es.map(o => `<div class="nsrc"><span>${esc(o.e.name)}</span><b>${nAmt(o.v)} ${N.u}</b></div>`).join('')}` : ''}
+  ${x.sup[k] ? `<div class="nsrc"><span>Supplements</span><b>${nAmt(x.sup[k])} ${N.u}</b></div>` : ''}
+  <p class="src">${k === 'na' || k === 'sf' || k === 'as' ? 'Limit from the Dietary Guidelines for Americans, 2025–2030.' : k === 'ch' ? 'The 300 mg reference is the FDA Daily Value used on Nutrition Facts labels.' : k === 'tf' ? 'National Academies: keep trans fat as low as possible.' : k === 'fib' ? 'National Academies Adequate Intake: 14 g per 1,000 calories.' : DRI[k] ? 'National Academies Dietary Reference Intakes.' : ''}</p>`)
+}
+function openFats() {
+  const r = (c, t, d) => `<div class="fexp"><i class="fs-${c}" aria-hidden="true"></i><div><b>${t}</b><p>${d}</p></div></div>`
+  sheet(`<div class="sh-head"><h2>Types of fat</h2><button class="mini" data-act="close">Close</button></div>
+  <p>Every gram of fat has 9 calories, and you need some to absorb vitamins A, D, E and K and to make hormones. What matters most is the type.</p>
+  ${r('sat', 'Saturated: limit it', 'Mostly solid at room temperature. Found in fatty meat, butter, cheese, cream and coconut and palm oil. It raises LDL cholesterol, so keep it under 10% of your calories.')}
+  ${r('trans', 'Trans: avoid it', 'The worst type. It raises LDL and lowers HDL. Artificial trans fat (partially hydrogenated oil) was taken out of US foods in 2018, so most of what’s left is small natural amounts in beef and dairy.')}
+  ${r('mono', 'Monounsaturated: eat these', 'Liquid at room temperature. Olive oil, avocado and most nuts. Using it in place of saturated fat lowers LDL.')}
+  ${r('poly', 'Polyunsaturated: eat these', 'Includes omega-3 (salmon, sardines, walnuts, flax, chia) and omega-6 (seeds, soybean and corn oil). Your body can’t make them, so they have to come from food. Replacing saturated fat with these lowers heart disease risk the most.')}
+  <h3>Cholesterol</h3><p>Dietary cholesterol comes from animal foods like eggs and shrimp. For most people it moves blood cholesterol less than saturated fat does, so there’s no set limit. Food labels use 300 mg a day as a reference.</p>
+  <h3>Why the bar has a “not listed” part</h3><p>Food data splits fat into these types, but the parts don’t always add up to the total. Some fat is in other forms (like glycerol), and some foods only list total fat.</p>
+  <p class="src">Sources: <a href="https://realfood.gov/" target="_blank" rel="noopener noreferrer">Dietary Guidelines for Americans, 2025–2030</a>; American Heart Association, <a href="https://www.ahajournals.org/doi/10.1161/CIR.0000000000000510" target="_blank" rel="noopener noreferrer">Dietary Fats and Cardiovascular Disease</a> (Sacks et al., 2017); National Academies, Dietary Reference Intakes for Energy, Carbohydrate, Fiber, Fat, Fatty Acids, Cholesterol, Protein, and Amino Acids (2005).</p>`)
+}
+// one line under the portion preview: the label numbers people look for
+function portionExtra(u, q) {
+  let n = {}
+  for (const k of NK) if (typeof u[k] === 'number') n[k] = u[k]
+  if (fp && fp.src === 'usda' && fp.ref && MICRO && u.g > 0) { const m = MICRO.get(+fp.ref); if (m) for (const k in m) if (n[k] == null) n[k] = m[k] * u.g / 100 }
+  const bits = [['sf', 'Sat fat'], ['sug', 'Sugar'], ['fib', 'Fiber'], ['na', 'Sodium']].filter(([k]) => n[k] != null).map(([k, l]) => `${l} ${nAmt(n[k] * q)} ${NUT[k].u}`)
+  return bits.length ? `<small class="pex">${bits.join(' · ')}</small>` : ''
+}
+// label inputs for the product form
+function labFields(x) {
+  const v = k => x.serv && x.serv[k] != null ? esc(String(x.serv[k])) : ''
+  const f = k => `<label for="x${k}">${esc(NUT[k].n)} (${NUT[k].u})<input id="x${k}" inputmode="decimal" autocomplete="off" value="${v(k)}"></label>`
+  const more = LAB2.some(k => x.serv && x.serv[k] != null)
+  return `${LAB1.map(f).join('')}</div><details class="labmore"${more ? ' open' : ''}><summary>More from the label</summary><p class="muted">Many labels list extra vitamins and minerals. Add any that yours shows.</p><div class="pform">${LAB2.map(f).join('')}</div></details><div class="pform">`
+}
+function labRead(serv, n) { for (const k of [...LAB1, ...LAB2]) { const v = n('x' + k); if (v != null) serv[k] = v } }
+function labUnits(x) {
+  const s = x.serv, one = { l: x.serving || 'serving', g: x.grams || null }
+  for (const k of ['k', 'p', 'c', 'f', ...NK]) if (s[k] != null) one[k] = s[k]
+  const units = [one]
+  if (x.grams > 0) { const g1 = { l: 'g', g: 1 }; for (const k of ['k', 'p', 'c', 'f', ...NK]) if (s[k] != null) g1[k] = s[k] / x.grams; units.push(g1) }
+  return { name: x.name, brand: x.brand, units }
+}
+const cleanBase = b => { const o = {}; const nn = v => { const n = Number(v); return isFinite(n) && n >= 0 ? n : null }; for (const k of ['k', 'p', 'c', 'f', ...NK]) { const v = nn(b && b[k]); if (v != null) o[k] = v } for (const k of ['k', 'p', 'c', 'f']) if (o[k] == null) o[k] = 0; return o }
+function satRow(t, g) {
+  if (!MICRO) { wantMicro(); return '' }
+  const x = nutDay(foodDay || today()); if (!x.n) return ''
+  const s = nState('sf', x, nTarget('sf'))
+  return `<div class="miss ${s.st === 'ok' ? 'ok' : s.st === 'bad' ? 'bad' : 'need'}"><span class="mn">Sat fat</span><span class="abar"><i data-w="${s.pct.toFixed(1)}" data-k="mi-satfat"></i></span><b>${nAmt(s.v)} / ${nAmt(nTarget('sf').lim)} g</b><small>${s.msg.split(' · ')[0]}</small></div>`
+}
+
+/* ---------- supplements: daily check-off, streaks, creatine, reminders ---------- */
+const SUPP = {
+  creatine: { n: 'Creatine monohydrate', u: 'g', dose: 5, units: ['g'] },
+  vitd: { n: 'Vitamin D3', u: 'IU', units: ['IU', 'mcg'], nut: 'vd' },
+  fish: { n: 'Fish oil (omega-3)', u: 'softgel', units: ['softgel', 'capsule', 'g', 'ml'] },
+  multi: { n: 'Multivitamin', u: 'tablet', units: ['tablet', 'capsule', 'gummy'] },
+  mag: { n: 'Magnesium', u: 'mg', units: ['mg'], nut: 'mgn' },
+  zinc: { n: 'Zinc', u: 'mg', units: ['mg'], nut: 'zn' },
+  iron: { n: 'Iron', u: 'mg', units: ['mg'], nut: 'fe' },
+  calc: { n: 'Calcium', u: 'mg', units: ['mg'], nut: 'ca' },
+  vitc: { n: 'Vitamin C', u: 'mg', units: ['mg'], nut: 'vc' },
+  b12: { n: 'Vitamin B12', u: 'mcg', units: ['mcg'], nut: 'b12' },
+  caff: { n: 'Caffeine or pre-workout', u: 'mg', units: ['mg'], caff: 1 },
+  other: { n: '', u: 'serving', units: ['serving', 'capsule', 'tablet', 'scoop', 'g', 'mg', 'mcg', 'IU', 'ml'] }
+}
+const SUNITS = ['serving', 'capsule', 'tablet', 'softgel', 'gummy', 'scoop', 'g', 'mg', 'mcg', 'IU', 'ml']
+const suppList = () => (Array.isArray(S.settings.supps) ? S.settings.supps : []).filter(s => s && s.id && s.name)
+const sLog = d => (S.daily.get('s' + d) || {}).taken || {}
+const sTaken = (d, id) => Number(sLog(d)[id]) || 0
+const sLoadOn = (s, d) => !!(s.load && s.load.from && d >= s.load.from && dayNum(d) - dayNum(s.load.from) < (s.load.days || 5))
+const sTimes = (s, d) => sLoadOn(s, d) ? 4 : Math.max(1, Math.min(4, Number(s.times) || 1))
+const sDose = (s, d) => sLoadOn(s, d) ? Math.round(s.load.dose / 4 * 10) / 10 : Number(s.dose) || null
+const sDone = (s, d) => sTaken(d, s.id) >= sTimes(s, d)
+const sDoseTxt = (s, d) => { const x = sDose(s, d); return x ? `${fmt(x)} ${s.unit}` : s.unit === 'serving' ? '' : s.unit }
+const t12 = hm => { if (!/^\d\d:\d\d$/.test(hm || '')) return ''; const [h, m] = hm.split(':').map(Number); const x = new Date(); x.setHours(h, m, 0, 0); return x.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) }
+const nowHM = () => { const x = new Date(); return `${pad(x.getHours())}:${pad(x.getMinutes())}` }
+function sDue(d = today()) { const hm = nowHM(); return suppList().filter(s => s.on !== false && s.remind && s.remind <= hm && !sDone(s, d) && (!s.added || s.added <= d)) }
+function suppNut(d) {
+  const out = {}
+  for (const s of suppList()) {
+    const k = (SUPP[s.key] || {}).nut, n = sTaken(d, s.id), x = Number(s.dose); if (!k || !n || !(x > 0)) continue
+    const u = NUT[k].u, amt = s.unit === 'IU' && k === 'vd' ? x / 40 : s.unit === u ? x : s.unit === 'mg' && u === 'mcg' ? x * 1000 : s.unit === 'mcg' && u === 'mg' ? x / 1000 : null
+    if (amt != null) out[k] = (out[k] || 0) + amt * n
+  }
+  return out
+}
+const caffDay = d => suppList().filter(s => (SUPP[s.key] || {}).caff && s.unit === 'mg').reduce((a, s) => a + (Number(s.dose) || 0) * sTaken(d, s.id), 0)
+function sStreak(s) {
+  const t = today(); let d = parseDay(t), n = 0
+  if (!sDone(s, t)) d.setDate(d.getDate() - 1)
+  for (let i = 0; i < 1000; i++) { const k = today(d); if (s.added && k < s.added) break; if (!sDone(s, k)) break; n++; d.setDate(d.getDate() - 1) }
+  return n
+}
+// Rough model of muscle creatine stores, from Hultman et al. 1996: 20 g/day fills them in about 6 days, 3 g/day in about 28, and they drift back to normal over about 30 days without it.
+function creaSat(s) {
+  const t = today(), start = s.added || t
+  let x = s.had ? 100 : 0
+  const d = parseDay(start)
+  for (let i = 0; i < 2000; i++) {
+    const k = today(d); if (k > t) break
+    const n = sTaken(k, s.id), dose = (sDose(s, k) || 0) * n
+    if (sLoadOn(s, k) && n >= 3) x += 100 / 6
+    else if (n > 0 && dose >= 2.5) x += 100 / 28 * Math.min(1, dose / 3)
+    else if (k < t) x -= 100 / 30
+    x = Math.max(0, Math.min(100, x))
+    d.setDate(d.getDate() + 1)
+  }
+  return x
+}
+function sPut(d, id, n) {
+  const cur = { ...sLog(d) }
+  if (n > 0) cur[id] = n; else delete cur[id]
+  put('daily', 's' + d, { date: d, taken: cur, updated: Date.now() })
+}
+function sTake(id, v) {
+  const s = suppList().find(x => x.id === id); if (!s) return
+  const d = today(), cur = sTaken(d, id), times = sTimes(s, d)
+  const n = v == null ? (cur >= times ? 0 : times) : (cur === +v ? +v - 1 : +v)
+  sPut(d, id, Math.max(0, Math.min(times, n)))
+  hideSAlert(id)
+  render(true)
+  if (n > cur) { sfx('quest'); const st = sStreak(s); toast(sDone(s, d) ? `${s.name} taken${st > 1 ? ` · ${st}-day streak` : ''}` : `${s.name}: ${n} of ${times} doses`) }
+}
+function sDots(s, d) {
+  const n = sTaken(d, s.id), times = sTimes(s, d), dose = sDoseTxt(s, d)
+  if (times === 1) return `<button class="stake${n ? ' on' : ''}" data-act="stake" data-id="${esc(s.id)}" data-v="1" aria-pressed="${!!n}"><i aria-hidden="true">${n ? '✓' : ''}</i><span>${n ? 'Taken' : 'Take'}${dose ? ` · ${esc(dose)}` : ''}</span></button>`
+  return `<div class="sdoses" role="group" aria-label="${esc(s.name)} doses">${[...Array(times).keys()].map(i => `<button class="stake sm${i < n ? ' on' : ''}" data-act="stake" data-id="${esc(s.id)}" data-v="${i + 1}" aria-pressed="${i < n}" aria-label="Dose ${i + 1}"><i aria-hidden="true">${i < n ? '✓' : i + 1}</i></button>`).join('')}<span class="muted">${esc(dose)} each</span></div>`
+}
+function sHist(s) {
+  const t = parseDay(today())
+  return `<div class="shist" aria-label="Last 14 days">${[...Array(14).keys()].map(i => { const x = new Date(t); x.setDate(t.getDate() - 13 + i); const k = today(x), n = sTaken(k, s.id), all = n >= sTimes(s, k), pre = s.added && k < s.added; return `<i class="${pre ? 'pre' : all ? 'all' : n ? 'half' : 'none'}${k === today() ? ' now' : ''}" title="${esc(fmtDate(x.getTime()))}: ${pre ? 'before you added it' : all ? 'taken' : n ? 'some doses' : 'missed'}"></i>` }).join('')}</div>`
+}
+function sCard(s) {
+  const d = today(), st = sStreak(s), P = SUPP[s.key] || SUPP.other, load = sLoadOn(s, d)
+  const ld = s.load && s.load.from ? dayNum(d) - dayNum(s.load.from) + 1 : 0
+  const sat = s.key === 'creatine' ? creaSat(s) : null, perDay = 100 / 28
+  const full = sat != null && sat < 99.5 ? Math.ceil((100 - sat) / perDay) : 0
+  return `<div class="scard${sDone(s, d) ? ' done' : ''}">
+  <div class="sch"><div><b>${esc(s.name)}</b><small>${esc([load ? `Loading day ${ld} of ${s.load.days || 5}: 4 doses a day` : sTimes(s, d) > 1 ? `${sTimes(s, d)} times a day` : 'Once a day', s.remind ? `reminder ${t12(s.remind)}` : 'no reminder'].join(' · '))}</small></div><button class="mini" data-act="sedit" data-id="${esc(s.id)}">Edit</button></div>
+  ${sDots(s, d)}
+  <div class="smeta"><span>${st ? `<b>${st}</b> day streak` : 'No streak yet'}</span>${sHist(s)}</div>
+  ${sat != null ? `<div class="ssat"><span>Creatine stores <b>~${Math.round(sat)}%</b> full</span><span class="abar"><i data-w="${sat.toFixed(1)}" data-k="sat-${esc(s.id)}"></i></span><small>${sat >= 99.5 ? 'Saturated. Keep taking 3 to 5 g a day to stay there.' : `About ${pl(load ? Math.max(1, Math.ceil((100 - sat) / (100 / 6))) : full, 'day')} of daily doses to full.`} This is an estimate from published loading studies, not a measurement.</small></div>` : ''}
+  ${P.nut && s.dose ? `<p class="muted sn">Counts toward your ${esc(NUT[P.nut].n)} in Nutrients.</p>` : ''}
+</div>`
+}
+function vSupps() {
+  const list = suppList(), d = today(), left = list.filter(s => !sDone(s, d)).length, cf = caffDay(d), hasC = list.some(s => s.key === 'creatine')
+  return `${localNote()}${hubSeg()}<section class="win">
+  <div class="bar"><span>Supplements</span><span>${list.length ? (left ? `${left} to take today` : 'All taken today') : ''}</span></div>
+  ${list.length ? list.map(sCard).join('') : `<p style="margin:0 0 12px">Taking creatine, vitamins or anything else? Add it and the System checks it off each day, keeps your streak and reminds you when it’s time.</p>`}
+  ${list.length ? '<button class="btn wide" data-act="sadd">+ Add supplement</button>' : `<div class="spre">${['creatine', 'vitd', 'fish', 'multi', 'mag'].map(k => `<button class="btn" data-act="sadd" data-v="${k}">${esc(SUPP[k].n)}</button>`).join('')}<button class="btn" data-act="sadd">Something else</button></div>`}
+  ${cf ? `<p class="${cf > 400 ? 'warn' : 'muted'}" style="margin-top:12px">Caffeine from supplements today: ${fmtK(cf)} mg. The FDA says healthy adults can usually have up to 400 mg a day from all sources, coffee included.</p>` : ''}
+</section>
+${list.some(s => s.remind) ? `<section class="win">
+  <div class="bar"><span>Reminders</span></div>
+  <p style="margin:0">The System pops up a reminder when you open Iron System after each reminder time. For an alert on your phone even when the app is closed, add a daily reminder to your calendar:</p>
+  <div class="facts"><a class="btn" href="${esc(gcalUrl(list.filter(s => s.remind)))}" target="_blank" rel="noopener noreferrer">Google Calendar</a><button class="btn" data-act="sics">Apple or Outlook calendar</button></div>
+  <p class="muted" style="margin:8px 0 0">The Apple option saves a calendar file. Open it and tap Add to put the daily reminder in your iPhone’s Calendar.</p>
+</section>` : ''}
+${hasC || !list.length ? `<section class="win">
+  <div class="bar"><span>About creatine</span></div>
+  <ul class="lines clines">
+    <li>It’s the most studied supplement for strength. It refills the fast energy your muscles use for short, hard efforts, so you can do a rep or two more and gain a bit more muscle and strength over time.</li>
+    <li>Take 3 to 5 g of creatine monohydrate every day, training day or not. Timing matters much less than taking it daily.</li>
+    <li>Loading is optional: about 20 g a day split into 4 doses for 5 to 7 days fills your muscles in a week instead of about 4 weeks.</li>
+    <li>Expect 1 to 2 lb of extra water in your muscles at first. That’s normal, not fat.</li>
+    <li>In healthy people, studies of up to 5 years found no harm to the kidneys or liver. If you have kidney disease or take medication, ask your doctor first.</li>
+  </ul>
+  <p class="src">Sources: <a href="https://jissn.biomedcentral.com/articles/10.1186/s12970-017-0173-z" target="_blank" rel="noopener noreferrer">ISSN position stand on creatine</a> (Kreider et al., 2017); <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7871530" target="_blank" rel="noopener noreferrer">Common questions and misconceptions about creatine</a> (Antonio et al., 2021); Hultman et al., Muscle creatine loading in men, Journal of Applied Physiology, 1996.</p>
+</section>` : ''}
+<p class="muted fsrc">Supplements aren’t checked by the FDA for safety or effect before they’re sold. Check with a doctor or pharmacist before you start one, especially if you take medication, are pregnant, or are under 18.</p>`
+}
+
+/* ---- add and edit ---- */
+let sdraft = null
+function openSupp(key, id) {
+  const ex = id ? suppList().find(s => s.id === id) : null
+  if (!ex && !key) {
+    sdraft = null
+    sheet(`<div class="sh-head"><h2>Add supplement</h2><button class="mini" data-act="close">Close</button></div>
+    <p class="muted">Pick one to start. You can change the name and dose next.</p>
+    <div class="spick">${Object.entries(SUPP).filter(([k]) => k !== 'other').map(([k, p]) => `<button class="btn" data-act="sadd" data-v="${k}">${esc(p.n)}</button>`).join('')}<button class="btn" data-act="sadd" data-v="other">Something else</button></div>
+    <p class="muted" style="margin-top:12px">Protein powder? Add it as a food in Today so its protein and calories count.</p>`)
+    return
+  }
+  const P = SUPP[ex ? ex.key : key] || SUPP.other
+  sdraft = ex ? { ...ex, load: ex.load ? { ...ex.load } : null } : { key: SUPP[key] ? key : 'other', name: P.n, dose: P.dose || null, unit: P.u, times: 1, remind: '08:00', load: null, had: false }
+  suppForm()
+}
+function suppForm() {
+  const d = sdraft, ex = d.id ? suppList().find(s => s.id === d.id) : null, k = d.key, P = SUPP[k] || SUPP.other
+  const kg = latestKg(), loadDose = kg ? Math.min(30, Math.max(15, Math.round(kg * .3))) : 20
+  const units = [...new Set([...(P.units || SUNITS), d.unit])]
+  const v = x => x == null ? '' : esc(String(x))
+  const ld = d.load ? (d.load.dose || loadDose) : loadDose, ended = d.load && d.load.from && dayNum(today()) - dayNum(d.load.from) >= (d.load.days || 5)
+  sheet(`<div class="sh-head"><h2>${ex ? 'Edit supplement' : 'Add supplement'}</h2><button class="mini" data-act="close">Close</button></div>
+  <div class="pform">
+    <label class="full" for="sname">Name<input id="sname" autocomplete="off" value="${v(d.name)}" placeholder="Like ashwagandha"></label>
+    <label for="sdose">Dose${k === 'creatine' ? '' : ' (from the label)'}<input id="sdose" inputmode="decimal" autocomplete="off" value="${v(d.dose)}" placeholder="${k === 'creatine' ? '5' : 'optional'}"></label>
+    <label for="sunit">Unit<select id="sunit">${units.map(u => `<option${u === d.unit ? ' selected' : ''}>${esc(u)}</option>`).join('')}</select></label>
+  </div>
+  <p class="fl">How often</p>
+  <div class="chips" role="group" aria-label="Times a day">${[1, 2, 3].map(n => `<button class="chip" data-act="stimes" data-v="${n}" aria-pressed="${(Number(d.times) || 1) === n}">${n === 1 ? 'Once a day' : n + ' times a day'}</button>`).join('')}</div>
+  <p class="fl">Reminder</p>
+  <div class="pform"><label for="stime">Time<input id="stime" type="time" value="${v(d.remind || '08:00')}"></label><label class="schk"><input id="snorem" type="checkbox"${d.remind ? '' : ' checked'}> No reminder</label></div>
+  ${k === 'creatine' ? `<p class="fl">Loading phase</p>
+  <div class="chips" role="group" aria-label="Loading phase"><button class="chip" data-act="sload" data-v="0" aria-pressed="${!d.load}">No, just the daily dose</button><button class="chip" data-act="sload" data-v="1" aria-pressed="${!!d.load}">Load for 5 days</button></div>
+  <p class="muted">${!d.load ? 'Skipping the load works just as well. Your muscles fill up in about 4 weeks instead of 1.' : ended ? `You loaded for 5 days from ${esc(fmtDate(parseDay(d.load.from).getTime()))}. You’re on your daily dose now.` : `${ex && d.load.from < today() ? 'Loading now' : 'Starting today'}: ${fmt(ld)} g a day as 4 doses of ${fmt(Math.round(ld / 4 * 10) / 10)} g for 5 days (about 0.3 g per kg${kg ? ' of your weight' : ' for a 150 lb person'}), then your daily dose. Splitting it up is easier on your stomach.`}</p>
+  <label class="schk"><input id="shad" type="checkbox"${d.had ? ' checked' : ''}> I’ve already been taking it daily for 4+ weeks</label>` : ''}
+  ${P.nut ? `<p class="muted">Each dose counts toward your ${esc(NUT[P.nut].n)} total in Nutrients${P.nut === 'vd' ? ' (40 IU = 1 mcg)' : ''}, and the System warns you if you go over the safe upper limit.</p>` : ''}
+  ${ex && ex.remind ? `<p class="fl">Phone reminder</p><div class="facts small"><a class="btn sm" href="${esc(gcalUrl([ex]))}" target="_blank" rel="noopener noreferrer">Google Calendar</a><button class="btn sm" data-act="sics" data-id="${esc(ex.id)}">Apple or Outlook calendar</button></div>` : ''}
+  <div class="row end">${ex ? `<button class="btn danger" data-act="sdel" data-id="${esc(ex.id)}">Remove</button>` : `<button class="btn ghost" data-act="sadd">Back</button>`}<button class="btn go" data-act="ssave">${ex ? 'Save' : 'Add'}</button></div>`)
+  d._loadDose = loadDose
+}
+function sDraftIn() {
+  if (!sdraft) return
+  const g = id => ($(id) || {}).value
+  if ($('sname')) sdraft.name = String(g('sname') || '').trim().slice(0, 50)
+  if ($('sdose')) sdraft.dose = num(g('sdose'))
+  if (SUNITS.includes(g('sunit'))) sdraft.unit = g('sunit')
+  const nr = $('snorem'); if (nr) sdraft.remind = nr.checked ? '' : /^\d\d:\d\d$/.test(g('stime') || '') ? g('stime') : ''
+  const h = $('shad'); if (h) sdraft.had = h.checked
+}
+function sSave() {
+  sDraftIn(); const d = sdraft; if (!d) return
+  if (!d.name) { toast('Give it a name'); return }
+  if (d.dose != null && d.dose > 100000) { toast('That dose looks too big'); return }
+  const list = suppList().slice(), i = d.id ? list.findIndex(s => s.id === d.id) : -1
+  const doc = { id: d.id || 's' + rid(), key: SUPP[d.key] ? d.key : 'other', name: d.name, dose: d.dose, unit: d.unit, times: Math.max(1, Math.min(3, Number(d.times) || 1)), remind: d.remind, added: d.added || today(), on: true }
+  if (d.key === 'creatine') {
+    if (d.had) doc.had = true
+    if (d.load) doc.load = { from: d.load.from || today(), days: 5, dose: d.load.dose || d._loadDose || 20 }
+  }
+  if (i >= 0) list[i] = doc; else list.push(doc)
+  setSetting({ supps: list, suppAsk: 1 })
+  closeSheet()
+  toast(i >= 0 ? 'Supplement saved' : `${doc.name} added${doc.remind ? `. Reminder at ${t12(doc.remind)}` : ''}`)
+}
+function sDel(id) {
+  const list = suppList(), s = list.find(x => x.id === id); if (!s) return
+  setSetting({ supps: list.filter(x => x.id !== id) })
+  closeSheet()
+  undoable(`${s.name} removed`, () => setSetting({ supps: [...suppList(), s] }))
+}
+
+/* ---- calendar reminders ---- */
+function gcalUrl(list) {
+  const s = list[0]; if (!s) return 'https://calendar.google.com/'
+  const st = sStart(s.remind), en = new Date(st.getTime() + 5 * 60e3), f = x => `${x.getFullYear()}${pad(x.getMonth() + 1)}${pad(x.getDate())}T${pad(x.getHours())}${pad(x.getMinutes())}00`
+  const names = list.map(x => x.name + (sDoseTxt(x, today()) ? ` (${sDoseTxt(x, today())})` : ''))
+  let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '' } catch (e) {}
+  const q = new URLSearchParams({ action: 'TEMPLATE', text: list.length === 1 ? `Take ${s.name}` : 'Take your supplements', details: `Iron System reminder: ${names.join(', ')}. Check it off in the app.`, dates: `${f(st)}/${f(en)}`, recur: 'RRULE:FREQ=DAILY' })
+  if (tz) q.set('ctz', tz)
+  return 'https://calendar.google.com/calendar/render?' + q.toString()
+}
+function sStart(hm) {
+  const [h, m] = (hm || '08:00').split(':').map(Number), x = new Date(); x.setHours(h, m, 0, 0)
+  if (x.getTime() < Date.now()) x.setDate(x.getDate() + 1)
+  return x
+}
+function icsText(list) {
+  const f = x => `${x.getFullYear()}${pad(x.getMonth() + 1)}${pad(x.getDate())}T${pad(x.getHours())}${pad(x.getMinutes())}00`
+  const now = new Date(), stamp = `${now.getUTCFullYear()}${pad(now.getUTCMonth() + 1)}${pad(now.getUTCDate())}T${pad(now.getUTCHours())}${pad(now.getUTCMinutes())}00Z`
+  const clean = t => String(t).replace(/[\\;,]/g, m => '\\' + m).replace(/\n/g, ' ')
+  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Iron System//Supplements//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH']
+  for (const s of list) {
+    const st = sStart(s.remind), dose = sDoseTxt(s, today())
+    L.push('BEGIN:VEVENT', `UID:iron-${s.id}@iron-system`, `DTSTAMP:${stamp}`, `DTSTART:${f(st)}`, 'DURATION:PT5M', 'RRULE:FREQ=DAILY', `SUMMARY:${clean('Take ' + s.name + (dose ? ` (${dose})` : ''))}`, `DESCRIPTION:${clean('Iron System reminder. Check it off in the app.')}`, 'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${clean('Take ' + s.name)}`, 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT')
+  }
+  L.push('END:VCALENDAR')
+  return L.join('\r\n') + '\r\n'
+}
+async function sIcs(id) {
+  const list = suppList().filter(s => s.remind && (!id || s.id === id)); if (!list.length) return
+  if (!dl) { toast('Calendar files can’t be saved here. Use Google Calendar instead.'); return }
+  try { await dl.save({ filename: list.length === 1 ? `${list[0].name.replace(/[^\w ]+/g, '').trim().replace(/\s+/g, '-').toLowerCase() || 'supplement'}-reminder.ics` : 'supplement-reminders.ics', data: icsText(list) }); toast('Calendar file saved. Open it to add the reminder.') }
+  catch (e) { if (!e || e.code !== 'declined') toast('That file couldn’t be saved here. Try Google Calendar.') }
+}
+
+/* ---- the System reminder pop-up ---- */
+const sAlerted = new Set()
+let sAlertKey = ''
+function sCheck() {
+  if (!ready || !document.body) return
+  const d = today(); if (sAlertKey !== d) { sAlertKey = d; sAlerted.clear(); try { const j = JSON.parse(localStorage.getItem('iron-salert') || '{}'); if (j.d === d) for (const id of j.ids || []) sAlerted.add(id) } catch (e) {} }
+  const due = sDue(d).filter(s => !sAlerted.has(s.id)); if (!due.length) return
+  const s = due[0]
+  sAlerted.add(s.id)
+  try { localStorage.setItem('iron-salert', JSON.stringify({ d, ids: [...sAlerted] })) } catch (e) {}
+  let el = $('salert')
+  if (!el) { el = document.createElement('div'); el.id = 'salert'; el.className = 'salert'; el.setAttribute('role', 'alert'); document.body.appendChild(el) }
+  el.dataset.id = s.id
+  el.innerHTML = `<div class="sah"><i aria-hidden="true">!</i><span>Notice</span></div><p>Daily supplement: <b>${esc(s.name)}</b>${sDoseTxt(s, d) ? `, ${esc(sDoseTxt(s, d))}` : ''}${sTimes(s, d) > 1 ? ` (${sTaken(d, s.id)} of ${sTimes(s, d)} doses)` : ''}.</p><div class="row end"><button class="btn ghost sm" data-act="sdismiss">Later</button><button class="btn go sm" data-act="stake" data-id="${esc(s.id)}"${sTimes(s, d) > 1 ? ` data-v="${sTaken(d, s.id) + 1}"` : ' data-v="1"'}>Mark taken</button></div>`
+  el.classList.remove('on'); void el.offsetWidth; el.classList.add('on')
+  sfx('quest')
+}
+function hideSAlert(id) { const el = $('salert'); if (el && (!id || el.dataset.id === id)) el.classList.remove('on') }
+setInterval(sCheck, 20000)
+document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(sCheck, 1200) })
+
+/* ---- home ---- */
+function suppRow() {
+  const list = suppList().filter(s => s.on !== false); if (!list.length) return null
+  const d = today(), left = list.filter(s => !sDone(s, d)), due = sDue(d)
+  if (!left.length) return ['ok', list.length === 1 ? `${list[0].name} taken` : 'Supplements taken', list.map(s => s.name).join(', '), 'tab:supps']
+  const one = left.length === 1 && sTaken(d, left[0].id) ? `${left[0].name}: ${sTaken(d, left[0].id)} of ${sTimes(left[0], d)} doses` : ''
+  return [due.length ? 'todo' : 'part', one || (left.length === 1 ? `${left[0].name} not taken` : `${left.length} supplements to take`), left.map(s => s.name + (s.remind ? ` at ${t12(s.remind)}` : '')).join(', '), 'tab:supps']
+}
+function vSuppAsk() {
+  if (suppList().length || S.settings.suppAsk) return ''
+  return `<section class="win">
+  <div class="bar"><span>Supplements</span></div>
+  <p style="margin:0 0 12px">Do you take creatine or any other supplements? The System can remind you each day and keep your streak.</p>
+  <div class="facts"><button class="btn go" data-act="sadd" data-v="creatine">Creatine</button><button class="btn" data-act="sadd">Something else</button><button class="btn ghost" data-act="snone">No</button></div>
+</section>`
+}
+function cleanSupps(a) {
+  if (!Array.isArray(a)) return []
+  return a.filter(s => s && s.id && s.name).slice(0, 30).map(s => {
+    const o = { id: String(s.id).slice(0, 30), key: SUPP[s.key] ? s.key : 'other', name: String(s.name).slice(0, 50), dose: Number(s.dose) > 0 ? Number(s.dose) : null, unit: SUNITS.includes(s.unit) ? s.unit : 'serving', times: Math.max(1, Math.min(3, Number(s.times) || 1)), remind: /^\d\d:\d\d$/.test(s.remind || '') ? s.remind : '', added: /^\d{4}-\d\d-\d\d$/.test(s.added || '') ? s.added : today(), on: s.on !== false }
+    if (s.had) o.had = true
+    if (s.load && /^\d{4}-\d\d-\d\d$/.test(s.load.from || '')) o.load = { from: s.load.from, days: Math.max(3, Math.min(7, Number(s.load.days) || 5)), dose: Math.max(5, Math.min(40, Number(s.load.dose) || 20)) }
+    return o
+  })
+}
+function nutrAct(a, el) {
+  const v = el.dataset.v, id = el.dataset.id
+  switch (a) {
+    case 'nview': nutrView = v === 'week' ? 'week' : 'day'; render(true); return true
+    case 'nutinfo': openNut(v); return true
+    case 'fatinfo': openFats(); return true
+    case 'stake': sTake(id, v); return true
+    case 'sadd': openSupp(v || null); return true
+    case 'sedit': openSupp(null, id); return true
+    case 'stimes': if (sdraft) { sDraftIn(); sdraft.times = +v || 1; suppForm() } return true
+    case 'sload': if (sdraft) { sDraftIn(); sdraft.load = +v ? (sdraft.load || { from: today(), days: 5, dose: sdraft._loadDose || 20 }) : null; suppForm() } return true
+    case 'ssave': sSave(); return true
+    case 'sdel': sDel(id); return true
+    case 'sics': sIcs(id); return true
+    case 'snone': setSetting({ suppAsk: 1 }); toast('Got it. You can add supplements any time in Nutrition'); return true
+    case 'sdismiss': hideSAlert(); return true
+  }
+  return false
+}
 
 /* ---------- accounts and sync (website) ---------- */
 // Signed in, the log is kept in this browser under the account (a cache, so it opens offline) and every change is also
@@ -5057,7 +5725,7 @@ document.addEventListener('submit', e => {
 /* ---------- start ---------- */
 function start(d) {
   d = d || {}
-  const tabs = ['home', 'food', 'nbody', 'quests', 'train', 'muscles', 'plan', 'stats']
+  const tabs = ['home', 'food', 'nbody', 'nutr', 'supps', 'quests', 'train', 'muscles', 'plan', 'stats']
   if (tabs.includes(d.tab)) { tab = d.tab; landed = true } else if (d.tab === 'routines') { tab = 'plan'; planTab = 'routines' } else if (d.tab === 'records') { tab = 'stats'; statTab = 'records' }
   if (['log', 'training', 'cardio', 'records'].includes(d.statTab)) statTab = d.statTab
   if (d.tab === 'stats' && d.statTab === 'body') tab = 'nbody'
