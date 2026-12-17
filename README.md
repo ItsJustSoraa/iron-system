@@ -23,7 +23,8 @@ A free workout, nutrition and strength-rank tracker styled like a game system.
 
 - Food data: USDA National Nutrient Database for Standard Reference (public domain)
 - Strength standards: [Strength Level](https://strengthlevel.com/strength-standards)
-- Exercise drawings: [Workout Guide](https://github.com/bryllim/workout-guide) by Bryl Lim, based on pose artwork from [everkinetic](https://github.com/everkinetic/data)
+- Exercise drawings: [Workout Guide](https://github.com/bryllim/workout-guide) by Bryl Lim, based on pose artwork from [Everkinetic](https://github.com/everkinetic/data), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The drawings in `img/` were recoloured, merged and compressed for this app and stay under CC BY-SA 4.0.
+- Body figure on the muscle map: [react-native-body-highlighter](https://www.npmjs.com/package/react-native-body-highlighter) by Hicham ELABBASSI (MIT, see `vendor/body-highlighter-LICENSE.txt`)
 - Accounts and sync: [Firebase](https://firebase.google.com) JavaScript SDK (Apache 2.0, see `vendor/firebase-LICENSES.txt`)
 - Barcode reading: [html5-qrcode](https://github.com/mebjas/html5-qrcode) (Apache 2.0, see `vendor/html5-qrcode-LICENSE.txt`)
 
