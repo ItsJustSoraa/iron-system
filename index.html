@@ -906,6 +906,8 @@ body.hasresume .rest{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
 .top{padding-top:env(safe-area-inset-top,0px)}
 .qrcam{width:100%;min-height:240px;margin:4px 0 10px;background:#000;border:1px solid rgb(160 225 255 / .55);box-shadow:0 0 12px rgb(56 172 255 / .45);overflow:hidden}
 .qrcam video{display:block;width:100%!important;height:auto!important}
+.updbar{position:fixed;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 16px;background:rgb(8 26 58 / .97);border:1px solid var(--hit);box-shadow:0 0 18px rgb(73 197 255 / .45);font-size:15px;max-width:560px;margin:0 auto}
+.updbar[hidden]{display:none}
 /* site: accounts */
 .acbtns{display:grid;gap:10px;margin-top:18px}
 .acbtns .btn{width:100%}
@@ -935,6 +937,7 @@ body.hasresume .rest{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
   <div class="rbtns"><button class="btn sm" data-act="rest" data-v="-15" aria-label="15 seconds less">−15</button><button class="btn sm" data-act="rest" data-v="15" aria-label="15 seconds more">+15</button><button class="btn sm" data-act="rest" data-v="0">Skip</button></div>
   <div class="rbar"><i id="rfill"></i></div>
 </div>
+<div id="updbar" class="updbar" role="status" hidden><span>A new version of Iron System is ready.</span><button class="btn sm go" data-act="reloadapp">Reload</button></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <div id="ctip" hidden></div>
 <div id="snack" class="snack" role="status" aria-live="polite"><span id="snackt"></span><button data-act="undo">Undo</button></div>
@@ -4334,6 +4337,7 @@ function act(a, el) {
   if (/^ac(new|in|guest|show|reset|merge|out2?|del)$/.test(a) && acAct(a, el)) return
   if (a === 'rest') { adjRest(+v); return }
   if (a === 'muscle') { msel = MUS[v] ? v : 'chest'; render(true); return }
+  if (a === 'reloadapp') { flushNow(); setTimeout(() => location.reload(), 150); return }
   if (a === 'fphoto') { stopCam().then(startPhotoScan); return }
   if (a === 'ftype') { stopCam().then(() => openCodeEntry(false)); return }
   if (a === 'mview') { MVIEW = v === 'rank' ? 'rank' : 'sets'; render(true); return }
@@ -4886,7 +4890,22 @@ if (hot && hot.snapshot) hot.snapshot(() => ({ tab, planTab, statTab, statRange,
 if (hot && hot.ready) hot.ready(start); else start((hot && hot.data) || {})
 }
 
-if ('serviceWorker' in navigator && isSecureContext) addEventListener('load', () => { navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(r => setTimeout(() => { if (r.active) r.active.postMessage('warm') }, 6000)).catch(() => {}) })
+if ('serviceWorker' in navigator && isSecureContext) {
+  // a new version takes over in the background; offer a reload instead of leaving the old page on screen
+  let hadCtrl = !!navigator.serviceWorker.controller
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadCtrl) { hadCtrl = true; return }
+    const b = document.getElementById('updbar'); if (b) b.hidden = false
+  })
+  addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').then(reg => {
+      const check = () => reg.update().catch(() => {})
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) check() })
+      setInterval(check, 30 * 60 * 1000)
+      return navigator.serviceWorker.ready
+    }).then(r => setTimeout(() => { if (r.active) r.active.postMessage('warm') }, 6000)).catch(() => {})
+  })
+}
 </script>
 </body>
 </html>
