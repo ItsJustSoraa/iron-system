@@ -7,8 +7,10 @@ A free workout, nutrition and strength-rank tracker styled like a game system.
 ## Using it
 
 - Open the link on your phone. On iPhone, tap **Share → Add to Home Screen**; on Android, tap **Install app** or **Add to Home screen** in the browser menu. It then opens full screen like an app and works offline.
-- Everything you log is saved **on your own device**. Nobody else who uses this site can see it, and nothing is sent to a server.
-- Make a backup now and then in **Settings → Download backup**. You can restore it on another device from the same screen.
+- **With a free account** (email and password), your log syncs to every device you sign in on. It's stored in this site's Firebase database, and the database rules let each account read and write only its own records. You can delete your account and everything in it from **Settings**.
+- **Without an account**, everything stays on your own device and nothing is sent anywhere.
+- Either way, the app keeps a copy on the device, so it opens and logs offline. Changes made offline upload when you reconnect.
+- You can download a backup in **Settings → Download backup** and restore it from the same screen.
 
 ## What's inside
 
@@ -22,6 +24,7 @@ A free workout, nutrition and strength-rank tracker styled like a game system.
 - Food data: USDA National Nutrient Database for Standard Reference (public domain)
 - Strength standards: [Strength Level](https://strengthlevel.com/strength-standards)
 - Exercise drawings: [Workout Guide](https://github.com/bryllim/workout-guide) by Bryl Lim, based on pose artwork from [everkinetic](https://github.com/everkinetic/data)
+- Accounts and sync: [Firebase](https://firebase.google.com) JavaScript SDK (Apache 2.0, see `vendor/firebase-LICENSES.txt`)
 - Barcode reading: [html5-qrcode](https://github.com/mebjas/html5-qrcode) (Apache 2.0, see `vendor/html5-qrcode-LICENSE.txt`)
 
 The science behind the training and nutrition numbers is listed inside the app.

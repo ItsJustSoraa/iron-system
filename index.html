@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Iron System: a free workout, nutrition and strength-rank tracker styled like a game system. It runs in your browser and saves to your own device.">
+<meta name="description" content="Iron System: a free workout, nutrition and strength-rank tracker styled like a game system. Use it with a free account to sync your log across devices, or without one.">
 <meta name="theme-color" content="#000208">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
@@ -890,6 +890,28 @@ body.hasresume .rest{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
 .top{padding-top:env(safe-area-inset-top,0px)}
 .qrcam{width:100%;min-height:240px;margin:4px 0 10px;background:#000;border:1px solid rgb(160 225 255 / .55);box-shadow:0 0 12px rgb(56 172 255 / .45);overflow:hidden}
 .qrcam video{display:block;width:100%!important;height:auto!important}
+/* site: accounts */
+.acbtns{display:grid;gap:10px;margin-top:18px}
+.acbtns .btn{width:100%}
+.acform{display:grid;gap:12px;margin-top:6px}
+.acform label{display:grid;gap:6px;font-size:13px;color:var(--mute)}
+.acform .muted{margin:-4px 0 0}
+.pwrow{display:flex;gap:8px;align-items:stretch}
+.pwrow input{flex:1}
+.pwrow .mini{min-height:46px}
+.acerr{margin:0;color:#ffb3ba;font-size:14px}
+.acerr.ok{color:#9be7c4}
+.acerr:empty{display:none}
+.linkb{background:none;border:0;padding:4px 2px;color:#8fdcff;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.acalt{margin-top:16px}
+.acct{display:grid;gap:4px;padding:12px 14px;margin-bottom:10px;border:1px solid rgb(90 190 255 / .4);background:rgb(10 30 64 / .4)}
+.acct b{font-weight:600;overflow-wrap:anywhere}
+.acct span{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:9px}
+.acct span:empty{display:none}
+.acct span::before{content:"";width:8px;height:8px;background:#93b3d2;flex:none;transform:rotate(45deg)}
+.acct span[data-s=ok]::before{background:#5fe3a1;box-shadow:0 0 8px #5fe3a1}
+.acct span[data-s=busy]::before{background:#ffd166}
+.acct span[data-s=bad]::before{background:var(--red)}
 </style>
 <button id="resume" class="resume" data-act="resume" hidden><span class="rdot" aria-hidden="true"></span><span class="rl">Workout in progress</span><b id="resumet">0:00</b><span class="rgo">Resume</span></button>
 <div id="rest" class="rest" hidden role="timer" aria-live="off">
@@ -1499,7 +1521,7 @@ function put(coll, id, data) {
   else if (map) map.set(id, { ...data, id })
   else S.settings = { ...DEF, ...data }
   ver++
-  if (mode === 'local') { saveLocal(); return Promise.resolve() }
+  if (mode === 'local') { saveLocal(); if (cloud) cloudPut(coll, id, data === DEL ? null : data); return Promise.resolve() }
   if (mode !== 'db') return Promise.resolve()
   const key = coll + '/' + id
   const q = queues[key] || (queues[key] = { busy: null, data: undefined })
@@ -1528,7 +1550,7 @@ async function flush(key, q) {
 }
 let saveWarned = false
 function saveLocal() {
-  try { localStorage.setItem(LSK, JSON.stringify({ workouts: [...S.workouts.values()], routines: [...S.routines.values()], body: [...S.body.values()], cardio: [...S.cardio.values()], daily: [...S.daily.values()], food: [...S.food.values()], foods: [...S.foods.values()], settings: S.settings })) } catch (e) { if (!saveWarned) { saveWarned = true; toast('This device is out of space for your log. Download a backup in Settings.') } }
+  try { localStorage.setItem(lsKey(), JSON.stringify({ workouts: [...S.workouts.values()], routines: [...S.routines.values()], body: [...S.body.values()], cardio: [...S.cardio.values()], daily: [...S.daily.values()], food: [...S.food.values()], foods: [...S.foods.values()], settings: S.settings })) } catch (e) { if (!saveWarned) { saveWarned = true; toast('This device is out of space for your log. Download a backup in Settings.') } }
 }
 function saveNow() {
   if (!active) return
@@ -1556,25 +1578,13 @@ function goLocal() {
   mode = 'local'
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist() } catch (e) {}
   if (!dl) dl = { save: async ({ filename, data }) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' })); a.download = filename; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove() }, 1500) } }
-  try {
-    const j = JSON.parse(localStorage.getItem(LSK) || 'null')
-    if (j) {
-      S.workouts = new Map((j.workouts || []).filter(w => w && w.id).map(w => [w.id, w]))
-      S.routines = new Map((j.routines || []).filter(r => r && r.id).map(r => [r.id, r]))
-      S.body = new Map((j.body || []).filter(b => b && b.id).map(b => [b.id, b]))
-      S.cardio = new Map((j.cardio || []).filter(c => c && c.id).map(c => [c.id, c]))
-      S.daily = new Map((j.daily || []).filter(d => d && d.id).map(d => [d.id, d]))
-      S.food = new Map((j.food || []).filter(d => d && d.id).map(d => [d.id, d]))
-      S.foods = new Map((j.foods || []).filter(d => d && d.id).map(d => [d.id, d]))
-      S.settings = { ...DEF, ...(j.settings || {}) }
-    }
-  } catch (e) {}
+  loadCache()
   ver++; ready = true
   syncActive(false)
   render()
 }
 async function connect() {
-  if (!window.claude || !window.claude.use) { goLocal(); return }
+  if (!window.claude || !window.claude.use) { startSite(); return }
   const timer = setTimeout(() => { if (!ready) { slow = true; render() } }, 10000)
   let d = null
   try { d = await window.claude.use('db') } catch (e) {}
@@ -3669,6 +3679,7 @@ function sheet(html) {
   icons(dlg)
   if (!dlg.open) { try { dlg.showModal() } catch (e) { dlg.setAttribute('open', '') } }
   dlg.scrollTop = 0
+  cloudUI()
 }
 function closeSheet() { stopCam(); if (dlg.open) dlg.close(); else dlg.removeAttribute('open') }
 dlg.addEventListener('close', () => { stopDemo(); pickFor = null; draft = null; pendingRestore = null; liftEx = null; if (pendingRender) render() })
@@ -4039,6 +4050,7 @@ function recDetail(ex) {
 function openSettings() {
   const s = S.settings
   sheet(`<div class="sh-head"><h2>Settings</h2><button class="mini" data-act="close">Close</button></div>
+  ${acctSection()}
   <h3>Weight units</h3>
   <div class="seg">${['lb', 'kg'].map(u => `<button class="btn sm${unitW() === u ? ' on' : ''}" data-act="unit" data-v="${u}" aria-pressed="${unitW() === u}">${u === 'lb' ? 'lb and miles' : 'kg and km'}</button>`).join('')}</div>
   <p class="muted" style="margin-top:8px">Switching doesn’t convert numbers you’ve already logged or typed in.</p>
@@ -4056,7 +4068,7 @@ function openSettings() {
   <input id="restin" data-f="rest" inputmode="numeric" value="${esc(s.rest)}" autocomplete="off">
   <p class="muted" style="margin-top:6px">Routines from the builder use their own rest times.</p>
   <h3>Backup</h3>
-  <p class="muted">${mode === 'db' ? 'Your log is saved to your Claude account, so it’s the same wherever you open this page.' : 'Your log is saved on this device only, so other people using this site never see it. Add the site to your Home Screen so your phone keeps it, and download a backup now and then.'} A backup file is cheap insurance.</p>
+  <p class="muted">${mode === 'db' ? 'Your log is saved to your Claude account, so it’s the same wherever you open this page.' : cloud ? 'Your log is saved to your account, so it’s the same on every device you sign in on.' : 'Your log is saved on this device only. Create an account above to keep it on every device, or download a backup now and then.'} A backup file is cheap insurance.</p>
   <div class="seg">${dl ? '<button class="btn" data-act="export">Download backup</button>' : ''}<button class="btn" data-act="copy">Copy backup</button></div>
   <label class="fl" for="restorefile">Restore from a backup file</label>
   <input type="file" id="restorefile" accept=".json,application/json">
@@ -4180,6 +4192,7 @@ function act(a, el) {
   const i = +el.dataset.i, j = +el.dataset.j, id = el.dataset.id, v = el.dataset.v
   if (a === 'tab') { tab = v === 'log' ? 'stats' : v; if (v === 'log') statTab = 'log'; closeSheet(); window.scrollTo(0, 0); render(true); return }
   if (a === 'close') { closeSheet(); return }
+  if (/^ac(new|in|guest|show|reset|merge|out2?|del)$/.test(a) && acAct(a, el)) return
   if (a === 'rest') { adjRest(+v); return }
   if (a === 'muscle') { msel = MUS[v] ? v : 'chest'; render(true); return }
   if (a === 'fphoto') { stopCam().then(startPhotoScan); return }
@@ -4378,6 +4391,338 @@ const flushNow = () => {
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) flushNow(); else { tick(); keepAwake() } })
 addEventListener('pagehide', flushNow)
+
+/* ---------- accounts and sync (website) ---------- */
+// Signed in, the log is kept in this browser under the account (a cache, so it opens offline) and every change is also
+// sent to the account. Changes not yet confirmed wait in an outbox kept on the device, so closing the app offline loses nothing.
+const FBC = {"apiKey": "AIzaSyCvP11baLPs06GEKpULlGnE_4vkcMlSKLA", "authDomain": "iron-system-29abb.firebaseapp.com", "projectId": "iron-system-29abb", "storageBucket": "iron-system-29abb.firebasestorage.app", "messagingSenderId": "1087794573950", "appId": "1:1087794573950:web:26bf7e914d4cde480e1e2f"}
+const ACK = 'iron-acct', WELK = 'iron-welcomed'
+let cloud = null, fbP = null, pend = {}, held = {}, outbox = {}, lastU = 0, acUser = null, acRetry = 0
+const recKey = (c, id) => c + '~' + String(id).replace(/\//g, '_')
+const lsKey = () => cloud ? LSK + ':' + cloud.uid : LSK
+const ckey = (c, x) => LSK + ':' + c.uid + x
+const nextU = () => (lastU = Math.max(Date.now(), lastU + 1))
+const fb = () => fbP || (fbP = import('./vendor/fb.js').then(m => { m.init(FBC); return m }).catch(e => { fbP = null; throw e }))
+const mapOf = c => c === 'workouts' ? S.workouts : c === 'routines' ? S.routines : c === 'body' ? S.body : c === 'cardio' ? S.cardio : c === 'daily' ? S.daily : c === 'foodlog' ? S.food : c === 'foods' ? S.foods : null
+const COLLS = ['workouts', 'routines', 'body', 'cardio', 'daily', 'foodlog', 'foods']
+const hasLog = () => COLLS.some(c => mapOf(c).size > 0)
+const outN = () => Object.keys(outbox).length
+function readAcct() { try { const a = JSON.parse(localStorage.getItem(ACK) || 'null'); return a && a.uid ? a : null } catch (e) { return null } }
+function saveOut() { if (cloud) try { localStorage.setItem(ckey(cloud, ':out'), JSON.stringify(outbox)) } catch (e) {} }
+function loadOut() { try { outbox = (cloud && JSON.parse(localStorage.getItem(ckey(cloud, ':out')) || '{}')) || {} } catch (e) { outbox = {} } }
+const sinceGet = () => cloud ? +(localStorage.getItem(ckey(cloud, ':since')) || 0) || 0 : 0
+
+function loadCache() {
+  for (const k of ['workouts', 'routines', 'body', 'cardio', 'daily', 'food', 'foods']) S[k] = new Map()
+  S.settings = { ...DEF }
+  try {
+    const j = JSON.parse(localStorage.getItem(lsKey()) || 'null')
+    if (j) {
+      S.workouts = new Map((j.workouts || []).filter(w => w && w.id).map(w => [w.id, w]))
+      S.routines = new Map((j.routines || []).filter(r => r && r.id).map(r => [r.id, r]))
+      S.body = new Map((j.body || []).filter(b => b && b.id).map(b => [b.id, b]))
+      S.cardio = new Map((j.cardio || []).filter(c => c && c.id).map(c => [c.id, c]))
+      S.daily = new Map((j.daily || []).filter(d => d && d.id).map(d => [d.id, d]))
+      S.food = new Map((j.food || []).filter(d => d && d.id).map(d => [d.id, d]))
+      S.foods = new Map((j.foods || []).filter(d => d && d.id).map(d => [d.id, d]))
+      S.settings = { ...DEF, ...(j.settings || {}) }
+    }
+  } catch (e) {}
+}
+
+function startSite() {
+  const a = FBC && readAcct()
+  if (a) { cloud = { uid: a.uid, email: a.email || '', live: false, st: 'wait' }; loadOut() }
+  goLocal()
+  if (cloud) cloudStart()
+  else if (FBC && !hasLog() && !localStorage.getItem(WELK)) openWelcome()
+}
+
+/* sending */
+function cloudPut(c, id, data) {
+  const k = recKey(c, id)
+  outbox[k] = { u: nextU(), c, i: String(id) }
+  saveOut()
+  if (cloud.live) send(k)
+  cloudUI()
+}
+function curData(c, id) {
+  if (c === 'meta') return id === 'settings' ? clone(S.settings) : null
+  const m = mapOf(c), x = m && m.get(id)
+  return x ? clone(x) : null
+}
+function send(k) {
+  const c = cloud, o = outbox[k]
+  if (!c || !c.live || !o) return
+  const data = curData(o.c, o.i)
+  pend[k] = (pend[k] || 0) + 1
+  fb().then(api => api.write(c.uid, k, o.c, o.i, data, o.u)).then(() => {
+    if (cloud !== c) return
+    if (outbox[k] && outbox[k].u === o.u) { delete outbox[k]; saveOut() }
+    if (o.c !== 'meta') savedKeys.add(o.c + '/' + o.i)
+  }, e => { if (cloud === c) cloudErr(e && e.code) }).finally(() => {
+    if (cloud !== c) return
+    if (pend[k] > 1) pend[k]--
+    else {
+      delete pend[k]
+      const h = held[k]; delete held[k]
+      if (h && !outbox[k] && h.u > o.u && applyOne(h)) { ver++; saveLocal(); syncActive(false); render() }
+    }
+    cloudUI()
+  })
+}
+function resendAll() { if (cloud && cloud.live) for (const k of Object.keys(outbox)) if (!pend[k]) send(k) }
+
+/* receiving */
+function applyOne(r) {
+  let data = null
+  if (!r.del) { try { data = JSON.parse(r.j) } catch (e) { return false } }
+  if (r.c === 'meta') {
+    if (r.id !== 'settings' || !data || setPending) return false
+    S.settings = { ...DEF, ...data }
+    return true
+  }
+  const m = mapOf(r.c)
+  if (!m) return false
+  if (data == null) m.delete(r.id); else m.set(r.id, { ...data, id: r.id })
+  return true
+}
+function onRecs(list, fromCache) {
+  const c = cloud
+  if (!c) return
+  let maxT = 0, n = 0, od = false
+  for (const r of list) {
+    if (r.t > maxT) maxT = r.t
+    if (pend[r.key]) { if (!held[r.key] || r.t >= held[r.key].t) held[r.key] = r; continue }
+    const o = outbox[r.key]
+    if (o) { if (r.u > o.u) { delete outbox[r.key]; od = true } else continue }
+    if (applyOne(r)) n++
+  }
+  if (od) saveOut()
+  if (!fromCache && maxT > sinceGet()) try { localStorage.setItem(ckey(c, ':since'), String(maxT)) } catch (e) {}
+  if (n) { ver++; saveLocal(); syncActive(fromCache); render() }
+  if (!fromCache) { acRetry = 0; c.st = 'ok'; if (!c.live) { c.live = true; resendAll() } }
+  cloudUI()
+}
+
+/* connection */
+async function cloudStart() {
+  const c = cloud
+  if (!c || c.unsubU) return
+  let api
+  try { api = await fb() } catch (e) { c.st = 'offline'; cloudUI(); setTimeout(() => { if (cloud === c && !c.unsubU) cloudStart() }, 20000); return }
+  if (cloud !== c || c.unsubU) return
+  c.unsubU = api.onUser(u => {
+    if (cloud !== c) return
+    if (u && u.uid === c.uid) { if (c.need) { c.need = false; cloudUI() } if (!c.unsub) listenNow(api, c) }
+    else { stopListen(c); c.need = true; c.st = 'signedout'; cloudUI() }
+  })
+}
+function listenNow(api, c) {
+  const s = sinceGet()
+  c.st = 'wait'
+  c.unsub = api.listen(c.uid, s ? s - 120000 : 0, onRecs, code => {
+    if (cloud !== c) return
+    c.unsub = null; c.live = false; c.st = 'error'
+    cloudErr(code); cloudUI()
+    acRetry = Math.min(acRetry + 1, 6)
+    setTimeout(() => { if (cloud === c && !c.unsub && !c.need) listenNow(api, c) }, 5000 * acRetry)
+  })
+}
+function stopListen(c) { if (c.unsub) { try { c.unsub() } catch (e) {} c.unsub = null } c.live = false }
+let errShown = 0
+function cloudErr(code) {
+  if (Date.now() - errShown < 60000) return
+  errShown = Date.now()
+  if (code === 'permission-denied') toast('Your account can’t save right now. Your changes are kept on this device.')
+  else if (code === 'resource-exhausted') toast('Syncing is paused until tomorrow. Your changes are kept on this device.')
+}
+addEventListener('online', () => { cloudUI(); resendAll() })
+addEventListener('offline', () => cloudUI())
+setInterval(resendAll, 30000)
+
+function cloudText() {
+  if (!cloud) return ''
+  if (cloud.need) return 'Signed out. Sign in again to keep syncing.'
+  const n = outN()
+  if (!navigator.onLine) return n ? `Offline. ${n} change${n === 1 ? '' : 's'} will upload when you reconnect.` : 'Offline. Changes upload when you reconnect.'
+  if (cloud.st === 'error') return 'Sync paused. Trying again shortly.'
+  if (!cloud.live) return 'Connecting…'
+  return n ? `Uploading ${n} change${n === 1 ? '' : 's'}…` : 'Synced'
+}
+function cloudUI() {
+  const e = $('acst')
+  if (!e) return
+  e.textContent = cloudText()
+  e.dataset.s = !cloud ? '' : cloud.need || cloud.st === 'error' ? 'bad' : !navigator.onLine || !cloud.live || outN() ? 'busy' : 'ok'
+}
+
+/* switching accounts on this device */
+function resetView() { active = null; hotActive = null; stopRest(); pend = {}; held = {} }
+function enterAccount(u, guest) {
+  // guest: null, or the device log to carry into the account ('all' includes settings)
+  flushNow()
+  const carry = guest ? COLLS.flatMap(c => [...mapOf(c).values()].map(x => ({ c, id: String(x.id), x: clone(x) }))) : []
+  const set = guest === 'all' ? clone(S.settings) : null
+  resetView()
+  cloud = { uid: u.uid, email: u.email || '', live: false, st: 'wait' }
+  try { localStorage.setItem(ACK, JSON.stringify({ uid: u.uid, email: u.email || '' })) } catch (e) {}
+  loadOut()
+  loadCache()
+  for (const r of carry) { mapOf(r.c).set(r.id, r.x); outbox[recKey(r.c, r.id)] = { u: nextU(), c: r.c, i: r.id } }
+  if (set) { S.settings = { ...DEF, ...set }; outbox[recKey('meta', 'settings')] = { u: nextU(), c: 'meta', i: 'settings' } }
+  saveOut(); saveLocal()
+  if (guest) try { localStorage.removeItem(LSK) } catch (e) {}
+  ver++; syncActive(false); render(true)
+  cloudStart()
+}
+function leaveAccount() {
+  const c = cloud
+  if (!c) return
+  flushNow()
+  stopListen(c)
+  if (c.unsubU) try { c.unsubU() } catch (e) {}
+  for (const x of ['', ':out', ':since']) try { localStorage.removeItem(ckey(c, x)) } catch (e) {}
+  try { localStorage.removeItem(ACK) } catch (e) {}
+  cloud = null; outbox = {}
+  resetView()
+  loadCache()
+  ver++; syncActive(false); render(true)
+  fb().then(api => api.out()).catch(() => {})
+}
+
+/* screens */
+function openWelcome() {
+  sheet(`<div class="sh-head"><h2>Welcome</h2></div>
+  <p>Iron System logs your training, food and cardio, and ranks your strength from E to S.</p>
+  <p class="muted">Make a free account to keep your log on every device you sign in on. Or start without one, and sign in later from Settings.</p>
+  <div class="acbtns"><button class="btn go" data-act="acnew">Create account</button><button class="btn" data-act="acin">Sign in</button><button class="btn ghost" data-act="acguest">Use without an account</button></div>`)
+}
+function openAuth(kind, note) {
+  const isNew = kind === 'new', em = cloud ? cloud.email : (readAcctEmail() || '')
+  sheet(`<div class="sh-head"><h2>${isNew ? 'Create account' : 'Sign in'}</h2><button class="mini" data-act="close">Close</button></div>
+  ${note ? `<p class="note">${esc(note)}</p>` : ''}
+  <form id="acform" class="acform" data-kind="${isNew ? 'new' : 'in'}" novalidate>
+    <label for="acemail">Email<input id="acemail" type="email" inputmode="email" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc(em)}"></label>
+    <label for="acpw">Password<span class="pwrow"><input id="acpw" type="password" autocomplete="${isNew ? 'new-password' : 'current-password'}"><button type="button" class="mini" data-act="acshow" aria-pressed="false">Show</button></span></label>
+    ${isNew ? '<p class="muted">At least 6 characters.</p>' : ''}
+    <p class="acerr" id="acerr" role="alert"></p>
+    <div class="row end">${isNew ? '' : '<button type="button" class="btn ghost" data-act="acreset">Forgot password</button>'}<button type="submit" class="btn go" id="acgo">${isNew ? 'Create account' : 'Sign in'}</button></div>
+  </form>
+  ${isNew && !cloud && hasLog() ? '<p class="muted">The log already on this device moves into your new account.</p>' : ''}
+  <p class="muted acalt">${isNew ? 'Already have an account? <button type="button" class="linkb" data-act="acin">Sign in</button>' : 'New here? <button type="button" class="linkb" data-act="acnew">Create an account</button>'}</p>`)
+  setTimeout(() => { const f = $(em ? 'acpw' : 'acemail'); if (f && matchMedia('(pointer:fine)').matches) f.focus() }, 50)
+}
+const readAcctEmail = () => { try { return localStorage.getItem('iron-email') || '' } catch (e) { return '' } }
+function authMsg(code) {
+  switch (code) {
+    case 'auth/invalid-email': return 'That email address doesn’t look right.'
+    case 'auth/email-already-in-use': return 'There’s already an account with that email. Sign in instead.'
+    case 'auth/weak-password': return 'Use at least 6 characters for the password.'
+    case 'auth/invalid-credential': case 'auth/wrong-password': case 'auth/user-not-found': case 'auth/invalid-login-credentials': return 'That email and password don’t match an account.'
+    case 'auth/too-many-requests': return 'Too many tries. Wait a few minutes, or reset your password.'
+    case 'auth/network-request-failed': return 'You’re offline. Connect to the internet and try again.'
+    case 'auth/operation-not-allowed': case 'auth/configuration-not-found': return 'Email sign-in isn’t turned on for this site yet.'
+    case 'auth/user-disabled': return 'This account has been turned off.'
+    case 'auth/missing-password': return 'Enter your password.'
+    case undefined: case null: case '': return 'Sign-in couldn’t load. Check your connection and try again.'
+    default: return 'That didn’t work. Try again.'
+  }
+}
+async function acSubmit() {
+  const f = $('acform')
+  if (!f || f.dataset.busy) return
+  const isNew = f.dataset.kind === 'new', email = $('acemail').value.trim(), pw = $('acpw').value, go = $('acgo')
+  const err = m => { const e = $('acerr'); if (e) { e.textContent = m; e.classList.remove('ok') } }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return err('Enter your email address.')
+  if (!pw) return err('Enter your password.')
+  if (isNew && pw.length < 6) return err('Use at least 6 characters for the password.')
+  f.dataset.busy = '1'; go.disabled = true; go.textContent = isNew ? 'Creating…' : 'Signing in…'; err('')
+  try {
+    const api = await fb()
+    const u = isNew ? await api.signUp(email, pw) : await api.signIn(email, pw)
+    try { localStorage.setItem('iron-email', u.email || email) } catch (e) {}
+    if (cloud && cloud.uid === u.uid) { cloud.email = u.email || email; closeSheet(); toast('Signed in'); if (!cloud.unsub) { cloud.need = false; cloudStart() } return }
+    if (cloud) leaveAccount()
+    try { localStorage.setItem(WELK, '1') } catch (e) {}
+    if (isNew) { enterAccount(u, hasLog() ? 'all' : null); closeSheet(); sfx('set'); toast('Account created. Your log now syncs.'); return }
+    if (hasLog()) { acUser = u; openMergeAsk(); return }
+    enterAccount(u, null); closeSheet(); toast('Signed in. Loading your log…')
+  } catch (e) {
+    err(authMsg(e && e.code))
+    delete f.dataset.busy; go.disabled = false; go.textContent = isNew ? 'Create account' : 'Sign in'
+  }
+}
+function openMergeAsk() {
+  const n = COLLS.reduce((a, c) => a + mapOf(c).size, 0)
+  sheet(`<div class="sh-head"><h2>Add this device’s log?</h2></div>
+  <p>This device has a log that isn’t in your account yet (${n} record${n === 1 ? '' : 's'}).</p>
+  <p class="muted">Add it to your account to keep everything together, or keep it on this device for when you’re signed out.</p>
+  <div class="acbtns"><button class="btn go" data-act="acmerge" data-v="add">Add it to my account</button><button class="btn" data-act="acmerge" data-v="keep">Keep it separate</button></div>`)
+}
+async function acReset() {
+  const e = $('acerr'), em = (($('acemail') || {}).value || '').trim()
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { if (e) { e.classList.remove('ok'); e.textContent = 'Enter your email above first, then tap Forgot password.' } return }
+  try {
+    const api = await fb()
+    await api.reset(em)
+    if (e) { e.classList.add('ok'); e.textContent = `If there’s an account for ${em}, a reset link is on its way. Check your inbox and spam folder.` }
+  } catch (x) { if (e) { e.classList.remove('ok'); e.textContent = x && x.code === 'auth/invalid-email' ? 'That email address doesn’t look right.' : authMsg(x && x.code) } }
+}
+function openSignOut() {
+  const n = outN()
+  confirmBox('Sign out?', n ? `${n} change${n === 1 ? ' hasn’t' : 's haven’t'} uploaded yet. If you sign out now, ${n === 1 ? 'it’s' : 'they’re'} lost. Connect to the internet first to keep ${n === 1 ? 'it' : 'them'}.` : 'Your log stays in your account. Signing out removes it from this device until you sign in again.', n ? 'Sign out anyway' : 'Sign out', 'acout2')
+}
+function openDelete() {
+  sheet(`<div class="sh-head"><h2>Delete account</h2><button class="mini" data-act="close">Close</button></div>
+  <p>This deletes your account and everything in it, on every device. It can’t be undone.</p>
+  <p class="muted">To keep a copy, download a backup first.</p>
+  <div class="seg" style="margin-bottom:14px"><button class="btn sm" data-act="export">Download backup</button></div>
+  <form id="acdelform" class="acform" novalidate>
+    <label for="acdpw">Type your password to confirm<input id="acdpw" type="password" autocomplete="current-password"></label>
+    <p class="acerr" id="acerr" role="alert"></p>
+    <div class="row end"><button type="button" class="btn ghost" data-act="close">Cancel</button><button type="submit" class="btn danger" id="acgo">Delete account</button></div>
+  </form>`)
+}
+async function acDelete() {
+  const f = $('acdelform'), pw = (($('acdpw') || {}).value || ''), go = $('acgo'), e = $('acerr')
+  if (!f || f.dataset.busy || !cloud) return
+  if (!pw) { e.textContent = 'Enter your password.'; return }
+  f.dataset.busy = '1'; go.disabled = true; go.textContent = 'Deleting…'
+  try {
+    const api = await fb()
+    await api.deleteAccount(pw)
+    leaveAccount()
+    closeSheet(); toast('Account deleted')
+  } catch (x) {
+    e.textContent = authMsg(x && x.code)
+    delete f.dataset.busy; go.disabled = false; go.textContent = 'Delete account'
+  }
+}
+function acctSection() {
+  if (!FBC) return ''
+  if (!cloud) return `<h3>Account</h3>
+  <p class="muted">Make a free account to keep your log on every device you sign in on.</p>
+  <div class="seg"><button class="btn sm go" data-act="acnew">Create account</button><button class="btn sm" data-act="acin">Sign in</button></div>`
+  return `<h3>Account</h3>
+  <div class="acct"><b>${esc(cloud.email)}</b><span id="acst" aria-live="polite"></span></div>
+  <div class="seg">${cloud.need ? '<button class="btn sm go" data-act="acin">Sign in again</button>' : ''}<button class="btn sm" data-act="acout">Sign out</button><button class="btn sm ghost" data-act="acdel">Delete account</button></div>`
+}
+function acAct(a, el) {
+  if (a === 'acnew' || a === 'acin') { openAuth(a === 'acnew' ? 'new' : 'in'); return true }
+  if (a === 'acguest') { try { localStorage.setItem(WELK, '1') } catch (e) {} closeSheet(); return true }
+  if (a === 'acshow') { const p = $('acpw'); if (p) { const on = p.type === 'password'; p.type = on ? 'text' : 'password'; el.textContent = on ? 'Hide' : 'Show'; el.setAttribute('aria-pressed', String(on)) } return true }
+  if (a === 'acreset') { acReset(); return true }
+  if (a === 'acmerge') { const u = acUser; acUser = null; if (u) { enterAccount(u, el.dataset.v === 'add' ? 'log' : null); closeSheet(); toast(el.dataset.v === 'add' ? 'Signed in. Adding this device’s log to your account…' : 'Signed in. Loading your log…') } else closeSheet(); return true }
+  if (a === 'acout') { openSignOut(); return true }
+  if (a === 'acout2') { leaveAccount(); closeSheet(); toast('Signed out'); return true }
+  if (a === 'acdel') { openDelete(); return true }
+  return false
+}
+document.addEventListener('submit', e => {
+  if (e.target.id === 'acform') { e.preventDefault(); acSubmit() }
+  else if (e.target.id === 'acdelform') { e.preventDefault(); acDelete() }
+})
 
 /* ---------- start ---------- */
 function start(d) {
