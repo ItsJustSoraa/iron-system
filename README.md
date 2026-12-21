@@ -26,6 +26,7 @@ A free workout, nutrition and strength-rank tracker styled like a game system.
 - Exercise drawings: [Workout Guide](https://github.com/bryllim/workout-guide) by Bryl Lim, based on pose artwork from [Everkinetic](https://github.com/everkinetic/data), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The drawings in `img/` were recoloured, merged and compressed for this app and stay under CC BY-SA 4.0.
 - Body figure on the muscle map: [react-native-body-highlighter](https://www.npmjs.com/package/react-native-body-highlighter) by Hicham ELABBASSI (MIT, see `vendor/body-highlighter-LICENSE.txt`)
 - Accounts and sync: [Firebase](https://firebase.google.com) JavaScript SDK (Apache 2.0, see `vendor/firebase-LICENSES.txt`)
-- Barcode reading: [html5-qrcode](https://github.com/mebjas/html5-qrcode) (Apache 2.0, see `vendor/html5-qrcode-LICENSE.txt`)
+- Barcode reading: [zxing-wasm](https://github.com/Sec-ant/zxing-wasm) (MIT, see `vendor/zxing-wasm-LICENSE.txt`), built from [ZXing C++](https://github.com/zxing-cpp/zxing-cpp) (Apache 2.0); [html5-qrcode](https://github.com/mebjas/html5-qrcode) as a fallback (Apache 2.0, see `vendor/html5-qrcode-LICENSE.txt`)
+- Packaged food lookups: [Open Food Facts](https://world.openfoodfacts.org), available under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/)
 
 The science behind the training and nutrition numbers is listed inside the app.
