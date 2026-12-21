@@ -1082,6 +1082,19 @@ body{padding-bottom:100px}
 .lblstat.warn{color:#ffd27a}
 .lblstat.bad{color:#ff8a8a}
 input.lblfill{border-color:var(--hit)!important;box-shadow:0 0 0 1px var(--hit),0 0 10px rgb(73 197 255 / .45)}
+
+/* cardio */
+.crep{margin:10px 0 0;font-size:14px;color:var(--mute)}
+.crep .linkbtn{margin-left:4px}
+.ctimes{display:flex;flex-wrap:wrap;gap:6px}
+.ctimes .chip{min-height:36px;padding:4px 10px}
+.cburn{margin:14px 0 6px;padding:12px 14px;border:1px solid rgb(90 190 255 / .4);background:rgb(73 197 255 / .08)}
+.cburn p{margin:6px 0 0;font-size:14px;line-height:1.45;color:var(--mute)}
+.cburn p:first-child{margin:0;color:#fff}
+.cbig{display:flex;align-items:baseline;gap:8px}
+.cbig b{font:700 34px/1 var(--sys);color:#fff;text-shadow:0 0 12px rgb(73 197 255 / .8)}
+.cbig span{font:600 14px var(--sys);letter-spacing:.08em;text-transform:uppercase;color:var(--hit)}
+.cbits{color:#cfe9ff!important}
 /* site: Home Screen safe areas and camera */
 body{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .rest{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
@@ -2162,69 +2175,184 @@ const mmss = min => { if (!(min > 0)) return '—'; const s = Math.round(min * 6
 const cardioList = () => [...S.cardio.values()].filter(c => c && typeof c.at === 'number' && c.min > 0).sort((a, b) => a.at - b.at)
 const paceOf = c => c.min > 0 && c.km > 0 ? c.min / toU(c.km) : null
 const CXP = 40
-const cLine = c => esc([mmss(c.min), c.km ? `${r2(toU(c.km))} ${distU()}` : '', paceOf(c) ? `${mmss(paceOf(c))} /${distU()}` : '', c.inc != null ? `${fmt(c.inc)}% incline` : '', c.cal ? `${c.cal} cal` : '', c.hr ? `${c.hr} bpm` : ''].filter(Boolean).join(' · '))
+/* ---------- cardio: quick logging and calories burned ---------- */
+// Effort levels for machines without a power reading. MET values from the 2024 Adult Compendium of Physical Activities
+// (stationary bicycling 01214/01220/01228, stationary rowing 02071/02072/02073, elliptical 02048/02049, stair treadmill 02065).
+const CEFF = {
+  bike: [['easy', 'Easy', 4.0], ['mod', 'Moderate', 6.0], ['hard', 'Hard', 8.0]],
+  rower: [['easy', 'Easy', 5.0], ['mod', 'Moderate', 7.5], ['hard', 'Hard', 11.0]],
+  elliptical: [['mod', 'Moderate', 5.0], ['hard', 'Hard', 9.0]],
+  stairs: [['mod', 'Steady', 9.3]]
+}
+const CKH = {
+  hr: 'from your heart rate (Keytel et al., 2005)', walk: 'from speed and incline (ACSM walking equation)', run: 'from speed and incline (ACSM running equation)',
+  row: 'from your pace (Concept2’s formula, adjusted for your weight)', bike: 'from your watts (ACSM cycling equation)', met: 'from how hard it was (2024 Compendium of Physical Activities)'
+}
+// your weight on the day (or the closest earlier day), else the latest
+function cKg(at) {
+  let w = null
+  for (const b of bodyList()) if (b.w > 0 && b.t <= (at || Date.now()) + 864e5) w = b.w
+  return w || latestKg()
+}
+// Calories burned in a session, total (resting included, as machines and watches show it)
+function cBurn(c, kgIn) {
+  const kg = kgIn || cKg(c.at)
+  if (!(kg > 0) || !(c.min > 0)) return null
+  const prof = S.settings.profile || {}, age = Number((S.settings.nutri || {}).age), hrs = c.min / 60
+  if (c.hr >= 90 && c.hr <= 200 && age >= 16 && age <= 80 && (prof.sex === 'f' || prof.sex === 'm')) {
+    const kj = prof.sex === 'f' ? -20.4022 + .4472 * c.hr - .1263 * kg + .074 * age : -55.0969 + .6309 * c.hr + .1988 * kg + .2017 * age
+    if (kj > 0) return { kcal: kj / 4.184 * c.min, how: 'hr', kg }
+  }
+  const v = c.km > 0 ? c.km * 1000 / c.min : 0   // metres a minute
+  if (['treadmill', 'run', 'walk'].includes(c.type) && v > 0) {
+    const g = Math.max(0, Math.min(.4, (c.inc || 0) / 100)), run = c.type === 'run' || (c.type === 'treadmill' && v >= 107)
+    const vo2 = run ? .2 * v + .9 * v * g + 3.5 : .1 * v + 1.8 * v * g + 3.5
+    return { kcal: vo2 * kg / 1000 * 5 * c.min, how: run ? 'run' : 'walk', kg }
+  }
+  if (c.type === 'rower' && v > 0) {
+    // monitor calories an hour = 4 x watts / 1.1639 + 300 for a 175 lb rower; Concept2's weight adjustment swaps the 300 for 1.714 x your pounds
+    const pace = 60 / v, w = 2.8 / pace ** 3, perHr = 4 * w / 1.1639 + 1.714 * kg * 2.20462
+    return { kcal: perHr * hrs, how: 'row', kg, watts: w }
+  }
+  if (c.type === 'bike' && c.watts > 0) return { kcal: (1.8 * c.watts * 6.12 / kg + 7) * kg / 1000 * 5 * c.min, how: 'bike', kg }
+  const eff = CEFF[c.type]
+  if (eff) { const e = eff.find(x => x[0] === c.eff) || eff.find(x => x[0] === 'mod') || eff[0]; return { kcal: e[2] * kg * hrs, how: 'met', kg } }
+  return null
+}
+const burnOf = c => c.kcal > 0 ? c.kcal : ((cBurn(c) || {}).kcal || c.cal || 0)
+const lastOf = t => { const l = cardioList().filter(x => x.type === t); return l[l.length - 1] || null }
+const effName = c => { const e = (CEFF[c.type] || []).find(x => x[0] === c.eff); return e && CEFF[c.type].length > 1 ? e[1].toLowerCase() : '' }
+const spdU = () => distU() === 'mi' ? 'mph' : 'km/h'
+const cLine = c => {
+  const k = burnOf(c), sp = c.km > 0 && c.min > 0 ? toU(c.km) / (c.min / 60) : null
+  return esc([mmss(c.min),
+    c.type === 'rower' && c.km ? `${Math.round(c.km * 1000)} m` : c.km ? `${r2(toU(c.km))} ${distU()}` : '',
+    c.type === 'treadmill' && sp ? `${r1(sp)} ${spdU()}` : c.type === 'rower' && c.km ? `${mmss(c.min / (c.km * 2))} /500 m` : paceOf(c) ? `${mmss(paceOf(c))} /${distU()}` : '',
+    c.inc ? `${fmt(c.inc)}% incline` : '', c.watts ? `${Math.round(c.watts)} W` : '', effName(c),
+    k ? `≈${Math.round(k)} cal` : '', c.hr ? `${c.hr} bpm` : ''].filter(Boolean).join(' · '))
+}
+// "30", "30.5", "30:15" or "1:05:00" as minutes
+function parseMin(s) {
+  s = String(s || '').trim().replace(',', '.')
+  if (!s) return null
+  if (s.includes(':')) { const p = s.split(':').map(Number); if (p.some(x => !isFinite(x) || x < 0)) return null; return p.length === 3 ? p[0] * 60 + p[1] + p[2] / 60 : p[0] + p[1] / 60 }
+  const n = Number(s); return isFinite(n) && n > 0 ? n : null
+}
+const minStr = m => { if (!(m > 0)) return ''; const s = Math.round(m * 60); return s % 60 ? `${Math.floor(s / 60)}:${pad(s % 60)}` : String(s / 60) }
 let cEdit = null
 function openCardio(id) {
   const c = id ? S.cardio.get(id) : null
-  cEdit = { id: id || 'c' + rid(), type: c ? c.type : (CTYPE.some(x => x[0] === S.settings.ctype) ? S.settings.ctype : 'treadmill') }
-  const secs = c ? Math.round(c.min * 60) : null, p = c ? paceOf(c) : null, ps = p ? Math.round(p * 60) : null
-  const v = x => x == null || x === '' ? '' : esc(String(x))
-  sheet(`<div class="sh-head"><h2>${c ? 'Edit cardio' : 'Log cardio'}</h2><button class="mini" data-act="close">Close</button></div>
-  <p class="fl" style="margin-top:0">Machine or activity</p>
-  <div class="chips">${CTYPE.map(([k, l]) => `<button class="chip" data-act="ctype" data-v="${k}" aria-pressed="${cEdit.type === k}">${l}</button>`).join('')}</div>
+  const type = c ? c.type : (CTYPE.some(x => x[0] === S.settings.ctype) ? S.settings.ctype : 'treadmill')
+  cEdit = { id: id || 'c' + rid(), type, eff: c ? c.eff || null : null, edit: !!c }
+  cDraw(c, null)
+}
+// draw the form; keep = what's already typed (when switching machines), else last time's numbers
+function cDraw(c, keep) {
+  const t = cEdit.type, last = c || cEdit.edit ? null : lastOf(t), src = c || last || {}, u = distU()
+  if (!c && !cEdit.eff && last && last.eff) cEdit.eff = last.eff
+  const val = x => x == null || x === '' || (typeof x === 'number' && !isFinite(x)) ? '' : esc(String(x))
+  const k = keep || {}, pick = (a, b) => a != null && a !== '' ? a : b
+  const spd = src.km > 0 && src.min > 0 ? Math.round(toU(src.km) / (src.min / 60) * 10) / 10 : null
+  const eff = CEFF[t] && CEFF[t].length > 1 ? CEFF[t] : null
+  const field = (id, label, value, mode = 'decimal', ph = '') => `<label for="${id}">${label}<input id="${id}" inputmode="${mode}" autocomplete="off" placeholder="${ph}" value="${val(value)}"></label>`
+  const specific = {
+    treadmill: field('cspd', `Speed (${spdU()})`, spd, 'decimal', u === 'mi' ? '3.0' : '5.0') + field('cinc', 'Incline (%)', src.inc != null ? fmt(src.inc) : '', 'decimal', '0'),
+    run: field('cdist', `Distance (${u})`, src.km ? r2(toU(src.km)) : ''),
+    walk: field('cdist', `Distance (${u})`, src.km ? r2(toU(src.km)) : ''),
+    rower: field('cdm', 'Distance (m)', src.km ? Math.round(src.km * 1000) : '', 'numeric', '5000'),
+    bike: field('cwatt', 'Avg watts (if shown)', src.watts ? Math.round(src.watts) : '', 'numeric'),
+    stairs: '', elliptical: ''
+  }[t] || ''
+  sheet(`<div class="sh-head"><h2>${cEdit.edit ? 'Edit cardio' : 'Log cardio'}</h2><button class="mini" data-act="close">Close</button></div>
+  <div class="chips">${CTYPE.map(([kk, l]) => `<button class="chip" data-act="ctype" data-v="${kk}" aria-pressed="${t === kk}">${l}</button>`).join('')}</div>
+  ${last && !keep ? `<p class="crep">Filled in from your last ${esc(ctName(t).toLowerCase())} session. Change anything, or just log it. <button class="linkbtn" data-act="cclear">Clear</button></p>` : ''}
   <div class="cform">
-    <label class="full" for="cdate">Date<input id="cdate" type="date" value="${esc(c ? c.date : today())}" max="${today()}"></label>
-    <label for="cmin">Time, minutes<input id="cmin" inputmode="numeric" autocomplete="off" placeholder="30" value="${secs != null ? Math.floor(secs / 60) : ''}"></label>
-    <label for="csec">Seconds<input id="csec" inputmode="numeric" autocomplete="off" placeholder="0" value="${secs != null ? secs % 60 : ''}"></label>
-    <label for="cdist">Distance (${distU()})<input id="cdist" inputmode="decimal" autocomplete="off" value="${c && c.km ? v(r2(toU(c.km))) : ''}"></label>
-    <label for="cinc">Incline (%)<input id="cinc" inputmode="decimal" autocomplete="off" value="${c && c.inc != null ? v(fmt(c.inc)) : ''}"></label>
-    <label for="cpm">Pace, min per ${distU()}<input id="cpm" inputmode="numeric" autocomplete="off" value="${ps != null ? Math.floor(ps / 60) : ''}"></label>
-    <label for="cps">Pace seconds<input id="cps" inputmode="numeric" autocomplete="off" value="${ps != null ? ps % 60 : ''}"></label>
-    <label for="ccal">Calories<input id="ccal" inputmode="numeric" autocomplete="off" value="${c && c.cal != null ? v(c.cal) : ''}"></label>
-    <label for="chr">Avg heart rate<input id="chr" inputmode="numeric" autocomplete="off" value="${c && c.hr != null ? v(c.hr) : ''}"></label>
+    <label for="cmin">Time (minutes)<input id="cmin" inputmode="decimal" autocomplete="off" placeholder="30 or 30:15" value="${val(pick(k.minS, minStr(src.min)))}"></label>
+    ${specific}
+    <div class="full ctimes">${[10, 15, 20, 30, 45, 60].map(m => `<button class="chip sm" data-act="ctime" data-v="${m}">${m} min</button>`).join('')}</div>
+    ${eff ? `<div class="full"><p class="fl" style="margin:2px 0 6px">How hard</p><div class="chips">${eff.map(([kk, l]) => `<button class="chip" data-act="ceff" data-v="${kk}" aria-pressed="${(cEdit.eff || 'mod') === kk}">${l}</button>`).join('')}</div></div>` : ''}
   </div>
-  <p class="csum" id="csum" aria-live="polite"></p>
-  <p class="muted">Enter any two of time, distance and pace and the third is worked out. Machine calorie counts are estimates.</p>
-  <div class="row end">${c ? `<button class="btn danger" data-act="cdel" data-id="${esc(id)}">Delete</button>` : ''}<button class="btn go" data-act="csave">${c ? 'Save changes' : 'Log it'}</button></div>`)
+  <div class="cburn" id="cburn" aria-live="polite"></div>
+  <div class="cform">
+    ${field('chr', 'Avg heart rate (optional)', pick(k.hr, c ? c.hr : ''), 'numeric', 'bpm')}
+    ${field('ccal', 'Machine’s calories (optional)', c ? c.cal : k.cal, 'numeric')}
+    ${latestKg() > 0 ? '' : `<label class="full" for="cwt">Your weight (${unitW()}), for calories<input id="cwt" inputmode="decimal" autocomplete="off" value="${val(k.wt)}"></label>`}
+    <label class="full" for="cdate">Date<input id="cdate" type="date" value="${esc(pick(k.date, c ? c.date : today()))}" max="${today()}"></label>
+  </div>
+  <div class="row end">${cEdit.edit ? `<button class="btn danger" data-act="cdel" data-id="${esc(cEdit.id)}">Delete</button>` : ''}<button class="btn go" data-act="csave">${cEdit.edit ? 'Save changes' : 'Log it'}</button></div>`)
   cCalc()
 }
 function cRead() {
   const g = id => { const e = $(id); return e && e.value.trim() !== '' ? num(e.value) : null }
-  const mi = g('cmin'), se = g('csec'), pm = g('cpm'), ps = g('cps')
-  let min = mi != null || se != null ? (mi || 0) + (se || 0) / 60 : null, dist = g('cdist'), pace = pm != null || ps != null ? (pm || 0) + (ps || 0) / 60 : null
-  if (!(min > 0)) min = null; if (!(dist > 0)) dist = null; if (!(pace > 0)) pace = null
-  if (min == null && pace && dist) min = pace * dist
-  if (dist == null && pace && min) dist = min / pace
-  return { min, dist, inc: g('cinc'), cal: g('ccal'), hr: g('chr'), date: ($('cdate') || {}).value || today() }
+  const t = cEdit ? cEdit.type : 'treadmill', minS = ($('cmin') || {}).value || '', min = parseMin(minS)
+  let km = null
+  if (t === 'treadmill') { const s = g('cspd'); if (s > 0 && min) km = fromU(s * min / 60) }
+  else if (t === 'run' || t === 'walk') { const d = g('cdist'); if (d > 0) km = fromU(d) }
+  else if (t === 'rower') { const m = g('cdm'); if (m > 0) km = m / 1000 }
+  const wt = g('cwt')
+  return { type: t, minS, min, km, inc: t === 'treadmill' ? g('cinc') : null, watts: t === 'bike' ? g('cwatt') : null, eff: CEFF[t] ? cEdit.eff || 'mod' : null,
+    hr: g('chr'), cal: g('ccal'), wt, kg: wt > 0 ? toKg(wt) : null, date: ($('cdate') || {}).value || today() }
 }
 function cCalc() {
-  const o = $('csum'); if (!o) return
-  const r = cRead(), parts = []
-  if (r.min) parts.push(`Time ${mmss(r.min)}`)
-  if (r.dist) parts.push(`${r2(r.dist)} ${distU()}`)
-  if (r.min && r.dist) { parts.push(`pace ${mmss(r.min / r.dist)} /${distU()}`); parts.push(`${r1(r.dist / (r.min / 60))} ${distU() === 'mi' ? 'mph' : 'km/h'}`) }
-  o.textContent = parts.length ? parts.join(' · ') : 'Enter the numbers from the machine’s screen.'
+  const o = $('cburn'); if (!o || !cEdit) return
+  const r = cRead(), kg = r.kg || cKg(r.date ? parseDay(r.date).getTime() : Date.now())
+  const b = r.min ? cBurn({ ...r, at: Date.now() }, kg) : null, bits = []
+  if (r.min && r.km) {
+    if (r.type === 'treadmill') bits.push(`${r2(toU(r.km))} ${distU()}`, `${mmss(r.min / toU(r.km))} /${distU()}`)
+    else if (r.type === 'rower') bits.push(`${mmss(r.min / (r.km * 2))} /500 m`, b && b.watts ? `${Math.round(b.watts)} W` : '')
+    else bits.push(`${mmss(r.min / toU(r.km))} /${distU()}`, `${r1(toU(r.km) / (r.min / 60))} ${spdU()}`)
+  }
+  const need = !r.min ? 'Enter how long you went.' : !(kg > 0) ? 'Add your weight to see calories burned.'
+    : !b ? (r.type === 'treadmill' ? 'Add your speed to see calories burned.' : 'Add the distance to see calories burned.') : ''
+  o.innerHTML = b ? `<div class="cbig"><b>≈${Math.round(b.kcal)}</b><span>cal burned</span></div>
+    <p>Worked out ${esc(CKH[b.how])}, for ${esc(fmtW(kg))}.${r.cal > 0 ? ` The machine said ${Math.round(r.cal)}${r.cal > b.kcal * 1.15 ? '; machines often run high because they don’t know your weight' : ''}.` : ''}${b.how !== 'hr' && !r.hr ? ' Add your average heart rate for a closer number.' : ''}</p>
+    ${bits.filter(Boolean).length ? `<p class="cbits">${esc(bits.filter(Boolean).join(' · '))}</p>` : ''}` : `<p>${esc(need)}</p>`
 }
 function cSave() {
   if (!cEdit) return
   const r = cRead()
-  if (!r.min) { toast('Enter the time, or the distance and pace'); return }
+  if (!r.min) { toast('Enter how long you went'); return }
   if (r.min > 600) { toast('That time looks off'); return }
   if (!/^\d{4}-\d\d-\d\d$/.test(r.date) || r.date > today()) { toast('Pick a date up to today'); return }
+  if (r.wt != null && (!(r.kg > 20) || r.kg > 400)) { toast('That weight looks off'); return }
+  if (r.kg > 0) {   // the weight typed here goes in your body log too
+    const id = 'b' + today(), b = S.body.get(id) || { date: today() }
+    put('body', id, { ...b, date: today(), w: Math.round(r.kg * 1000) / 1000, updated: Date.now() })
+  }
   const old = S.cardio.get(cEdit.id)
   const at = old && old.date === r.date ? old.at : r.date === today() ? Date.now() : parseDay(r.date).getTime() + 12 * 36e5
   const doc = { date: r.date, at, type: cEdit.type, min: Math.round(r.min * 100) / 100, updated: Date.now() }
-  if (r.dist) doc.km = Math.round(fromU(r.dist) * 1000) / 1000
-  if (r.inc != null && r.inc <= 40) doc.inc = r.inc
+  if (r.km) doc.km = Math.round(r.km * 1000) / 1000
+  if (r.inc != null && r.inc >= 0 && r.inc <= 40) doc.inc = r.inc
+  if (r.watts > 0 && r.watts < 2000) doc.watts = Math.round(r.watts)
+  if (r.eff) doc.eff = r.eff
   if (r.cal > 0 && r.cal < 5000) doc.cal = Math.round(r.cal)
   if (r.hr > 30 && r.hr < 240) doc.hr = Math.round(r.hr)
+  const b = cBurn(doc, r.kg || cKg(at))
+  if (b && b.kcal > 0 && b.kcal < 6000) { doc.kcal = Math.round(b.kcal); doc.kh = b.how }
   const dq0 = dqDone(today())
   put('cardio', cEdit.id, doc)
   if (S.settings.ctype !== cEdit.type) setSettingSoon({ ctype: cEdit.type })
   closeSheet(); lvAnim = true; render(true)
   const gm = gainText(gainInfo(dq0))
   if (!old) sfx('quest')
-  toast((old ? 'Cardio updated' : `Cardio logged, +${CXP} XP`) + (gm ? ' · ' + gm : ''))
+  toast((old ? 'Cardio updated' : 'Cardio logged') + (doc.kcal ? ` · ≈${doc.kcal} cal burned` : '') + (old ? '' : `, +${CXP} XP`) + (gm ? ' · ' + gm : ''))
+}
+function cAct(a, v) {
+  if (!cEdit) return false
+  if (a === 'ctype') { const r = cRead(); cEdit.type = v; cEdit.eff = null; cDraw(null, { minS: r.minS, hr: r.hr, cal: r.cal, wt: r.wt, date: r.date }); return true }
+  if (a === 'ctime') { const e = $('cmin'); if (e) { e.value = v; cCalc() } return true }
+  if (a === 'ceff') { cEdit.eff = v; for (const x of dlg.querySelectorAll('[data-act=ceff]')) x.setAttribute('aria-pressed', String(x.dataset.v === v)); cCalc(); return true }
+  if (a === 'cclear') { for (const x of dlg.querySelectorAll('.cform input:not([type=date])')) x.value = ''; const p = dlg.querySelector('.crep'); if (p) p.remove(); cCalc(); return true }
+  return false
+}
+// cardio burned on a day, for the food screen
+function cardioFuel(d, g) {
+  const cs = cardioList().filter(c => c.date === d)
+  if (!cs.length) return ''
+  const k = Math.round(cs.reduce((t, c) => t + burnOf(c), 0))
+  if (!k) return ''
+  return `<p class="plan-l cfuel">Cardio ${d === today() ? 'today' : 'that day'}: about ${fmtK(k)} cal burned.${g && g.plan ? ' Your calorie target already counts your usual cardio, so this isn’t added on top.' : ''}</p>`
 }
 
 /* ---------- daily side quests ---------- */
@@ -2562,7 +2690,7 @@ function vCardioHome() {
   return `<section class="win">
   <div class="bar"><span>Cardio</span><span>${Math.round(m)} / 150 min this week</span></div>
   <div class="xp" aria-hidden="true"><i data-w="${Math.min(100, m / 150 * 100).toFixed(1)}" data-k="cwk"></i></div>
-  <p class="muted" style="margin:8px 0 0">The WHO recommends 150 to 300 minutes of moderate cardio a week.</p>
+  <p class="muted" style="margin:8px 0 0">${(() => { const k = Math.round(cs.filter(c => c.at >= wk).reduce((t, c) => t + burnOf(c), 0)); return k ? `About ${fmtK(k)} cal burned this week. ` : '' })()}The WHO recommends 150 to 300 minutes of moderate cardio a week.</p>
   ${last ? `<p class="clast"><b>${esc(ctName(last.type))}</b> · ${esc(fmtDate(last.at))}<br><span>${cLine(last)}</span></p>` : ''}
   <div class="row"><button class="btn go" data-act="cardio">Log cardio</button>${cs.length ? '<button class="btn" data-act="cstats">Cardio stats</button>' : ''}</div>
 </section>`
@@ -2572,7 +2700,7 @@ function vCardioStats() {
   if (!all.length) return '<section class="win"><div class="bar"><span>Cardio</span></div><p class="muted" style="margin:0">Log a treadmill run, walk or ride and your cardio graphs start here.</p><div class="row"><button class="btn go" data-act="cardio">Log cardio</button></div></section>'
   const weeks = weeksBack(since || all[0].at), mins = {}, dist = {}
   for (const c of cs) { const k = weekKey(c.at); mins[k] = (mins[k] || 0) + c.min; dist[k] = (dist[k] || 0) + (c.km || 0) }
-  const tot = cs.reduce((t, c) => t + c.min, 0), km = cs.reduce((t, c) => t + (c.km || 0), 0), cal = cs.reduce((t, c) => t + (c.cal || 0), 0)
+  const tot = cs.reduce((t, c) => t + c.min, 0), km = cs.reduce((t, c) => t + (c.km || 0), 0), cal = cs.reduce((t, c) => t + burnOf(c), 0)
   const wl = k => shortDate(parseDay(k).getTime()), pace = cs.filter(c => paceOf(c))
   return `<section class="win">
   <div class="bar"><span>In this range</span><span>${esc((RANGES.find(r => r[0] === statRange) || [0, ''])[1])}</span></div>
@@ -2580,7 +2708,7 @@ function vCardioStats() {
     <div class="tile"><span>Sessions</span><b>${cs.length}</b><small>${weeks.length ? r1(cs.length / weeks.length) + ' a week' : ''}</small></div>
     <div class="tile"><span>Time</span><b>${Math.round(tot)} min</b><small>${weeks.length ? Math.round(tot / weeks.length) + ' min a week' : ''}</small></div>
     <div class="tile"><span>Distance</span><b>${r1(toU(km))} ${u}</b><small>in total</small></div>
-    <div class="tile"><span>Calories</span><b>${Math.round(cal).toLocaleString()}</b><small>machine estimate</small></div>
+    <div class="tile"><span>Calories</span><b>${Math.round(cal).toLocaleString()}</b><small>burned, estimated</small></div>
   </div>
   <div class="row"><button class="btn go" data-act="cardio">Log cardio</button></div>
 </section>
@@ -2785,6 +2913,7 @@ function vFood() {
   </div>
   <p class="rsum">${g ? `${fmtK(t.k)} eaten of ${fmtK(g.kcal)} cal` : 'No calorie goal yet'} · <button class="linkbtn" data-act="fgoals">${g ? (g.plan ? 'Change plan' : 'Change goal') : 'Plan your goal'}</button></p>
   ${planLine(g)}
+  ${cardioFuel(d, g)}
   <div class="macs">${mac('Protein', t.p, g && g.p)}${mac('Carbs', t.c, g && g.c)}${mac('Fat', t.f, g && g.f)}</div>
   <div class="facts f4"><button class="btn go" data-act="fscan">Scan barcode</button><button class="btn" data-act="flabel">Photo of a label</button><button class="btn" data-act="fadd" data-v="">Search food</button><button class="btn" data-act="fdesc">Describe a meal</button></div>
 </section>
@@ -3687,6 +3816,7 @@ function protGoal() {
   return n.p > 0 ? n.p : 0
 }
 function sessionMET(c) {
+  { const kg = latestKg(), b = kg > 0 ? cBurn(c, kg) : null; if (b && c.min > 0) return Math.max(1.5, Math.min(20, b.kcal / (kg * c.min / 60))) }
   const v = c.km > 0 && c.min > 0 ? c.km * 1000 / c.min : 0, g = Math.max(0, Math.min(.4, (c.inc || 0) / 100))
   if (v > 0 && ['treadmill', 'run', 'walk'].includes(c.type)) {
     const run = c.type === 'run' || (c.type === 'treadmill' && v >= 107)
@@ -5108,7 +5238,7 @@ async function doRestore() {
   for (const w of p.ws) { await put('workouts', String(w.id), cleanWorkout(w)); if ($('rprog')) $('rprog').textContent = `${++n} of ${p.ws.length + p.rs.length}` }
   for (const r of p.rs) { await put('routines', String(r.id), cleanRoutine(r)); if ($('rprog')) $('rprog').textContent = `${++n} of ${p.ws.length + p.rs.length}` }
   for (const b of p.bs || []) { const e = { date: b.date, updated: Date.now() }; for (const k of ['w', 'bf', ...MEAS.map(m => m[0])]) { const v = Number(b[k]); if (b[k] != null && isFinite(v) && v > 0) e[k] = v } await put('body', 'b' + b.date, e) }
-  for (const c of p.cs || []) { const e = { date: /^\d{4}-\d\d-\d\d$/.test(c.date) ? c.date : today(new Date(c.at)), at: c.at, type: CTYPE.some(x => x[0] === c.type) ? c.type : 'treadmill', min: Number(c.min), updated: Date.now() }; for (const k of ['km', 'inc', 'cal', 'hr']) { const v = Number(c[k]); if (c[k] != null && isFinite(v) && v >= 0) e[k] = v } await put('cardio', String(c.id), e) }
+  for (const c of p.cs || []) { const e = { date: /^\d{4}-\d\d-\d\d$/.test(c.date) ? c.date : today(new Date(c.at)), at: c.at, type: CTYPE.some(x => x[0] === c.type) ? c.type : 'treadmill', min: Number(c.min), updated: Date.now() }; for (const k of ['km', 'inc', 'cal', 'hr', 'watts', 'kcal']) { const v = Number(c[k]); if (c[k] != null && isFinite(v) && v >= 0) e[k] = v }; if (['easy', 'mod', 'hard'].includes(c.eff)) e.eff = c.eff; if (Object.keys(CKH).includes(c.kh)) e.kh = c.kh; await put('cardio', String(c.id), e) }
   for (const d of p.ds || []) await put('daily', 'd' + d.date, { date: d.date, done: d.done.filter(x => DQ[x]).slice(0, 6), updated: Date.now() })
   for (const d of p.ss || []) await put('daily', 's' + d.date, { date: d.date, taken: Object.fromEntries(Object.entries(d.taken).filter(([, v]) => Number(v) > 0).slice(0, 30).map(([k, v]) => [String(k).slice(0, 30), Math.min(4, Math.round(Number(v)))])), updated: Date.now() })
   const nn = v => { const n = Number(v); return isFinite(n) && n >= 0 ? n : 0 }
@@ -5243,7 +5373,7 @@ function act(a, el) {
     case 'cardio': openCardio(null); break
     case 'cedit': openCardio(id); break
     case 'csave': cSave(); break
-    case 'ctype': if (cEdit) { cEdit.type = v; for (const x of dlg.querySelectorAll('[data-act=ctype]')) x.setAttribute('aria-pressed', String(x.dataset.v === v)) } break
+    case 'ctype': case 'ctime': case 'ceff': case 'cclear': cAct(a, v); break
     case 'cdel': { const copy = clone(S.cardio.get(id) || {}); if (!copy.at) break; delete copy.id; del('cardio', id); closeSheet(); render(true); undoable('Cardio session deleted', () => { put('cardio', id, copy); render(true) }); break }
     case 'cstats': tab = 'stats'; statTab = 'cardio'; window.scrollTo(0, 0); render(true); break
     case 'dq': dqToggle(v); break
