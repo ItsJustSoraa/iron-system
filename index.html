@@ -1070,6 +1070,18 @@ body{padding-bottom:100px}
 .qrcam.got{border-color:#7dffb2;box-shadow:0 0 18px rgb(80 255 170 / .7)}
 .qrcam.got .camaim{filter:drop-shadow(0 0 6px rgb(80 255 170 / .9)) hue-rotate(-60deg)}
 @media (prefers-reduced-motion:reduce){.camaim::after{animation:none;transform:none}}
+
+/* label photo */
+.facts.f4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lblrow{margin:2px 0 12px}
+.lblrow .btn{width:100%}
+.lblstat{margin:8px 0 0;font-size:14px;line-height:1.45;color:var(--mute)}
+.lblstat:empty{display:none}
+.lblstat.busy{color:var(--hit)}
+.lblstat.good{color:#7dffb2}
+.lblstat.warn{color:#ffd27a}
+.lblstat.bad{color:#ff8a8a}
+input.lblfill{border-color:var(--hit)!important;box-shadow:0 0 0 1px var(--hit),0 0 10px rgb(73 197 255 / .45)}
 /* site: Home Screen safe areas and camera */
 body{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .rest{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
@@ -2774,7 +2786,7 @@ function vFood() {
   <p class="rsum">${g ? `${fmtK(t.k)} eaten of ${fmtK(g.kcal)} cal` : 'No calorie goal yet'} · <button class="linkbtn" data-act="fgoals">${g ? (g.plan ? 'Change plan' : 'Change goal') : 'Plan your goal'}</button></p>
   ${planLine(g)}
   <div class="macs">${mac('Protein', t.p, g && g.p)}${mac('Carbs', t.c, g && g.c)}${mac('Fat', t.f, g && g.f)}</div>
-  <div class="facts"><button class="btn go" data-act="fscan">Scan barcode</button><button class="btn" data-act="fadd" data-v="">Search food</button><button class="btn" data-act="fdesc">Describe a meal</button></div>
+  <div class="facts f4"><button class="btn go" data-act="fscan">Scan barcode</button><button class="btn" data-act="flabel">Photo of a label</button><button class="btn" data-act="fadd" data-v="">Search food</button><button class="btn" data-act="fdesc">Describe a meal</button></div>
 </section>
 ${vMissing(t, g)}
 ${MEALS.map(([m, l]) => { const me = es.filter(e => e.meal === m), mt = sumE(me); return `<section class="win meal">
@@ -2801,7 +2813,7 @@ function openAdd(meal) {
   ${mealChips()}
   <label class="sr" for="fq">Search foods</label>
   <input id="fq" type="search" autocomplete="off" placeholder="Search foods or restaurants">
-  <div class="facts small"><button class="btn sm" data-act="fscan">Scan barcode</button><button class="btn sm" data-act="fdesc">Describe a meal</button><button class="btn sm" data-act="fquick">Quick add</button></div>
+  <div class="facts small f4"><button class="btn sm" data-act="fscan">Scan barcode</button><button class="btn sm" data-act="flabel">Label photo</button><button class="btn sm" data-act="fdesc">Describe a meal</button><button class="btn sm" data-act="fquick">Quick add</button></div>
   <div id="fres" class="fres" aria-live="polite"></div>`)
   foodResults()
   loadFoods().then(() => foodResults())
@@ -3342,8 +3354,268 @@ function prodNote(x) {
   if (x.how === 'off') return x.serv
     ? `<p class="muted">Found on Open Food Facts${x.quantity ? ` (${esc(x.quantity)})` : ''}. It’s a free database that anyone can edit, so check the numbers against your label, then save. Next time this barcode fills in right away.</p>`
     : `<p class="muted">Open Food Facts knows this product but not its nutrition yet. Type the numbers from the Nutrition Facts label once and they’re saved, so the next scan fills them in.</p>`
+  if (x.how === 'label') return ''
   if (x.how === 'new') return `<p class="muted">${x.miss === 'offline' ? `Couldn’t reach the Open Food Facts product database${navigator.onLine === false ? ' (you’re offline)' : ' from here'}, so barcode ${esc(x.barcode)} wasn’t looked up.` : x.miss === 'none' ? `Barcode ${esc(x.barcode)} isn’t on Open Food Facts yet.` : `Barcode ${esc(x.barcode)} isn’t in your foods yet.`} Type the numbers from the Nutrition Facts label once and it’s saved, so the next scan fills them in.</p>`
   return ''
+}
+
+/* ---------- reading a Nutrition Facts label from OCR text ---------- */
+// [key, names on the label, label unit, FDA Daily Value (for checking numbers against the % column)]
+const LBL = [
+  ['f', ['total fat'], 'g', 78], ['sf', ['saturated fat', 'sat fat', 'saturated'], 'g', 20], ['tf', ['trans fat'], 'g', 0],
+  ['mf', ['monounsaturated fat', 'monounsat fat'], 'g', 0], ['pf', ['polyunsaturated fat', 'polyunsat fat'], 'g', 0],
+  ['ch', ['cholesterol', 'cholest'], 'mg', 300], ['na', ['sodium'], 'mg', 2300],
+  ['c', ['total carbohydrate', 'total carbohydrates', 'total carb', 'total carbs', 'carbohydrate', 'carbohydrates'], 'g', 275],
+  ['fib', ['dietary fiber', 'dietary fibre', 'fiber', 'fibre'], 'g', 28], ['sug', ['total sugars', 'sugars', 'total sugar'], 'g', 0],
+  ['as', ['added sugars', 'added sugar'], 'g', 50], ['p', ['protein'], 'g', 50],
+  ['vd', ['vitamin d', 'vit d'], 'mcg', 20], ['ca', ['calcium'], 'mg', 1300], ['fe', ['iron'], 'mg', 18], ['ka', ['potassium'], 'mg', 4700],
+  ['va', ['vitamin a', 'vit a'], 'mcg', 900], ['vc', ['vitamin c', 'vit c'], 'mg', 90], ['ve', ['vitamin e', 'vit e'], 'mg', 15], ['vk', ['vitamin k', 'vit k'], 'mcg', 120],
+  ['b1', ['thiamin', 'thiamine', 'vitamin b1'], 'mg', 1.2], ['b2', ['riboflavin', 'vitamin b2'], 'mg', 1.3], ['b3', ['niacin', 'vitamin b3'], 'mg', 16],
+  ['b6', ['vitamin b6', 'vitamin b 6', 'vit b6'], 'mg', 1.7], ['fol', ['folate', 'folic acid'], 'mcg', 400], ['b12', ['vitamin b12', 'vitamin b 12', 'vit b12'], 'mcg', 2.4],
+  ['b5', ['pantothenic acid', 'pantothenate'], 'mg', 5], ['cho', ['choline'], 'mg', 550], ['ph', ['phosphorus'], 'mg', 1250], ['mgn', ['magnesium'], 'mg', 420],
+  ['zn', ['zinc'], 'mg', 11], ['se', ['selenium'], 'mcg', 55], ['cu', ['copper'], 'mg', .9], ['mn', ['manganese'], 'mg', 2.3]
+]
+// letters OCR mixes up, folded together only for finding the nutrient names
+const lfold = s => s.toLowerCase().replace(/[1l|!]/g, 'i').replace(/0/g, 'o').replace(/5/g, 's').replace(/rn/g, 'm').replace(/vv/g, 'w')
+function editDist(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) return max + 1
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i)
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i]; let best = i
+    for (let j = 1; j <= b.length; j++) { cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (cur[j] < best) best = cur[j] }
+    if (best > max) return max + 1
+    prev = cur
+  }
+  return prev[b.length]
+}
+// every place a nutrient name appears in a line, allowing a few misread letters
+function findNames(line) {
+  const f = lfold(line), hits = []
+  for (const [key, names] of LBL) for (const nm of names) {
+    const n = lfold(nm), max = n.length >= 12 ? 2 : n.length >= 6 ? 1 : 0
+    for (let i = 0; i + n.length - max <= f.length; i++) {
+      if (i && /[a-z]/.test(f[i - 1])) continue
+      for (let L = n.length - max; L <= n.length + max; L++) {
+        if (i + L > f.length || L < 3) continue
+        if (i + L < f.length && /[a-z]/.test(f[i + L]) && !/^[a-z]+s$/.test(f.slice(i, i + L + 1))) continue
+        const d = editDist(f.slice(i, i + L), n, max)
+        if (d <= max) hits.push({ key, s: i, e: i + L, d, len: n.length })
+      }
+    }
+  }
+  // keep the longest, closest match where names overlap ("added sugars" over "sugars", "saturated fat" over "fat")
+  hits.sort((a, b) => b.len - a.len || a.d - b.d || a.s - b.s)
+  const keep = []
+  for (const h of hits) if (!keep.some(k => h.s < k.e && k.s < h.e)) keep.push(h)
+  return keep.sort((a, b) => a.s - b.s)
+}
+// fix digits OCR reads as letters: "Og" is 0 g, "1O" is 10, "l2g" is 12 g
+function fixDigits(s) {
+  s = s.replace(/(^|[\s(<])[oO](?=\s?(?:mcg|mg|g|%)(?![a-z]))/gi, (m, a) => a + '0').replace(/(^|[\s(<])[lI|](?=\s?(?:mcg|mg|g|%)(?![a-z]))/g, (m, a) => a + '1')
+  for (let i = 0; i < 2; i++) s = s.replace(/(\d)[oO]/g, (m, d) => d + '0').replace(/[oO](\d)/g, (m, d) => '0' + d).replace(/(\d)[lI|]/g, (m, d) => d + '1').replace(/[lI|](\d)/g, (m, d) => '1' + d)
+  return s.replace(/(\d),(\d)(?!\d)/g, (m, a, b) => a + '.' + b)
+}
+const LAMT = /(<\s*)?(\d+(?:\.\d+)?|\.\d+)\s*(mcg|meg|mcq|µg|ug|mg|rng|mq|m9|g|q)?(?![a-z\d.%])(?!\s*%)/i
+const LPCT = /(\d{1,4})\s*%/
+function unitOf(u) { if (!u) return ''; u = u.toLowerCase(); return /^(mcg|meg|mcq|µg|ug)$/.test(u) ? 'mcg' : /^(mg|rng|mq|m9)$/.test(u) ? 'mg' : 'g' }
+// one amount: the number as read, plus what it would be if a "g" was misread as a digit ("129" for "12g")
+function amountIn(seg, unit) {
+  const m = seg.match(LAMT); if (!m) return null
+  const raw = m[2], u = unitOf(m[3]), pm = seg.slice(m.index + m[0].length).match(LPCT)
+  const val = parseFloat(raw), out = { cands: [], pct: pm ? +pm[1] : null, at: m.index }
+  const conv = (v, from) => from === unit || !from ? v : from === 'mg' && unit === 'g' ? v / 1000 : from === 'g' && unit === 'mg' ? v * 1000 : from === 'mcg' && unit === 'mg' ? v / 1000 : from === 'mg' && unit === 'mcg' ? v * 1000 : v
+  if (u) {
+    out.cands.push({ v: conv(val, u), sure: true })
+    // "229g": the g was read twice, once as a 9
+    if (u === unit && unit === 'g' && /^\d+(\.\d)?9$/.test(raw)) out.cands.push({ v: parseFloat(raw.slice(0, -1)), sure: false, cut: true })
+  } else {
+    if (unit === 'g' && /^\d+(\.\d)?[90q]$/.test(raw) && raw.length > 1) out.cands.push({ v: parseFloat(raw.slice(0, -1)), sure: false, cut: true })
+    out.cands.push({ v: val, sure: false })
+  }
+  return out
+}
+function parseLabel(text) {
+  const lines = String(text || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean)
+  const res = { vals: {}, pctOnly: [], serving: '', grams: null, kcal: null }
+  const found = {}
+  // calories: the first "Calories" that isn't "Calories from fat" or the 2,000-calorie footnote
+  for (let i = 0; i < lines.length && res.kcal == null; i++) {
+    const L = fixDigits(lines[i]), m = L.match(/ca[l1i]or[i1l]es?\b(?!\s*(from|a day|per day))/i)
+    if (!m || /2,?000\s*ca/i.test(L)) continue
+    const after = L.slice(m.index + m[0].length).replace(/from fat.*$/i, '')
+    let n = after.match(/\b(\d{1,4})\b/)
+    if (!n && lines[i + 1]) n = fixDigits(lines[i + 1]).match(/^\D{0,3}(\d{1,4})\b/)
+    if (n && +n[1] <= 2500) res.kcal = +n[1]
+  }
+  // serving size and its weight
+  for (let i = 0; i < lines.length; i++) {
+    const m = lines[i].match(/serv[i1l]ng\s*s[i1l]ze[:\s]*(.*)$/i)
+    if (!m) continue
+    let s = m[1].trim() || (lines[i + 1] || '')
+    s = s.replace(/\s{2,}/g, ' ').replace(/\((\d+)\s*[9q]\)/, '($1g)').replace(/(\d)\s*[9q]\)/, '$1g)').replace(/\(\s*(\d+)\s*(g|ml|mL)\s*\)/, '($1$2)')
+    res.serving = s.slice(0, 40)
+    const g = s.match(/\((?:about\s*)?(\d+(?:\.\d+)?)\s*g\)/i); if (g) res.grams = +g[1]
+    break
+  }
+  for (const raw of lines) {
+    const line = fixDigits(raw), hits = findNames(line)
+    hits.forEach((h, i) => {
+      if (found[h.key]) return
+      const def = LBL.find(x => x[0] === h.key)
+      // "Includes 10g Added Sugars": the number comes before the name
+      const after = line.slice(h.e, i + 1 < hits.length ? hits[i + 1].s : line.length)
+      const seg = h.key === 'as' ? line.slice(i ? hits[i - 1].e : 0, h.s) + ' ' + after : after
+      const a = amountIn(seg, def[2])
+      if (a && a.cands.length) found[h.key] = { ...a, dv: def[3], unit: def[2] }
+      else { const pm = seg.match(LPCT); if (pm && def[3]) found[h.key] = { cands: [], pct: +pm[1], dv: def[3], unit: def[2] } }
+    })
+  }
+  // pick each amount: agree with the % Daily Value when there is one
+  // US labels round grams to whole numbers (halves under 5 g), so "3.59" was really "3.5g"
+  const labelNum = (v, unit) => unit !== 'g' || Math.abs(v * 2 - Math.round(v * 2)) < 1e-6 && (v < 5 || Math.abs(v - Math.round(v)) < 1e-6)
+  const pick = {}
+  for (const [k, a] of Object.entries(found)) {
+    let c = a.cands
+    if (!c.length && a.pct != null && a.dv) { pick[k] = { v: a.pct * a.dv / 100, alts: [], fromPct: true }; continue }
+    const want = a.pct != null && a.dv ? a.pct * a.dv / 100 : null
+    const score = x => (want != null ? Math.min(3, Math.abs(x.v - want) / Math.max(want, a.dv * .02)) : 0) + (labelNum(x.v, a.unit) ? 0 : 1.5) + (x.sure ? 0 : .2)
+    c = [...c].sort((x, y) => score(x) - score(y))
+    pick[k] = { v: c[0].v, alts: c.slice(1).map(x => x.v) }
+  }
+  // fat, carbs and protein have to add up to roughly the calories; try the other readings if they don't
+  const K = res.kcal
+  if (K) {
+    const keys = ['f', 'c', 'p'].filter(k => pick[k]), opts = keys.map(k => [pick[k].v, ...pick[k].alts])
+    let best = null
+    const walk = (i, cur) => {
+      if (i === keys.length) {
+        const v = Object.fromEntries(keys.map((k, j) => [k, cur[j]]))
+        const est = (v.f || 0) * 9 + (v.c || 0) * 4 + (v.p || 0) * 4
+        let e = keys.length === 3 ? Math.abs(est - K) / Math.max(K, 20) : Math.max(0, est - K * 1.15) / Math.max(K, 20)
+        e += cur.filter((x, j) => x !== pick[keys[j]].v).length * .04
+        if (!best || e < best.e) best = { e, cur }
+        return
+      }
+      for (const o of opts[i]) walk(i + 1, [...cur, o])
+    }
+    walk(0, [])
+    if (best) keys.forEach((k, j) => { pick[k].v = best.cur[j] })
+  }
+  // plausibility: parts can't be more than their whole
+  const v = k => pick[k] ? pick[k].v : null
+  for (const [part, whole] of [['sf', 'f'], ['tf', 'f'], ['sug', 'c'], ['fib', 'c'], ['as', 'sug']]) {
+    if (v(part) != null && v(whole) != null && v(part) > v(whole) + .5) {
+      const alt = pick[part].alts.find(x => x <= v(whole) + .5)
+      if (alt != null) pick[part].v = alt; else delete pick[part]
+    }
+  }
+  for (const [k, p] of Object.entries(pick)) {
+    let x = p.v
+    if (k === 'cu') x *= 1000            // the app keeps copper in mcg
+    res.vals[k] = Math.round(x * 10) / 10
+    if (p.fromPct) res.pctOnly.push(k)
+  }
+  if (res.kcal != null) res.vals.k = res.kcal
+  return res
+}
+
+// Read a Nutrition Facts photo on the device: clean up the picture, then OCR it with Tesseract.
+async function prepLabel(src, rot, max) {
+  const bm = src instanceof ImageBitmap ? src : await createImageBitmap(src)
+  let w = bm.width, h = bm.height
+  const k = Math.min(max / Math.max(w, h), 2.2)
+  const sw = Math.round(w * k), sh = Math.round(h * k)
+  const c = document.createElement('canvas')
+  const side = rot === 90 || rot === 270
+  c.width = side ? sh : sw; c.height = side ? sw : sh
+  const x = c.getContext('2d', { willReadFrequently: true })
+  x.translate(c.width / 2, c.height / 2); x.rotate(rot * Math.PI / 180); x.drawImage(bm, -sw / 2, -sh / 2, sw, sh); x.setTransform(1, 0, 0, 1, 0, 0)
+  const d = x.getImageData(0, 0, c.width, c.height), p = d.data, W = c.width, H = c.height, n = W * H
+  // grey, then even out the lighting by dividing by a heavily blurred copy
+  const g = new Float32Array(n)
+  for (let i = 0, j = 0; i < n; i++, j += 4) g[i] = p[j] * .299 + p[j + 1] * .587 + p[j + 2] * .114
+  const r = Math.max(8, Math.round(Math.min(W, H) / 10))
+  const I = new Float64Array((W + 1) * (H + 1))
+  for (let y = 0; y < H; y++) { let s = 0; for (let xx = 0; xx < W; xx++) { s += g[y * W + xx]; I[(y + 1) * (W + 1) + xx + 1] = I[y * (W + 1) + xx + 1] + s } }
+  for (let y = 0; y < H; y++) {
+    const y0 = Math.max(0, y - r), y1 = Math.min(H, y + r + 1)
+    for (let xx = 0; xx < W; xx++) {
+      const x0 = Math.max(0, xx - r), x1 = Math.min(W, xx + r + 1)
+      const m = (I[y1 * (W + 1) + x1] - I[y0 * (W + 1) + x1] - I[y1 * (W + 1) + x0] + I[y0 * (W + 1) + x0]) / ((y1 - y0) * (x1 - x0))
+      let v = g[y * W + xx] / (m + 1) * 235
+      v = (v - 40) * 1.25
+      const j = (y * W + xx) * 4; p[j] = p[j + 1] = p[j + 2] = v < 0 ? 0 : v > 255 ? 255 : v
+    }
+  }
+  x.putImageData(d, 0, 0)
+  return c
+}
+
+/* ---- reading the label from a photo, on the phone (Tesseract OCR, no internet needed after the first use) ---- */
+let tessP = null, tessIdle = 0
+const absUrl = p => new URL(p, document.baseURI).href
+function tessWorker(onProg) {
+  clearTimeout(tessIdle)
+  if (!tessP) tessP = (async () => {
+    if (!window.Tesseract) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'vendor/tess/tesseract.min.js'; s.onload = ok; s.onerror = () => no(new Error('reader not loaded')); document.head.appendChild(s) })
+    const w = await window.Tesseract.createWorker('eng', 1, {
+      workerPath: absUrl('vendor/tess/worker.min.js'), corePath: absUrl('vendor/tess/'), langPath: absUrl('vendor/tess/'),
+      gzip: true, workerBlobURL: false, cacheMethod: 'none', logger: m => { try { tessWorker.prog && tessWorker.prog(m) } catch (e) {} }
+    })
+    await w.setParameters({ preserve_interword_spaces: '1', tessedit_pageseg_mode: '3' })
+    return w
+  })().catch(e => { tessP = null; throw e })
+  tessWorker.prog = onProg
+  return tessP
+}
+function tessRest() {
+  // let the phone have its memory back once you're done
+  clearTimeout(tessIdle)
+  tessIdle = setTimeout(async () => { const p = tessP; tessP = null; if (p) { try { (await p).terminate() } catch (e) {} } }, 90000)
+}
+function lblStat(t, kind) { const e = $('lblstat'); if (e) { e.textContent = t; e.className = 'lblstat' + (kind ? ' ' + kind : '') } }
+async function readLabel(file) {
+  const want = fp && fp.prod && fp.prod.id
+  const btn = $('lblbtn'); if (btn) btn.disabled = true
+  lblStat('Getting the label reader ready…', 'busy')
+  let best = null
+  try {
+    const w = await tessWorker(m => {
+      if (!m || !m.status) return
+      if (/loading|initializ/.test(m.status)) lblStat('Getting the label reader ready (the first time downloads about 7 MB)…', 'busy')
+      else if (m.status === 'recognizing text') lblStat(`Reading the label… ${Math.round((m.progress || 0) * 100)}%`, 'busy')
+    })
+    const bm = await createImageBitmap(file)
+    // straight first; if that reads badly the photo is probably sideways
+    for (const rot of [0, 90, 270]) {
+      const r = await w.recognize(await prepLabel(bm, rot, 2000))
+      const parsed = parseLabel(r.data.text)
+      const core = ['k', 'f', 'c', 'p', 'na'].filter(k => parsed.vals[k] != null).length, n = Object.keys(parsed.vals).length
+      if (!best || core > best.core || (core === best.core && n > best.n)) best = { parsed, core, n }
+      if (core >= 3 && r.data.confidence >= 60) break
+    }
+  } catch (e) {
+    lblStat('The label reader couldn’t start here. Try the website version of the app, or type the numbers.', 'bad')
+    if (btn) btn.disabled = false
+    return
+  } finally { tessRest() }
+  if (!fp || !fp.prod || fp.prod.id !== want || !$('xk')) return
+  if (btn) btn.disabled = false
+  const p = best && best.parsed
+  if (!p || !best.n) { lblStat('Couldn’t find the numbers. Take the photo straight on, close enough that the label fills the picture, in good light.', 'bad'); return }
+  const set = (id, v) => { const e = $(id); if (e && v != null && v !== '') { e.value = String(v); e.classList.add('lblfill') } }
+  for (const [k, v] of Object.entries(p.vals)) set('x' + k, v)
+  if (p.serving) set('xserv', p.serving)
+  if (p.grams) set('xg', p.grams)
+  if (LAB2.some(k => p.vals[k] != null)) { const d = document.querySelector('details.labmore'); if (d) d.open = true }
+  const miss = [['k', 'calories'], ['f', 'fat'], ['c', 'carbs'], ['p', 'protein']].filter(([k]) => p.vals[k] == null).map(x => x[1])
+  lblStat(`Filled ${best.n} number${best.n === 1 ? '' : 's'} from the label (highlighted).${p.pctOnly.length ? ' A few were worked out from the % Daily Value.' : ''}${miss.length ? ` Couldn’t read ${miss.join(', ')}, so type ${miss.length === 1 ? 'it' : 'those'} in.` : ''} Check them against the label${$('xname') && !$('xname').value.trim() ? ', add a name,' : ''} then save.`, miss.length ? 'warn' : 'good')
+  try { sfx('set') } catch (e) {}
+}
+// "Photo of a label" from the food screen: the camera opens straight away, then the new-food form fills in
+function startLabel() {
+  fp = { meal: (fp && fp.meal) || mealNow() }
+  pickPhoto(f => { openProduct({ how: 'label' }); readLabel(f) })
 }
 
 function openCodeEntry(failed) {
@@ -3356,8 +3628,9 @@ const cleanN = v => { const n = Number(v); return isFinite(n) && n >= 0 ? Math.r
 function openProduct(x) {
   const ex = x.id ? S.foods.get(x.id) : null, v = y => y == null ? '' : esc(String(y))
   fp = { ...(fp || {}), meal: (fp && fp.meal) || mealNow(), prod: { ...x, id: x.id || (x.barcode ? 'b' + x.barcode : 'f' + rid()) } }
-  sheet(`<div class="sh-head"><h2>${ex ? 'Edit product' : x.how === 'new' ? 'New product' : 'Check the numbers'}</h2><button class="mini" data-act="close">Close</button></div>
+  sheet(`<div class="sh-head"><h2>${ex ? 'Edit product' : x.how === 'new' ? 'New product' : x.how === 'label' ? 'New food' : 'Check the numbers'}</h2><button class="mini" data-act="close">Close</button></div>
   ${prodNote(x)}
+  ${ex ? '' : `<div class="lblrow"><button class="btn${x.serv ? '' : ' go'}" id="lblbtn" data-act="lblphoto">Read the label from a photo</button><p class="lblstat" id="lblstat" aria-live="polite">${x.how === 'label' ? '' : 'Snap the Nutrition Facts panel and the numbers fill in for you.'}</p></div>`}
   ${x.sources && x.sources.length ? `<p class="src">Sources: ${x.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a>`).join(', ')}</p>` : ''}
   <div class="pform">
     <label class="full" for="xname">Product name<input id="xname" autocomplete="off" value="${v(x.name)}"></label>
@@ -4991,6 +5264,8 @@ function act(a, el) {
     case 'fphoto': stopCam(); startPhotoScan(); break
     case 'ftype': stopCam(); openCodeEntry(false); break
     case 'ftorch': camLight(); break
+    case 'flabel': startLabel(); break
+    case 'lblphoto': pickPhoto(readLabel); break
     case 'bcgo': handleCode(($('bcin') || {}).value); break
     case 'bcman': openProduct({ barcode: v }); break
     case 'xsave': productSave(v === '1'); break
