@@ -14,13 +14,18 @@ A free workout, nutrition and strength-rank tracker styled like a game system.
 
 ## What's inside
 
-- Workout logging with rest timer, strain ratings and suggested weights
+- A home screen that shows which muscles have recovered, what's left to do today, and what your log says (stalled lifts, low protein, weight trend)
+- A one-minute setup that builds your calorie target and weekly workout plan
+- Workout logging with rest timer, strain ratings and suggested weights, and a shareable card when you finish
 - Routine builder, muscle map with exercise guides, and E to S strength ranks for each lift and muscle
 - Calorie and macro tracking with the USDA food database, barcode scanning and a goal planner
-- Cardio log, daily quests, titles, levels and a training calendar
+- Your real maintenance calories, worked out from what you ate and how your weight moved
+- Saved meals, one-tap repeats, and a quick-log button for food, cardio and body weight
+- Cardio log, daily quests, titles, levels, a training calendar and a weekly report
 
 ## Credits
 
+- Fonts: [Archivo](https://github.com/Omnibus-Type/Archivo) and [Chakra Petch](https://github.com/cadsondemak/Chakra-Petch), SIL Open Font License (see `fonts/`)
 - Food data: USDA National Nutrient Database for Standard Reference (public domain)
 - Strength standards: [Strength Level](https://strengthlevel.com/strength-standards)
 - Exercise drawings: [Workout Guide](https://github.com/bryllim/workout-guide) by Bryl Lim, based on pose artwork from [Everkinetic](https://github.com/everkinetic/data), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The drawings in `img/` were recoloured, merged and compressed for this app and stay under CC BY-SA 4.0.
