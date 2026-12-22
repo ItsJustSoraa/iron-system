@@ -16,6 +16,9 @@ A free workout, nutrition and strength-rank tracker styled like a game system.
 
 - A home screen that shows which muscles have recovered, what's left to do today, and what your log says (stalled lifts, low protein, weight trend)
 - A one-minute setup that builds your calorie target and weekly workout plan
+- A boss each week with health set from your own plan. Sets, records, cardio, quests and food logging all damage it
+- Focus mode for workouts: one set at a time, with rest and effort rating in the same spot (the full list is one tap away)
+- Color themes that unlock with levels and beaten bosses
 - Workout logging with rest timer, strain ratings and suggested weights, and a shareable card when you finish
 - Routine builder, muscle map with exercise guides, and E to S strength ranks for each lift and muscle
 - Calorie and macro tracking with the USDA food database, about 573,000 packaged products (searchable, sortable by store, or by barcode, including store-weighed packages), restaurant menus and a goal planner

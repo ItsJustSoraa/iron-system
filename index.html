@@ -1463,6 +1463,172 @@ body.resting .npill{bottom:calc(212px + env(safe-area-inset-bottom,0px))}
 .chips.mchips[aria-label=Meal]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.chips.mchips[aria-label=Meal] .chip{padding:6px 2px;font-size:14px;letter-spacing:0}
 .fres .pg{margin:16px 0 4px}.fres .pg:first-child{margin-top:14px}
 
+/* ================= the game layer ================= */
+/* bosses */
+.boss{display:block;width:100%;height:auto;overflow:visible}
+.boss polygon{transform-box:fill-box;transform-origin:center}
+.boss .bf{stroke-width:.7;stroke-linejoin:round}
+.boss .be{filter:drop-shadow(0 0 5px var(--bc))}.boss .bg{opacity:.85;filter:drop-shadow(0 0 3px var(--bc))}
+.boss.idle{animation:bfloat 5s ease-in-out infinite}.boss.idle .be{animation:beye 3.2s ease-in-out infinite}.boss.idle .bg{animation:beye 3.2s .4s ease-in-out infinite}
+@keyframes bfloat{50%{transform:translateY(-5px)}}
+@keyframes beye{0%,100%{opacity:1}50%{opacity:.62}}
+.boss.down{filter:grayscale(1) brightness(.55)}.boss.down .be,.boss.down .bg{opacity:.15;filter:none}
+@keyframes bshake{0%,100%{transform:none}15%{transform:translate(-6px,2px) rotate(-3deg)}35%{transform:translate(6px,-2px) rotate(3deg)}55%{transform:translate(-4px,1px) rotate(-2deg)}75%{transform:translate(3px,0) rotate(1deg)}}
+@keyframes bflash{0%,100%{filter:none}30%{filter:brightness(2.6) saturate(.5)}}
+
+/* health */
+.hp{position:relative;display:block;height:14px;border:1px solid rgb(255 255 255 / .28);background:rgb(0 0 0 / .55);overflow:hidden;clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px)}
+.hp i{position:absolute;inset:0 auto 0 0;background:linear-gradient(180deg,#FF9A7A,#F0445A 45%,#B81E40);transition:width .3s cubic-bezier(.2,.9,.3,1)}
+.hp .hpg{background:#FFE9C9;transition:width .8s .28s cubic-bezier(.3,.7,.3,1)}
+
+/* gate, full */
+.gate .bar{margin-bottom:0!important}
+.gart{position:relative;height:236px;display:grid;place-items:center;margin:0 -16px;overflow:hidden;background:radial-gradient(50% 58% at 50% 52%,color-mix(in srgb,var(--bh) 42%,transparent),transparent 72%)}
+.gart .boss{width:204px;position:relative;z-index:1}
+.gring{position:absolute;left:50%;top:50%;width:250px;height:250px;margin:-125px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 8%,var(--bh) 14%,transparent 24% 48%,var(--bh) 57%,transparent 70%);-webkit-mask:radial-gradient(closest-side,transparent 88%,#000 89% 96%,transparent 97%);mask:radial-gradient(closest-side,transparent 88%,#000 89% 96%,transparent 97%);opacity:.75;animation:gspin 16s linear infinite}
+.gring.r2{width:212px;height:212px;margin:-106px;animation-duration:11s;animation-direction:reverse;opacity:.4}
+@keyframes gspin{to{transform:rotate(1turn)}}
+.gname{display:flex;align-items:center;gap:12px;margin:2px 0 14px}.gname h2{font:700 24px/1.1 var(--sys);color:#fff;margin:0;letter-spacing:.01em}.gname p{margin:3px 0 0;color:#b4cfe8;font-size:15px}
+.gate .hp{height:20px}
+.ghp{margin:7px 0 0;color:#b4cfe8;font-size:14.5px}.ghp b{color:#fff;font:700 17px var(--sys)}
+.gwon{margin:0;padding:10px 12px;border:1px solid rgb(74 222 128 / .5);background:rgb(74 222 128 / .1);color:#c9f7d9;font-weight:600}
+.gdays{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:18px 0 6px}
+.gdays span{display:grid;justify-items:center;gap:4px;font-size:13px;color:#93b3d2}.gdays small{height:16px;font-size:12px;font-variant-numeric:tabular-nums;color:#cfe6fa}
+.gdays i{display:flex;align-items:flex-end;width:100%;height:46px;background:rgb(120 190 255 / .08);border-bottom:1px solid rgb(150 215 255 / .4)}
+.gdays u{display:block;width:100%;background:linear-gradient(180deg,#8fdcff,#1f74e0);transition:height .7s var(--ease)}
+.gdays b{font-weight:600}.gdays .now b{color:#fff}.gdays .now i{background:rgb(120 190 255 / .18)}.gdays .fut{opacity:.5}
+.gsrc{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0 4px;color:#93b3d2;font-size:14.5px}.gsrc b{color:#fff;font-variant-numeric:tabular-nums}
+.gdm{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;margin:4px 0 8px}.gdm span{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--qline);font-size:14.5px;color:#c3d9ee}.gdm b{color:#fff}
+.glast{margin:8px 0 0;color:#93b3d2;font-size:14.5px}
+.gshelf{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 10px}.gshelf span{display:grid;justify-items:center;gap:4px;text-align:center}.gshelf .boss{width:64px;filter:brightness(0) invert(.26);opacity:.8}.gshelf small{font-size:13px;line-height:1.2;color:#93b3d2}.gshelf .got .boss,.gshelf .cur .boss{filter:none;opacity:1}.gshelf .got small{color:#fff;font-weight:600}.gshelf .cur .boss{opacity:.75}
+
+/* gate, small */
+.gmini{display:grid;grid-template-columns:62px minmax(0,1fr) auto;align-items:center;gap:14px;width:100%;padding:10px 14px;color:inherit;text-align:start;font:inherit;cursor:pointer}
+.gmini .gmt{display:grid;gap:5px}.gmini b{font:700 18px/1.15 var(--sys);color:#fff}.gmini small{font-size:13.5px;color:#93b3d2}.gmini em{font:700 18px var(--sys);color:#fff;font-style:normal;font-variant-numeric:tabular-nums}.gmini.won em{color:#4ade80}
+.gmini:hover{border-color:rgb(150 215 255 / .5)}
+.gstrip{display:grid;grid-template-columns:50px minmax(0,1fr) auto;align-items:center;gap:12px;margin:8px 0 12px}
+.gstrip .gmt{display:grid;gap:5px}.gstrip b{font:600 15px/1.1 var(--sys);color:#fff}.gstrip small{font-size:13px;color:#93b3d2}.gstrip em{font:700 16px var(--sys);color:#fff;font-style:normal;font-variant-numeric:tabular-nums;min-width:44px;text-align:end}
+.gstrip.won em{color:#4ade80}
+.gstrip.hit .boss{animation:bshake .42s ease-out,bflash .3s ease-out}.gstrip.hit .hp{animation:hpj .3s}
+@keyframes hpj{30%{transform:translateX(-4px)}65%{transform:translateX(3px)}}
+.dmgn{position:fixed;z-index:45;pointer-events:none;font:700 24px/1 var(--sys);color:#fff;text-shadow:0 0 8px #F0445A,0 2px 0 #7A1028;animation:dmgn 1.05s cubic-bezier(.15,.8,.3,1) forwards}
+.dmgn.pr{font-size:34px;color:#FFF3C4;text-shadow:0 0 12px #FFAE2B,0 2px 0 #7A4B00}
+@keyframes dmgn{0%{opacity:0;transform:scale(.5) translateY(8px)}18%{opacity:1;transform:scale(1.25)}35%{transform:scale(1)}70%{opacity:1}100%{opacity:0;transform:translateY(-34px)}}
+.hitn{position:fixed;z-index:45;right:16px;bottom:calc(168px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:8px;pointer-events:none;animation:hitn 1.45s ease forwards}
+.hitn .boss{width:56px;animation:bshake .4s .12s ease-out,bflash .3s .12s ease-out}.hitn b{font:700 22px var(--sys);color:#fff;text-shadow:0 0 8px #F0445A,0 2px 0 #7A1028}
+@keyframes hitn{0%{opacity:0;transform:translateX(40px)}14%,72%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-14px)}}
+.slash{position:absolute;z-index:3;left:-20%;top:42%;width:140%;height:5px;pointer-events:none;background:linear-gradient(90deg,transparent,#c8f1ff 35%,#fff 50%,#c8f1ff 65%,transparent);box-shadow:0 0 18px 3px var(--hit);transform:rotate(-24deg) scaleX(0);animation:slash .5s cubic-bezier(.2,.9,.2,1) forwards}
+.slash.pr{height:8px;background:linear-gradient(90deg,transparent,#FFD04A 35%,#fff 50%,#FFD04A 65%,transparent);box-shadow:0 0 26px 6px #FFAE2B}
+@keyframes slash{0%{transform:rotate(-24deg) scaleX(0);opacity:1;transform-origin:0 50%}45%{transform:rotate(-24deg) scaleX(1);opacity:1;transform-origin:0 50%}46%{transform-origin:100% 50%}100%{transform:rotate(-24deg) scaleX(0);opacity:.4;transform-origin:100% 50%}}
+
+/* the kill */
+#win{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:rgb(0 3 10 / .96);color:var(--ink);overflow:hidden auto}
+#win::backdrop{background:#000}
+.gk{min-height:100%;display:grid;align-content:center;justify-items:center;gap:6px;padding:24px 22px calc(24px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
+.gkart{position:relative;width:min(300px,72vw);aspect-ratio:1;display:grid;place-items:center}
+.gkart::before{content:"";position:absolute;inset:-30%;background:radial-gradient(closest-side,color-mix(in srgb,var(--bh) 55%,transparent),transparent);opacity:.8}
+.boss.kill{position:relative;z-index:1;animation:bquake .9s linear}
+.boss.kill polygon{animation:bshat 1s .88s cubic-bezier(.1,.75,.3,1) forwards}.boss.kill .be{animation:beyeb .88s ease-in,bshat 1s .88s cubic-bezier(.1,.75,.3,1) forwards}
+@keyframes bquake{0%{transform:none;filter:none}12%{transform:translate(-5px,3px)}24%{transform:translate(6px,-3px)}36%{transform:translate(-7px,-2px) rotate(-2deg);filter:brightness(1.3)}48%{transform:translate(8px,2px) rotate(2deg)}60%{transform:translate(-9px,3px) rotate(-3deg);filter:brightness(1.7)}72%{transform:translate(9px,-3px) rotate(3deg) scale(1.03)}84%{transform:translate(-8px,2px) scale(1.06);filter:brightness(2.4)}100%{transform:scale(1.12);filter:brightness(4)}}
+@keyframes beyeb{to{filter:drop-shadow(0 0 22px var(--bc)) drop-shadow(0 0 22px var(--bc))}}
+@keyframes bshat{0%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.25)}}
+.gkf{position:absolute;inset:-60%;z-index:2;background:radial-gradient(closest-side,#fff,color-mix(in srgb,var(--bh) 70%,#fff) 30%,transparent 72%);opacity:0;animation:gkf .8s .84s ease-out}
+@keyframes gkf{0%{opacity:0;transform:scale(.4)}14%{opacity:1}100%{opacity:0;transform:scale(1.4)}}
+.gkw{position:absolute;inset:0;border:3px solid var(--bh);border-radius:50%;opacity:0;animation:gkw 1.1s .9s cubic-bezier(.1,.7,.3,1)}
+@keyframes gkw{0%{opacity:1;transform:scale(.2)}100%{opacity:0;transform:scale(2.4);border-width:1px}}
+.gkt{width:min(420px,100%);text-align:center;margin-top:-34px;animation:gkt .6s 1.45s both cubic-bezier(.2,.8,.2,1)}
+@keyframes gkt{from{opacity:0;transform:translateY(18px)}}
+.gkt h2{font:700 clamp(28px,8vw,38px)/1.08 var(--sys);color:#fff;margin:4px 0 6px;text-shadow:0 0 18px var(--glow)}
+.gkx{font:700 44px/1 var(--sys);color:#ffd04a;text-shadow:0 0 18px rgb(255 208 74 / .6);margin:10px 0 14px}.gkr{color:#fff;font-weight:600}
+.gka{display:flex;align-items:center;gap:14px;text-align:start;padding:12px;margin:0 0 12px;border:1px solid var(--qline);background:var(--quiet)}.gka p{flex:1;margin:0;display:grid}.gka small{color:#93b3d2;font-size:13.5px}.gka b{font:700 19px var(--sys);color:#fff}.gka .asw{width:46px;height:46px}
+.gkt .btn.wide{margin-top:10px}
+
+/* moments */
+.mom{position:fixed;z-index:60;left:0;right:0;top:calc(18vh + env(safe-area-inset-top,0px));display:grid;justify-items:center;pointer-events:none;opacity:0;visibility:hidden}
+.mom.on{opacity:1;visibility:visible}
+.mom::before{content:"";position:absolute;left:0;right:0;top:50%;height:148px;margin-top:-74px;background:linear-gradient(90deg,transparent,rgb(5 22 54 / .985) 16% 84%,transparent);border-block:1px solid;border-image:linear-gradient(90deg,transparent,#c8f1ff 30% 70%,transparent) 1;transform:scaleY(0);transition:transform .2s cubic-bezier(.2,.9,.2,1)}
+.mom.on::before{transform:none}
+.mex{display:grid;place-items:center;width:58px;height:58px;border:2px solid #e6f8ff;font:700 34px/1 var(--sys);color:#fff;box-shadow:0 0 14px var(--glow),inset 0 0 12px rgb(73 197 255 / .5)}
+.momb{position:relative;display:flex;align-items:center;gap:18px;padding:18px 24px;max-width:92vw;min-height:112px}
+.momb p{margin:0;display:grid;gap:2px;text-align:start}.momb small{font:600 14.5px var(--sys);color:#a8e8ff;letter-spacing:.04em}.momb b{font:700 clamp(25px,7.4vw,36px)/1.08 var(--sys);color:#fff;text-shadow:0 0 16px var(--glow)}.momb p span{color:#cfe6fa;font-size:16px}
+.mom.on .momb p{animation:momin .38s .1s both cubic-bezier(.2,.9,.2,1)}.mom.on .momi{animation:momic .5s .06s both cubic-bezier(.3,1.6,.5,1)}
+@keyframes momin{from{opacity:0;transform:translateX(26px)}}@keyframes momic{from{opacity:0;transform:scale(.3)}}
+.momi{flex:none}.momi .badge{width:86px;height:86px;margin:0}.momi .asw{width:64px;height:64px;display:block}
+.mom.gold::before{background:linear-gradient(90deg,transparent,rgb(48 31 3 / .985) 16% 84%,transparent);border-image:linear-gradient(90deg,transparent,#ffd04a 30% 70%,transparent) 1}.mom.gold small{color:#ffd04a}.mom.gold b{color:#fff3c4;text-shadow:0 0 18px rgb(255 174 43 / .9)}
+.mom.ok::before{border-image:linear-gradient(90deg,transparent,#4ade80 30% 70%,transparent) 1}.mom.ok small{color:#8df0b3}
+
+/* auras */
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.acard{display:grid;justify-items:center;align-content:start;gap:4px;padding:14px 8px 12px;border:1px solid var(--qline);background:rgb(24 66 138 / .22);color:inherit;font:inherit;text-align:center}
+.acard b{font:600 16px var(--sys);color:#fff;margin-top:6px}.acard small{font-size:13px;line-height:1.3;color:#a9c6e2}.acard.eq{border-color:var(--edge);background:rgb(31 116 224 / .3)}.acard.eq small{color:#fff}
+.acard.lock b{color:#c3d9ee}.acard.lock .asw{filter:saturate(.55) brightness(.6)}.acard .abar{width:100%;margin-top:4px}
+.asw{display:block;width:44px;height:44px;border-radius:50%}
+.awave{position:fixed;z-index:70;width:10px;height:10px;margin:-5px;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,transparent 55%,#fff 80%,transparent);animation:awave .85s cubic-bezier(.3,.5,.3,1) forwards}
+@keyframes awave{from{transform:scale(1);opacity:1}to{transform:scale(260);opacity:0}}
+.exh img,.thumb,.demo img,.demo .dimg,.stepimg img,.stepimg .dimg,.fdemo img,.fdemo .dimg,.objs img{filter:var(--dimf,none)}
+
+/* focus mode */
+body.focusm #top,body.focusm .rest,body.focusm .npill{display:none!important}
+body.focusm.resting{padding-bottom:96px}
+.foc{position:relative;overflow:hidden;padding:12px 16px 16px!important;margin-bottom:10px!important;touch-action:pan-y}
+.foc.inr>.fex,.foc.inr>.fset,.foc.inr>.fdone{animation:finr .28s cubic-bezier(.2,.8,.2,1)}.foc.inl>.fex,.foc.inl>.fset,.foc.inl>.fdone{animation:finl .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes finr{from{opacity:0;transform:translateX(46px)}}@keyframes finl{from{opacity:0;transform:translateX(-46px)}}
+.ftop{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;font:600 15px var(--sys);color:#b4cfe8;font-variant-numeric:tabular-nums}.ftop b{color:#fff;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ftop span:last-child{text-align:end}.ftop #elapsed{color:var(--hit)}
+.fnav{display:flex;gap:6px;margin:0 0 12px}.fnav button{flex:1;min-width:0;min-height:44px;display:grid;align-items:center;padding:0;border:0;background:none;cursor:pointer}
+.fnav i{display:flex;gap:2px;height:10px;padding:2px;border:1px solid rgb(140 205 255 / .3)}.fnav u{flex:1;background:rgb(120 190 255 / .16)}.fnav u.on{background:linear-gradient(180deg,#8fdcff,#2a85f5)}.fnav u.pr{background:#ffd04a}
+.fnav button[aria-pressed=true] i{border-color:#e6f8ff;box-shadow:0 0 8px var(--glow)}
+.fnav .fadd{flex:0 0 32px;font:600 22px/1 var(--sys);color:var(--hit);place-items:center}
+.fex{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+.fex h2{margin:0;font:700 clamp(21px,6vw,27px)/1.1 var(--sys);color:#fff;text-wrap:balance}.fex p{margin:5px 0 0;font:600 16px var(--sys);color:var(--hit)}
+.fex .mini{align-self:start;min-width:46px;min-height:44px}
+.fdemo{position:relative;width:clamp(84px,14vh,118px);aspect-ratio:1;padding:0;border:1px solid rgb(140 205 255 / .34);background:radial-gradient(circle at 50% 40%,rgb(40 120 255 / .3),rgb(6 18 40 / .8) 72%);cursor:pointer}
+.fdemo img,.fdemo .dimg{position:absolute;inset:6%;width:88%;height:88%;background-size:200% 100%;background-repeat:no-repeat}
+.fdemo img{animation:fd1 3.2s steps(1) infinite}.fdemo .fd2{animation:fd2 3.2s steps(1) infinite}.fdemo .fd3{animation:fd3 3.2s steps(1) infinite}
+.resting2 .fdemo{width:62px}.resting2 .fex .mini{align-self:center}
+@keyframes fd1{0%{opacity:1}25%,100%{opacity:0}}@keyframes fd2{0%{opacity:0}25%{opacity:1}50%{opacity:0}75%{opacity:1}}@keyframes fd3{0%,25%{opacity:0}50%{opacity:1}75%,100%{opacity:0}}
+.ftgt{margin:12px 0 10px;color:#cfe6fa;font-size:15.5px;line-height:1.4}.ftgt span{display:block;color:#93b3d2}
+.fst{display:grid;grid-template-columns:72px minmax(0,1fr) 72px;align-items:stretch;gap:8px;margin:0 0 8px}
+.fst>button{min-height:72px;border:1px solid rgb(140 205 255 / .38);background:rgb(24 66 138 / .45);color:#fff;font:600 34px/1 var(--sys);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .08s,background .12s}
+.fst>button:active{transform:scale(.94);background:rgb(56 150 255 / .55)}
+.fst label{position:relative;display:grid;place-items:center;border:1px solid rgb(140 205 255 / .2);background:rgb(1 6 18 / .7)}
+.fst input{width:100%;height:100%;padding:0 0 16px;border:0;background:none;text-align:center;font:700 40px/1 var(--sys);color:#fff;font-variant-numeric:tabular-nums;box-shadow:none}
+.fst input:focus{outline:2px solid var(--hit);outline-offset:-2px}
+.fst small{position:absolute;bottom:8px;font-size:14px;color:#93b3d2;pointer-events:none}
+.fst .bump{animation:bump .16s ease-out}@keyframes bump{40%{transform:scale(1.12)}}
+.fpl{min-height:22px;margin:2px 0 10px;text-align:center;color:#b4cfe8;font-size:15.5px}.fpl b{color:#fff}.fpl .gold{color:#ffd04a}
+.btn.fgo{min-height:66px;font-size:20px}
+.btn.fgo:active{transform:scale(.98)}
+.foc .wu{margin-top:12px}.foc .exnote{margin-top:10px}
+.fdone{text-align:center;padding:26px 0 4px}.fclr{margin:0;font:700 28px/1.1 var(--sys);color:#fff;text-shadow:0 0 14px var(--glow)}.fdone .ts{margin:8px 0 20px}.fdone .ghost{margin-top:8px}
+.frest{display:grid;justify-items:center;gap:12px;margin-top:10px}
+.fring{position:relative;width:clamp(158px,25vh,212px);aspect-ratio:1}
+.fring svg{width:100%;height:100%;transform:rotate(-90deg)}.fring circle{fill:none;stroke-width:9}.fring .t{stroke:rgb(120 190 255 / .14)}.fring .p{stroke:var(--hit);stroke-linecap:butt;filter:drop-shadow(0 0 6px var(--glow));transition:stroke-dasharray .26s linear}
+.fring .p.low{stroke:#ffd04a}.fring .p.go{stroke:#4ade80;animation:beye .35s 3}
+.fring>div{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:2px}.fring small{font:600 15px var(--sys);color:#a8e8ff}.fring b{font:700 clamp(40px,7vh,52px)/1 var(--sys);color:#fff;font-variant-numeric:tabular-nums}
+.frb{display:flex;gap:6px;margin-top:4px}.frb button{min-width:52px;min-height:38px;border:0;background:none;color:var(--hit);font:600 16px var(--sys);cursor:pointer}
+.fstr{width:100%}.fstr p{margin:0 0 7px;text-align:center;color:#cfe6fa;font-size:15.5px}
+.fstr .sb{min-height:58px}
+.fnx{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--qline);background:rgb(1 6 18 / .5)}.fnx p{margin:0;display:grid;gap:1px}.fnx small{color:#93b3d2;font-size:14px}.fnx b{font:700 18px/1.2 var(--sys);color:#fff}
+.frest .fgo{width:100%;margin:0}.fundo{min-height:40px;font-size:14.5px;color:#93b3d2}
+.ffoot{margin-top:0;justify-content:space-between}
+.findmg{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;align-items:center;text-align:start;margin:14px 0}.findmg p{margin:0 0 7px;color:#cfe6fa}.findmg p b{color:#fff}
+.lvtog{margin:10px 0 0}
+@media (max-height:700px){.fst>button{min-height:60px}.fst input{font-size:34px}.btn.fgo{min-height:58px}.frest{gap:9px}.fstr .sb{min-height:52px}.foc .gstrip{margin:4px 0 6px}.fnav{margin-bottom:6px}}
+@media (min-width:700px){.foc{max-width:560px;margin-inline:auto!important}.ffoot{max-width:560px;margin-inline:auto}}
+@media (prefers-reduced-motion:reduce){.boss.idle,.boss.idle *,.gring,.fdemo img,.fdemo .dimg,.gkt{animation:none!important}.fdemo .fd2,.fdemo .fd3{opacity:0}.hp i,.gdays u{transition:none}}
+
+.gks{position:absolute;z-index:3;left:50%;top:50%;width:112px!important;height:124px!important;margin:-74px 0 0 -56px;font-size:62px!important;animation:gks .42s 1.55s both cubic-bezier(.2,1.5,.4,1)}
+@keyframes gks{from{opacity:0;transform:scale(3.4) rotate(-14deg)}}
+.fph{position:absolute;inset:22%;fill:none;stroke:var(--hit);stroke-width:3.5;stroke-linecap:round;opacity:.8}
+@media (max-height:760px){
+  .foc .frest{grid-template-columns:auto minmax(0,1fr);justify-items:stretch;align-items:center;gap:10px 14px}
+  .fring{width:150px}.fring b{font-size:36px}.frb{margin-top:0;gap:0}.frb button{min-width:44px;min-height:34px;font-size:15px}.fring small{font-size:13.5px}
+  .frest .fnx{order:0;flex-direction:column;align-items:stretch;align-self:stretch;justify-content:center}.frest .fstr{order:1;grid-column:1/-1}.frest .fgo{order:2;grid-column:1/-1}.frest .fundo{order:3;grid-column:1/-1;justify-self:center}
+}
+
+.supq.usual{border-color:rgb(140 205 255 / .4);background:rgb(73 197 255 / .07)}.supq.usual i{border-color:var(--hit)}.supq.usual i::before{content:"+";color:var(--hit)}.supq.usual b{color:var(--hit)}.supq.usual span{white-space:normal}.supq + .supq{margin-top:8px}
+.chg{animation:chg .65s}@keyframes chg{25%{color:var(--hit);text-shadow:0 0 14px var(--glow)}}
+
 /* site: Home Screen safe areas and camera */
 body{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .rest{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
@@ -1505,6 +1671,8 @@ body.hasresume .rest{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
 <div id="ctip" hidden></div>
 <div id="snack" class="snack" role="status" aria-live="polite"><span id="snackt"></span><button data-act="undo">Undo</button></div>
 <dialog id="dlg" aria-label="Panel"></dialog>
+<dialog id="win" aria-label="Gate cleared"></dialog>
+<div id="mom" class="mom" role="status" aria-live="polite"></div>
 
 <script>
 {
@@ -2144,7 +2312,7 @@ function stats() {
     prOf[w.id] = wp
   }
   for (const c of S.cardio.values()) if (c && c.min > 0) xp += CXP
-  const dq = dqXP(); xp += dq.xp
+  const dq = dqXP(); xp += dq.xp + gatesWon().length * GATEXP
   memo = { ws, xp, sets, vol, prs, best, hist, last, prOf, weeks, dqFull: dq.full, lv: level(xp) }
   memoVer = ver
   return memo
@@ -2794,7 +2962,7 @@ function dqToggle(q) {
   put('daily', 'd' + d, { date: d, done: [...cur], updated: Date.now() })
   lvAnim = true; render(true)
   if (!cur.has(q)) return
-  sfx('quest')
+  sfx('quest'); buzz(20)
   floatXP(document.querySelector(`.dqrow[data-v="${q}"] em`), `+${DQX} XP`)
   const gm = gainText(gainInfo(before))
   if (gm) toast(gm)
@@ -2822,7 +2990,6 @@ function gainInfo(before) {
 function gainText(g) {
   const m = []
   if (g.quests.length) m.push(`Quest cleared: ${g.quests.map(q => DQ[q].t).join(', ')}, +${g.quests.length * DQX} XP`)
-  if (g.bonus) m.push(`All daily quests clear, +${DQB} XP`)
   if (g.titles.length) { m.push(`Title acquired: ${g.titles.map(a => a[1]).join(', ')}`); setTimeout(() => sfx('title'), 350) }
   return m.join(' · ')
 }
@@ -2853,13 +3020,16 @@ const ACH = [
   ['ascendant', 'Ascendant', 'Reach level 10', g => [g.L, 10]],
   ['transcendent', 'Transcendent', 'Reach level 25', g => [g.L, 25]],
   ['brank', 'B-Rank', 'Reach rank B on a main lift', g => [g.top, 3]],
-  ['srank', 'S-Rank', 'Reach rank S on a main lift', g => [g.top, 5]]
+  ['srank', 'S-Rank', 'Reach rank S on a main lift', g => [g.top, 5]],
+  ['gate1', 'Gatebreaker', 'Clear your first gate', g => [g.gates, 1]],
+  ['gate10', 'Gatekeeper’s Bane', 'Clear 10 gates', g => [g.gates, 10]],
+  ['allboss', 'Beast Ledger', 'Beat all 8 bosses', g => [g.bosses, 8]]
 ]
 function gstats() {
   const st = stats(), cs = cardioList(), rk = ranks()
   let early = 0, night = 0
   for (const w of st.ws) { const h = new Date(w.start).getHours(); if (h < 7) early++; if (h >= 21) night++ }
-  return { ws: st.ws.length, streak: maxStreak(st.weeks), prs: st.prs, sets: st.sets, vol: st.vol, cardio: cs.length, km: cs.reduce((t, c) => t + (c.km || 0), 0), dqFull: st.dqFull, foodDays: new Set([...S.food.values()].filter(e => e && e.date).map(e => e.date)).size, early, night, L: st.lv.L, top: rk.list.length ? Math.max(...rk.list.map(r => r.idx)) : 0 }
+  return { ws: st.ws.length, streak: maxStreak(st.weeks), prs: st.prs, sets: st.sets, vol: st.vol, gates: gatesWon().length, bosses: new Set(gatesWon().map(x => x.boss)).size, cardio: cs.length, km: cs.reduce((t, c) => t + (c.km || 0), 0), dqFull: st.dqFull, foodDays: new Set([...S.food.values()].filter(e => e && e.date).map(e => e.date)).size, early, night, L: st.lv.L, top: rk.list.length ? Math.max(...rk.list.map(r => r.idx)) : 0 }
 }
 const achieved = () => { const g = gstats(); return new Set(ACH.filter(a => { const [c, t] = a[3](g); return c >= t }).map(a => a[0])) }
 function newTitles() {
@@ -2925,7 +3095,7 @@ const MDATA = {"row":{"m":[[110,50,78,115,159,207],[120,58,89,128,174,225],[130,
 /* ---------- muscle ranks: percentile against Strength Level standards ---------- */
 const MSTD = { 'Back squat': 'squat', 'Bench press': 'bench', 'Deadlift': 'dead', 'Overhead press': 'ohp', 'Incline bench press': 'incline', 'Dumbbell bench press': 'dbbench', 'Barbell row': 'row', 'Dumbbell row': 'dbrow', 'Lat pulldown': 'pulldown', 'Seated cable row': 'cablerow', 'Front squat': 'fsquat', 'Leg press': 'legpress', 'Romanian deadlift': 'rdl', 'Hip thrust': 'hipthrust', 'Leg extension': 'legext', 'Leg curl': 'legcurl', 'Calf raise': 'calf', 'Dumbbell shoulder press': 'dbpress', 'Machine shoulder press': 'mpress', 'Lateral raise': 'latraise', 'Barbell curl': 'bbcurl', 'Dumbbell curl': 'dbcurl', 'Hammer curl': 'hammer', 'Triceps pushdown': 'pushdown', 'Skull crusher': 'skull', 'Shrug': 'shrug', 'Wrist curl': 'wrist', 'Pull-up': 'pullup', 'Chin-up': 'chinup', 'Push-up': 'pushup', 'Dip': 'dip', 'Crunch': 'crunch', 'Hanging leg raise': 'hlr', 'Back extension': 'backext' }
 const PCTS = [5, 20, 50, 80, 95]
-const RCOL = ['rgb(154 167 182 / .75)', 'rgb(74 222 128 / .8)', 'rgb(73 197 255 / .85)', 'rgb(192 140 255 / .85)', 'rgb(255 171 77 / .88)', 'rgb(255 208 74 / .92)']
+const RCOL = ['rgb(154 167 182 / .75)', 'rgb(74 222 128 / .8)', 'rgb(74 197 255 / .85)', 'rgb(192 140 255 / .85)', 'rgb(255 171 77 / .88)', 'rgb(255 208 74 / .92)']
 const rankIdx = p => p >= 95 ? 5 : p >= 80 ? 4 : p >= 50 ? 3 : p >= 20 ? 2 : p >= 5 ? 1 : 0
 function mTable(key, sex) {
   if (MDATA[key]) return MDATA[key][sex]
@@ -3039,7 +3209,7 @@ function vCardioStats() {
 </section>
 <section class="win">
   <div class="bar"><span>Pace</span><span>min per ${u}</span></div>
-  ${pace.length ? chartBox('ch-pace', { label: `Pace over time, latest ${mmss(paceOf(pace[pace.length - 1]))} per ${u}`, fmt: v => mmss(v) + ' /' + u, series: [{ name: 'Pace', color: '#2aa7e8', pts: pace.map(c => [c.at, paceOf(c)]) }] }) + '<p class="muted" style="margin-top:8px">Lower is faster. Incline changes pace too, so compare sessions on similar settings.</p>' : '<div class="empty-chart">Add distance to your sessions to chart your pace.</div>'}
+  ${pace.length ? chartBox('ch-pace', { label: `Pace over time, latest ${mmss(paceOf(pace[pace.length - 1]))} per ${u}`, fmt: v => mmss(v) + ' /' + u, series: [{ name: 'Pace', color: tint('#2aa7e8'), pts: pace.map(c => [c.at, paceOf(c)]) }] }) + '<p class="muted" style="margin-top:8px">Lower is faster. Incline changes pace too, so compare sessions on similar settings.</p>' : '<div class="empty-chart">Add distance to your sessions to chart your pace.</div>'}
 </section>
 <section class="win">
   <div class="bar"><span>Distance each week</span><span>${u}</span></div>
@@ -4270,7 +4440,7 @@ const HUBV = { home: 'home', nutrition: 'food', exercise: 'train', quests: 'ques
 function hubSeg() {
   const h = hubOf(tab)
   if (h === 'nutrition') return seg2('nu', 'Nutrition sections', [['food', 'Today'], ['nutr', 'Nutrients'], ['supps', 'Supps'], ['nbody', 'Body']], tab, 'tab', ' hubseg')
-  if (h === 'quests') return seg2('qu', 'Quest sections', [['quests', 'Quests'], ['ranks', 'Ranks'], ['titles', 'Titles']], tab, 'tab', ' hubseg')
+  if (h === 'quests') return seg2('qu', 'Quest sections', [['quests', 'Quests'], ['ranks', 'Ranks'], ['titles', 'Rewards']], tab, 'tab', ' hubseg')
   if (h === 'exercise') return seg2('ex', 'Exercise sections', [['train', active ? 'Workout' : 'Today'], ['plan', 'Plan'], ['muscles', 'Muscles'], ['stats', 'Progress']], tab === 'log' ? 'stats' : tab, 'tab', ' hubseg')
   return ''
 }
@@ -4323,14 +4493,17 @@ function render(force) {
   for (const k of Object.keys(CH)) delete CH[k]
   if (chRO) chRO.disconnect()
   hideTip()
+  if (ready && (S.settings.aura || 'azure') !== aurId) applyAura(S.settings.aura)
+  document.body.classList.toggle('focusm', ready && focusLive())
   if (!ready) m.innerHTML = vLoading()
-  else m.innerHTML = tab === 'home' ? vHub() : hubOf(tab) === 'quests' ? vQuests() : tab === 'nbody' ? vNBody() : tab === 'nutr' ? vNutr() : tab === 'supps' ? vSupps() : tab === 'train' ? (active ? vWorkout() : vHome()) : tab === 'food' ? vFood() : tab === 'muscles' ? vMuscles() : tab === 'plan' ? vPlan() : vProgress()
+  else m.innerHTML = tint(tab === 'home' ? vHub() : hubOf(tab) === 'quests' ? vQuests() : tab === 'nbody' ? vNBody() : tab === 'nutr' ? vNutr() : tab === 'supps' ? vSupps() : tab === 'train' ? (active ? focusLive() ? vFocus() : vWorkout() : vHome()) : tab === 'food' ? vFood() : tab === 'muscles' ? vMuscles() : tab === 'plan' ? vPlan() : vProgress())
   icons(m)
   after(m)
   drawCharts()
   if (ready) landed = true
   if (ready && !titlesInit) { titlesInit = true; setTimeout(firstTitles, 1600) }
   JUST = null; JUSTADD = null
+  watch()
 }
 let landed = false, lastKey = '', FX = false, ANIM = false, animNext = false, JUST = null, JUSTADD = null, POPSEL = null, RATE = null
 const PREV = {}, SEGP = {}
@@ -4356,7 +4529,7 @@ function countUp(el, ms = 800) {
   const t0 = performance.now()
   const f = now => {
     if (!el.isConnected) return
-    const k = Math.min(1, (now - t0) / ms), v = target * (1 - Math.pow(1 - k, 3))
+    const k = Math.max(0, Math.min(1, (now - t0) / ms)), v = target * (1 - Math.pow(1 - k, 3))
     el.textContent = k < 1 ? m[1] + (comma ? v.toLocaleString(undefined, { minimumFractionDigits: dec, maximumFractionDigits: dec }) : v.toFixed(dec)) + m[3] : txt
     if (k < 1) requestAnimationFrame(f)
   }
@@ -4379,6 +4552,7 @@ function after(m) {
   const sl = m.querySelectorAll('.seg2 .sl')
   if (sl.length) requestAnimationFrame(() => { for (const e of sl) e.style.setProperty('--i', e.dataset.i) })
   ringFx(m)
+  alive(m)
   nextPill()
   if (POPSEL) { const t = m.querySelector(POPSEL); if (t && t.getAttribute('aria-pressed') === 'true' && !RM()) t.classList.add('pop'); POPSEL = null }
 }
@@ -4510,7 +4684,7 @@ function rateSet(i, j, v) {
   const was = !!s.pr
   s.rir = v; RATE = null
   markPR(); saveNow(); render(true); hdr()
-  if (s.pr && !was) { sfx('pr'); toast(`New record! ${it.ex} · +25 XP`) }
+  if (s.pr && !was) moment({ k: 'pr', h: 'New record', t: it.ex, s: '+25 XP', c: 'gold', f: 'pr' })
 }
 function vSet(it, i, j, last, nk) {
   const k = kd(it.kind), s = it.sets[j], p = last[j], ph = phFor(it, j, last), iid = esc(it.id)
@@ -4528,7 +4702,8 @@ function quickAdj(i, j, f, d) {
   if (L.length) v = d > 0 ? (L.find(x => x > base + 1e-9) ?? L[L.length - 1]) : ([...L].reverse().find(x => x < base - 1e-9) ?? L[0])
   else v = Math.max(0, Math.round((base + d * qStep(it, f)) * 100) / 100)
   s[f] = v
-  const el = $(`f-${it.id}-${j}-${f}`); if (el) el.value = fmt(v)
+  const el = $(`f-${it.id}-${j}-${f}`); if (el) { el.value = fmt(v); if (!RM()) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump') } }
+  sfxTick(d > 0); buzz(6); focPl(i, j)
   if (s.done) markPR()
   saveSoon(); hdr()
 }
@@ -4575,6 +4750,8 @@ function vWorkout() {
   <input id="wname" class="title-in" data-f="name" value="${esc(active.name)}" maxlength="60" autocomplete="off">
   <div class="wprog" aria-hidden="true"><i data-w="${wp}" data-k="wprog" style="width:${wp}%"></i></div>
   <p class="sub">${pl(ax.sets, 'set')} of ${tot} done · +${ax.xp} XP so far${ax.prs ? ` · ${pl(ax.prs, 'new record')}` : ''}</p>
+  ${gateMini('train')}
+  <button class="btn sm lvtog" data-act="wview" data-v="focus">Switch to focus view</button>
 </section>
 ${active.items.length ? active.items.map((it, i) => vEx(it, i, st, nk)).join('') : '<p class="muted">Add your first exercise to get going.</p>'}
 <button class="btn wide" data-act="addex">+ Add exercise</button>
@@ -4865,20 +5042,20 @@ ${range}
 </section>
 <section class="win">
   <div class="bar"><span>Body weight</span><span>${u}</span></div>
-  ${withW.length ? chartBox('ch-w', { label: `Body weight over time, latest ${r1(fromKg(withW[withW.length - 1].w))} ${u}`, fmt: v => r1(v) + ' ' + u, series: [{ name: 'Weight', color: '#2aa7e8', pts: withW.map(b => [b.t, fromKg(b.w)]) }] }) : '<div class="empty-chart">No weight logged in this range yet.</div>'}
+  ${withW.length ? chartBox('ch-w', { label: `Body weight over time, latest ${r1(fromKg(withW[withW.length - 1].w))} ${u}`, fmt: v => r1(v) + ' ' + u, series: [{ name: 'Weight', color: tint('#2aa7e8'), pts: withW.map(b => [b.t, fromKg(b.w)]) }] }) : '<div class="empty-chart">No weight logged in this range yet.</div>'}
 </section>
 <section class="win">
   <div class="bar"><span>Body fat</span><span>%</span></div>
-  ${withBf.length ? chartBox('ch-bf', { label: `Body fat percentage over time, latest ${r1(withBf[withBf.length - 1].bf)}%`, fmt: v => r1(v) + '%', series: [{ name: 'Body fat', color: '#2aa7e8', pts: withBf.map(b => [b.t, b.bf]) }] }) : '<div class="empty-chart">Log body fat from a smart scale, calipers or a scan to see this graph.</div>'}
+  ${withBf.length ? chartBox('ch-bf', { label: `Body fat percentage over time, latest ${r1(withBf[withBf.length - 1].bf)}%`, fmt: v => r1(v) + '%', series: [{ name: 'Body fat', color: tint('#2aa7e8'), pts: withBf.map(b => [b.t, b.bf]) }] }) : '<div class="empty-chart">Log body fat from a smart scale, calipers or a scan to see this graph.</div>'}
 </section>
 <section class="win">
   <div class="bar"><span>Lean and fat mass</span><span>${u}</span></div>
-  ${withBoth.length ? chartBox('ch-lf', { label: 'Lean mass and fat mass over time', fmt: v => r1(v) + ' ' + u, series: [{ name: 'Lean', color: '#2aa7e8', pts: withBoth.map(b => [b.t, fromKg(b.w * (1 - b.bf / 100))]) }, { name: 'Fat', color: '#d0901f', pts: withBoth.map(b => [b.t, fromKg(b.w * b.bf / 100)]) }] }) + '<p class="muted" style="margin-top:8px">Worked out from your weight and body fat on days you logged both. Losing fat while lean mass holds steady means the lifting is doing its job.</p>' : '<div class="empty-chart">Log weight and body fat on the same day to split your weight into lean and fat mass.</div>'}
+  ${withBoth.length ? chartBox('ch-lf', { label: 'Lean mass and fat mass over time', fmt: v => r1(v) + ' ' + u, series: [{ name: 'Lean', color: tint('#2aa7e8'), pts: withBoth.map(b => [b.t, fromKg(b.w * (1 - b.bf / 100))]) }, { name: 'Fat', color: '#d0901f', pts: withBoth.map(b => [b.t, fromKg(b.w * b.bf / 100)]) }] }) + '<p class="muted" style="margin-top:8px">Worked out from your weight and body fat on days you logged both. Losing fat while lean mass holds steady means the lifting is doing its job.</p>' : '<div class="empty-chart">Log weight and body fat on the same day to split your weight into lean and fat mass.</div>'}
 </section>
 <section class="win">
   <div class="bar"><span>Measurements</span><span>${lu}</span></div>
   <div class="mchips">${MEAS.map(([k, l]) => `<button class="chip" data-act="meas" data-v="${k}" aria-pressed="${k === mk[0]}">${l}</button>`).join('')}</div>
-  ${withM.length ? chartBox('ch-m', { label: `${mk[1]} measurement over time`, fmt: v => r1(v) + ' ' + lu, series: [{ name: mk[1], color: '#2aa7e8', pts: withM.map(b => [b.t, fromCm(b[mk[0]])]) }] }) : `<div class="empty-chart">No ${mk[1].toLowerCase()} measurements in this range. Add them under Tape measurements.</div>`}
+  ${withM.length ? chartBox('ch-m', { label: `${mk[1]} measurement over time`, fmt: v => r1(v) + ' ' + lu, series: [{ name: mk[1], color: tint('#2aa7e8'), pts: withM.map(b => [b.t, fromCm(b[mk[0]])]) }] }) : `<div class="empty-chart">No ${mk[1].toLowerCase()} measurements in this range. Add them under Tape measurements.</div>`}
 </section>
 ${all.length ? `<section class="win">
   <div class="bar"><span>History</span><span>Tap a day to edit</span></div>
@@ -4948,7 +5125,7 @@ ${vCal()}
 <section class="win">
   <div class="bar"><span>Strength progress</span><span>estimated 1-rep max</span></div>
   ${lifts.length ? `<label class="sr" for="slift">Lift</label><select id="slift">${lifts.map(n => `<option${n === statLift ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select><div style="height:12px"></div>
-  ${lp.length ? chartBox('ch-s', { label: `${statLift} estimated 1-rep max over time`, fmt: v => Math.round(v) + ' ' + u, series: [{ name: statLift, color: '#2aa7e8', pts: lp.map(h => [h.t, h.v]) }] }) + '<p class="muted" style="margin-top:8px">From your best set each session, using the Epley formula. Tap a point for the date and number.</p>' : '<div class="empty-chart">No sessions of this lift in the selected range.</div>'}` : '<div class="empty-chart">Log a weighted lift to track your strength.</div>'}
+  ${lp.length ? chartBox('ch-s', { label: `${statLift} estimated 1-rep max over time`, fmt: v => Math.round(v) + ' ' + u, series: [{ name: statLift, color: tint('#2aa7e8'), pts: lp.map(h => [h.t, h.v]) }] }) + '<p class="muted" style="margin-top:8px">From your best set each session, using the Epley formula. Tap a point for the date and number.</p>' : '<div class="empty-chart">No sessions of this lift in the selected range.</div>'}` : '<div class="empty-chart">Log a weighted lift to track your strength.</div>'}
 </section>
 <section class="win">
   <div class="bar"><span>Sets per muscle</span><span>last 7 days</span></div>
@@ -4962,14 +5139,15 @@ ${vCal()}
 const dlg = $('dlg')
 dlg.addEventListener('close', () => stopCam())
 function sheet(html) {
-  dlg.innerHTML = `<div class="sheet">${html}</div>`
+  dlg.innerHTML = tint(`<div class="sheet">${html}</div>`)
   icons(dlg)
   if (!dlg.open) { try { dlg.showModal() } catch (e) { dlg.setAttribute('open', '') } }
   dlg.scrollTop = 0
   cloudUI()
 }
 function closeSheet() { stopCam(); if (dlg.open) dlg.close(); else dlg.removeAttribute('open') }
-dlg.addEventListener('close', () => { stopDemo(); pickFor = null; draft = null; pendingRestore = null; liftEx = null; if (pendingRender) render() })
+dlg.addEventListener('close', () => { stopDemo(); pickFor = null; draft = null; pendingRestore = null; liftEx = null; if (pendingRender) render(); setTimeout(mFlush, 320) })
+$('win').addEventListener('close', () => setTimeout(mFlush, 320))
 dlg.addEventListener('click', e => { if (e.target === dlg) closeSheet() })
 function confirmBox(title, bodyText, label, act, attrs = '') {
   sheet(`<h2>${esc(title)}</h2><p>${esc(bodyText)}</p><div class="row end"><button class="btn ghost" data-act="close">Cancel</button><button class="btn danger" data-act="${act}" ${attrs}>${esc(label)}</button></div>`)
@@ -5156,9 +5334,9 @@ function begin(r) {
       return { id: rid(), ex: y.ex, kind: y.kind, reps: y.reps, rest: y.rest, main: y.main, sets: Array.from({ length: n }, () => ({})) }
     }) : []
   }
-  tab = 'train'
+  tab = 'train'; FOC = 0; FR = null
   saveNow(); render(true); window.scrollTo(0, 0); keepAwake()
-  if (r) toast(`Quest accepted: ${r.name || 'Workout'}`)
+  if (r) moment({ k: 'go', h: 'Quest accepted', t: dayName(r), s: `${pl(active.items.length, 'exercise')}, ${pl(active.items.reduce((n, x) => n + x.sets.length, 0), 'set')}`, i: '<i class="mex">!</i>', ms: 1400, f: 'quest', b: 20 })
   if (!r) openPicker('workout')
 }
 function check(i, j) {
@@ -5166,7 +5344,7 @@ function check(i, j) {
   if (!s) return
   unlock()
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur()
-  if (s.done) { s.done = false; s.pr = false; delete s.rir; RATE = null; markPR(); saveNow(); render(true); return }
+  if (s.done) { s.done = false; s.pr = false; delete s.rir; RATE = null; if (FR && FR.i === i && FR.j === j) { FR = null; FOC = i; stopRest() } markPR(); saveNow(); render(true); return }
   const k = kd(it.kind), ph = phFor(it, j, stats().last[it.ex] || [])
   for (const f of FIELDS[k]) if (s[f] == null && ph && ph[f] != null) s[f] = ph[f]
   if (k === 'c' && s.m == null && s.d == null) { toast('Enter time or distance first'); $(`f-${it.id}-${j}-m`)?.focus(); return }
@@ -5174,15 +5352,18 @@ function check(i, j) {
   if (miss) { toast(`Enter ${lab(miss).toLowerCase()} first`); $(`f-${it.id}-${j}-${miss}`)?.focus(); return }
   if (k === 'w' && s.w == null) s.w = 0
   s.done = true; s.at = Date.now()
-  try { navigator.vibrate && navigator.vibrate(15) } catch (e) {}
   markPR()
   JUST = { i, j, pr: s.pr, all: it.sets.every(x => x.done) }
+  const JUST0 = JUST
+  const foc = focusOn(); if (foc) { FOC = i; FR = { i, j } }
   startRest(it.rest)
   saveNow(); render(true)
-  sfx(s.pr ? 'pr' : 'set')
+  hitFx(s, it.sets.filter(x => x.done).length - 1, JUST0.all)
+  if (s.pr) moment({ k: 'pr', h: 'New record', t: it.ex, s: `${short(k, s)}, +35 XP`, c: 'gold', f: 'pr', b: [30, 50, 90] })
+  if (foc) { window.scrollTo(0, 0); return }
   const cb = document.querySelector('.set.pop .chk')
   const fl = floatXP(cb, s.pr ? '+35 XP' : '+10 XP', s.pr)
-  if (s.pr) toast(`New record! ${it.ex} ${short(k, s)} · +35 XP`); else if (!fl) toast('+10 XP')
+  if (!fl && !s.pr) toast('+10 XP')
   const nx = document.querySelector('.set.next')
   if (nx && !it.sets.every(x => x.done)) {
     const q = nx.nextElementSibling, r = (q && q.classList.contains('qa') ? q : nx).getBoundingClientRect()
@@ -5225,7 +5406,7 @@ function finish() {
   clearTimeout(saveTimer); saveTimer = 0
   const dq0 = dqDone(today())
   put('workouts', w.id, w)
-  active = null; stopRest(); releaseWake()
+  active = null; FR = null; stopRest(); releaseWake()
   const st = stats(), after = st.lv, gain = st.xp - xp0
   const prs = []
   for (const it of w.items) for (const s of it.sets) if (s.pr) prs.push(`${it.ex} · ${short(kd(it.kind), s)}`)
@@ -5244,11 +5425,13 @@ function finish() {
   <div class="xp lg" aria-hidden="true"><i style="width:${(still ? f1 : lvUp ? 0 : f0) * 100}%"></i></div><p class="muted fxl">${after.into.toLocaleString()} / ${after.need.toLocaleString()} XP to level ${after.L + 1}</p></div>
   ${gx.titles.length ? `<div class="acq">${gx.titles.map(a => `<p><small>Title acquired</small><b>${esc(a[1])}</b></p>`).join('')}</div>` : ''}
   <div class="nums">${nums.map(([b, l]) => `<div><b>${b}</b><small>${l}</small></div>`).join('')}</div>
+  ${finDmg(w, prs.length)}
   ${top.length ? `<div class="finb"><div class="bodies"><figure>${anatSvg('front', fill)}</figure><figure>${anatSvg('back', fill)}</figure></div><p><b>You trained</b>${esc(top.join(', '))}</p></div>` : ''}
   ${prs.length ? `<p class="fl">New records</p><ul class="lines rec">${prs.map(p => { const [n, v] = p.split(' · '); return `<li><span>${esc(n)}</span><span>${esc(v)}</span></li>` }).join('')}</ul>` : ''}
   ${gx.quests.length ? `<p class="qclr">Daily quest cleared: ${esc(gx.quests.map(q => DQ[q].t).join(', '))}${gx.bonus ? `. All clear, +${DQB} bonus XP` : ''}</p>` : ''}
   ${w.routine ? '' : '<button class="linkbtn rdm" data-act="saveasr">Save this workout as a routine</button>'}
   <div class="row end stick"><button class="btn" data-act="share" data-id="${esc(w.id)}">Share</button><button class="btn go" data-act="close">Done</button></div>`)
+  MQ = MQ.filter(m => m.k !== 'level'); buzz([20, 60, 40])
   sfx('quest')
   if (lvUp) setTimeout(() => sfx('level'), 1350)
   if (gx.titles.length) setTimeout(() => sfx('title'), lvUp ? 2300 : 1100)
@@ -5351,6 +5534,9 @@ function openSettings() {
   ${canSilent() ? `<p class="fl" style="margin-top:16px">When your iPhone is on silent</p>
   <div class="seg">${[['quiet', 'Stay quiet'], ['loud', 'Play anyway']].map(([k, l]) => { const on = !!S.settings.loud === (k === 'loud'); return `<button class="btn sm${on ? ' on' : ''}" data-act="ssil" data-v="${k}" aria-pressed="${on}">${l}</button>` }).join('')}</div>
   <p class="muted" style="margin-top:8px">iPhones mute web sounds in silent mode. Play anyway lets them through, but it can pause music playing in another app.</p>` : `<p class="muted" style="margin-top:8px">On iPhone, web sounds are muted while silent mode is on, and the side volume buttons set how loud they are.</p>`}
+  <h3>Vibration</h3>
+  <div class="seg">${[['on', 'On'], ['off', 'Off']].map(([k, l]) => `<button class="btn sm${(S.settings.buzz !== false) === (k === 'on') ? ' on' : ''}" data-act="gbuzz" data-v="${k}" aria-pressed="${(S.settings.buzz !== false) === (k === 'on')}">${l}</button>`).join('')}</div>
+  <p class="muted" style="margin-top:8px">A tick when a set lands and a stronger one for records and bosses.</p>
   <h3>Default rest timer</h3>
   <div class="seg">${[60, 90, 120, 180].map(r => `<button class="btn sm${s.rest === r ? ' on' : ''}" data-act="restp" data-v="${r}" aria-pressed="${s.rest === r}">${clock(r)}</button>`).join('')}</div>
   <label class="fl" for="restin">Or set your own, in seconds</label>
@@ -5396,6 +5582,10 @@ function cleanSettings(s) {
   if (typeof s.sound === 'boolean') out.sound = s.sound
   if (['low', 'med', 'high'].includes(s.vol)) out.vol = s.vol
   if (s.loud === true) out.loud = true
+  if (s.buzz === false) out.buzz = false
+  if (s.wview === 'list') out.wview = 'list'
+  if (AURAS.some(a => a[0] === s.aura)) out.aura = s.aura
+  if (s.weighed && typeof s.weighed === 'object') out.weighed = Object.fromEntries(Object.entries(s.weighed).filter(([k, v]) => /^\d{5}$/.test(k) && v && ['store', 'usda', 'lib'].includes(v.src) && v.id).slice(0, 500).map(([k, v]) => [k, { src: v.src, id: String(v.id).slice(0, 40) }]))
   if (s.title && ACH.some(a => a[0] === s.title)) out.title = s.title
   if (Array.isArray(s.seenAch)) out.seenAch = s.seenAch.filter(x => ACH.some(a => a[0] === x))
   if (CTYPE.some(x => x[0] === s.ctype)) out.ctype = s.ctype
@@ -5428,9 +5618,10 @@ function restoreText(t) {
   const cs = (Array.isArray(j.cardio) ? j.cardio : []).filter(c => c && c.id && typeof c.at === 'number' && Number(c.min) > 0)
   const ds = (Array.isArray(j.daily) ? j.daily : []).filter(d => d && /^\d{4}-\d\d-\d\d$/.test(d.date) && Array.isArray(d.done))
   const ss = (Array.isArray(j.daily) ? j.daily : []).filter(d => d && /^\d{4}-\d\d-\d\d$/.test(d.date) && d.taken && typeof d.taken === 'object')
+  const gs = (Array.isArray(j.daily) ? j.daily : []).filter(d => d && /^\d{4}-\d\d-\d\d$/.test(d.date) && Number(d.hp) > 0)
   const fl = (Array.isArray(j.foodlog) ? j.foodlog : []).filter(e => e && e.id && /^\d{4}-\d\d-\d\d$/.test(e.date) && e.base && Number(e.qty) > 0)
   const fd = (Array.isArray(j.foods) ? j.foods : []).filter(x => x && x.id && x.name && x.serv)
-  pendingRestore = { ws, rs, bs, cs, ds, ss, fl, fd, settings: j.settings }
+  pendingRestore = { ws, rs, bs, cs, ds, ss, gs, fl, fd, settings: j.settings }
   sheet(`<h2>Restore this backup?</h2><p>It has ${pl(ws.length, 'session')}, ${pl(rs.length, 'routine')} and ${bs.length} body ${bs.length === 1 ? 'entry' : 'entries'}. Matching entries here are replaced; everything else stays.</p><div class="row end"><button class="btn ghost" data-act="close">Cancel</button><button class="btn go" data-act="dorestore">Restore</button></div>`)
 }
 const cleanItem = i => ({ name: String(i.name || 'Food').slice(0, 120), src: ['usda', 'lib', 'ai', 'quick', 'menu', 'store'].includes(i.src) ? i.src : 'quick', unit: String(i.unit || 'serving').slice(0, 60), qty: Number(i.qty), base: cleanBase(i.base), ...(i.ref ? { ref: String(i.ref) } : {}), ...(i.brand ? { brand: String(i.brand).slice(0, 60) } : {}), ...(Number(i.g) > 0 ? { g: Number(i.g) } : {}), ...(i.est ? { est: true } : {}) })
@@ -5445,6 +5636,7 @@ async function doRestore() {
   for (const c of p.cs || []) { const e = { date: /^\d{4}-\d\d-\d\d$/.test(c.date) ? c.date : today(new Date(c.at)), at: c.at, type: CTYPE.some(x => x[0] === c.type) ? c.type : 'treadmill', min: Number(c.min), updated: Date.now() }; for (const k of ['km', 'inc', 'cal', 'hr', 'watts', 'kcal']) { const v = Number(c[k]); if (c[k] != null && isFinite(v) && v >= 0) e[k] = v }; if (['easy', 'mod', 'hard'].includes(c.eff)) e.eff = c.eff; if (Object.keys(CKH).includes(c.kh)) e.kh = c.kh; await put('cardio', String(c.id), e) }
   for (const d of p.ds || []) await put('daily', 'd' + d.date, { date: d.date, done: d.done.filter(x => DQ[x]).slice(0, 6), updated: Date.now() })
   for (const d of p.ss || []) await put('daily', 's' + d.date, { date: d.date, taken: Object.fromEntries(Object.entries(d.taken).filter(([, v]) => Number(v) > 0).slice(0, 30).map(([k, v]) => [String(k).slice(0, 30), Math.min(4, Math.round(Number(v)))])), updated: Date.now() })
+  for (const d of p.gs || []) await put('daily', 'g' + d.date, { date: d.date, hp: Math.round(Number(d.hp)), boss: BOSS[d.boss] ? d.boss : gateBoss(d.date), ...(Number(d.won) > 0 ? { won: Number(d.won) } : {}), updated: Date.now() })
   const nn = v => { const n = Number(v); return isFinite(n) && n >= 0 ? n : 0 }
   for (const e of p.fl || []) await put('foodlog', String(e.id), { date: e.date, at: Number(e.at) || parseDay(e.date).getTime(), meal: MEALS.some(m => m[0] === e.meal) ? e.meal : 'snack', name: String(e.name || 'Food').slice(0, 120), src: ['usda', 'lib', 'ai', 'quick', 'menu', 'store'].includes(e.src) ? e.src : 'quick', ...(e.ref ? { ref: String(e.ref) } : {}), ...(e.brand ? { brand: String(e.brand).slice(0, 60) } : {}), unit: String(e.unit || 'serving').slice(0, 60), qty: nn(e.qty), base: cleanBase(e.base), ...(e.est ? { est: true } : {}), updated: Date.now() })
   for (const x of p.fd || []) await put('foods', String(x.id), { name: String(x.name).slice(0, 100), serving: String(x.serving || 'serving').slice(0, 40), serv: cleanBase(x.serv), ...(Number(x.grams) > 0 ? { grams: Number(x.grams) } : {}), ...(x.brand ? { brand: String(x.brand).slice(0, 60) } : {}), ...(x.barcode ? { barcode: String(x.barcode).replace(/\D/g, '').slice(0, 14) } : {}), ...(Array.isArray(x.items) && x.items.length ? { how: 'meal', items: x.items.filter(i => i && i.base && Number(i.qty) > 0).slice(0, 30).map(cleanItem) } : {}), updated: Date.now() })
@@ -5456,7 +5648,7 @@ async function doRestore() {
 let ac = null
 function unlock() { try { applySession(); if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running') ac.resume() } catch (e) {} }
 function beep() {
-  try { navigator.vibrate && navigator.vibrate([120, 80, 120]) } catch (e) {}
+  buzz([120, 80, 120])
   sfx('rest', true)
 }
 function startRest(sec) { sec = Number(sec) || Math.min(900, Math.max(5, Number(S.settings.rest) || 90)); rest = { end: Date.now() + sec * 1000, total: sec, over: 0 }; $('rest').hidden = false; document.body.classList.add('resting'); tick() }
@@ -5479,6 +5671,7 @@ function tick() {
   } else {
     $('rlbl').textContent = 'Rest'; $('rtime').textContent = clock(left); $('rfill').style.width = Math.max(0, Math.min(100, left / rest.total * 100)) + '%'
   }
+  if (rest && FR && focusLive()) focTick(left)
 }
 let toastT = 0
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2800) }
@@ -5506,8 +5699,9 @@ function act(a, el) {
   if (a === 'meas') { measKey = v; animNext = true; render(true); return }
   if (a === 'science') { openScience(); return }
   if (['nview', 'nutinfo', 'fatinfo', 'sdismiss'].includes(a)) { nutrAct(a, el); return }
-  if (a === 'resume') { tab = 'train'; closeSheet(); render(true); const n = document.querySelector('.set.next'); if (n) n.scrollIntoView({ block: 'center' }); return }
+  if (a === 'resume') { tab = 'train'; if (!FR) FOC = -1; closeSheet(); render(true); const n = document.querySelector('.set.next'); if (n) n.scrollIntoView({ block: 'center' }); return }
   if (!ready) return
+  if (gameAct(a, el)) return
   if (newAct(a, el)) return
   if (gAct(a, el)) return
   if (nutrAct(a, el)) return
@@ -5678,7 +5872,7 @@ document.addEventListener('input', e => {
   if (f === 'name') { active.name = t.value.slice(0, 60); saveSoon(); return }
   const s = active.items[+t.dataset.i] && active.items[+t.dataset.i].sets[+t.dataset.j]
   if (!s) return
-  s[f] = num(t.value)
+  s[f] = num(t.value); focPl(+t.dataset.i, +t.dataset.j)
   if (s.done) { markPR(); hdr() }
   saveSoon()
 })
@@ -5690,12 +5884,13 @@ document.addEventListener('change', e => {
   if (e.target.id === 'restorefile' && e.target.files && e.target.files[0]) e.target.files[0].text().then(restoreText).catch(() => toast('That file couldn’t be read'))
 })
 document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.matches && e.target.matches('.fst input')) { e.preventDefault(); e.target.blur(); return }
   if (e.key !== 'Enter' || !e.target.matches || !e.target.matches('main .set input, main .liftrow input')) return
   e.preventDefault()
   const all = [...document.querySelectorAll(e.target.closest('.liftrow') ? 'main .liftrow input' : 'main .set input')], k = all.indexOf(e.target)
   if (k >= 0 && all[k + 1]) all[k + 1].focus(); else e.target.blur()
 })
-document.addEventListener('focusin', e => { if (e.target.matches && e.target.matches('.set input, .liftrow input, #ormin, #cw, #cr')) setTimeout(() => { try { e.target.select() } catch (x) {} }, 0) })
+document.addEventListener('focusin', e => { if (e.target.matches && e.target.matches('.set input, .fst input, .liftrow input, #ormin, #cw, #cr')) setTimeout(() => { try { e.target.select() } catch (x) {} }, 0) })
 document.addEventListener('focusout', () => setTimeout(() => { if (pendingRender && !focusedInMain()) render() }, 0))
 const flushNow = () => {
   if (saveTimer && active) { clearTimeout(saveTimer); saveTimer = 0; put('workouts', active.id, clone(active)) }
@@ -6447,7 +6642,7 @@ function makeDoc(src, ref, name, brand, u, q) {
 }
 function instantAdd(doc, label) {
   const id = 'e' + rid(), dq0 = dqDone(today())
-  put('foodlog', id, doc)
+  put('foodlog', id, doc); buzz(15)
   lastAdd = { id, label, meal: doc.meal, t: Date.now() }
   sfx('set')
   render(true)
@@ -6651,7 +6846,7 @@ function vToday(st) {
     ${gauge('cardio', cm / 150, String(cm), 'of 150 cardio min this week', cm >= 150 ? 'met' : '')}
     ${gauge('tab:quests', qd / qs.length, `${qd}/${qs.length}`, 'daily quests', qd === qs.length ? 'met' : '')}
   </div>
-  ${sup.length ? (s1 ? `<button class="supq" data-act="${sTimes(s1, d) === 1 ? 'stake' : 'tab'}" ${sTimes(s1, d) === 1 ? `data-id="${esc(s1.id)}" data-v="1"` : 'data-v="supps"'}><i aria-hidden="true"></i><span>${esc(s1.name)} not taken${sleft.length > 1 ? `, ${sleft.length - 1} more` : ''}</span><b>${sTimes(s1, d) === 1 ? 'Mark taken' : 'Open'}</b></button>` : `<button class="supq on" data-act="tab" data-v="supps"><i aria-hidden="true">✓</i><span>${esc(sup.length === 1 ? sup[0].name : 'Supplements')} taken</span></button>`) : ''}
+  ${usualRow()}${sup.length ? (s1 ? `<button class="supq" data-act="${sTimes(s1, d) === 1 ? 'stake' : 'tab'}" ${sTimes(s1, d) === 1 ? `data-id="${esc(s1.id)}" data-v="1"` : 'data-v="supps"'}><i aria-hidden="true"></i><span>${esc(s1.name)} not taken${sleft.length > 1 ? `, ${sleft.length - 1} more` : ''}</span><b>${sTimes(s1, d) === 1 ? 'Mark taken' : 'Open'}</b></button>` : `<button class="supq on" data-act="tab" data-v="supps"><i aria-hidden="true">✓</i><span>${esc(sup.length === 1 ? sup[0].name : 'Supplements')} taken</span></button>`) : ''}
 </section>`
 }
 function vAttrs(st) {
@@ -6677,7 +6872,7 @@ function vBegin() {
 }
 function vHub() {
   const st = stats(), isNew = !active && !st.ws.length && !routineList().length && !S.settings.nutri && !S.food.size && !S.cardio.size
-  return `${localNote()}${vScan(st)}${isNew ? vBegin() : vToday(st) + vReadings() + (st.ws.length || S.cardio.size ? vAttrs(st) : '') + vSuppAsk()}${vInstall()}`
+  return `${localNote()}${vScan(st)}${isNew ? vBegin() : vToday(st) + gateMini('home') + vReadings() + (st.ws.length || S.cardio.size ? vAttrs(st) : '') + vSuppAsk()}${vInstall()}`
 }
 // website only: how to put it on the Home Screen
 let instEv = null
@@ -7028,10 +7223,10 @@ function vLog() {
 
 /* ---------- quests, ranks, titles ---------- */
 function vQuests() {
-  const st = stats(), xp = [['Finished set', '+10'], ['Finished workout', '+50'], ['New record', '+25'], ['Cardio session', `+${CXP}`], ['Daily quest', `+${DQX}`], ['All three quests', `+${DQB}`]]
+  const st = stats(), xp = [['Finished set', '+10'], ['Finished workout', '+50'], ['New record', '+25'], ['Cardio session', `+${CXP}`], ['Daily quest', `+${DQX}`], ['All three quests', `+${DQB}`], ['Gate cleared', `+${GATEXP}`]]
   if (tab === 'ranks') return `${localNote()}${hubSeg()}${vRankMap()}${vRanks()}`
-  if (tab === 'titles') return `${localNote()}${hubSeg()}${vTitles()}`
-  return `${localNote()}${hubSeg()}${vDaily()}${vWeekGoals()}
+  if (tab === 'titles') return `${localNote()}${hubSeg()}${vAuras()}${vTitles()}`
+  return `${localNote()}${hubSeg()}${vGate()}${vDaily()}${vShelf()}${vWeekGoals()}
 <section class="win">
   <div class="bar"><span>How XP works</span><span>Level ${st.lv.L}</span></div>
   <div class="xpg">${xp.map(([l, v]) => `<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>
@@ -7068,7 +7263,7 @@ function vTitles() {
     const body = `<b>${esc(a[1])}</b><small>${esc(desc)}</small>${has ? `<em>${eq ? 'Equipped' : 'Equip'}</em>` : `<span class="abar"><i data-w="${Math.min(100, (c || 0) / t * 100).toFixed(1)}" data-k="ti-${a[0]}"></i></span><em>${n(Math.min(c || 0, t))} / ${n(t)}</em>`}`
     return has ? `<button class="tcard got${eq ? ' eq' : ''}" data-act="equip" data-v="${a[0]}" aria-pressed="${eq}">${body}</button>` : `<div class="tcard">${body}</div>`
   }
-  return `<section class="win sys">
+  return `<section class="win">
   <div class="bar"><span>Titles</span><span>${got.size} of ${ACH.length} earned</span></div>
   <p class="muted" style="margin:0 0 12px">${got.size ? 'Tap one to wear it on your Home screen.' : 'Earn one, then wear it on your Home screen.'}</p>
   <div class="tgrid">${ACH.filter(a => got.has(a[0])).sort((x, y) => (y[0] === cur) - (x[0] === cur)).map(card).join('')}</div>
@@ -7737,6 +7932,504 @@ function gAct(a, el) {
     case 'umore': { uMore = gQ; const y = dlg.scrollTop; foodResults(); dlg.scrollTop = y; return true }
   }
   return false
+}
+
+/* ---------- gate bosses: original faceted heads. Each shape is a half, [shade 0-5 | e eye | g glow, dx,y pairs], mirrored across the middle ---------- */
+const BOSS = [
+  { n: 'Ashen Warden', t: 'It guards a door nobody remembers building.', h: 212, c: ['#0A1222', '#15233F', '#24395F', '#3A5788', '#6187BB', '#A9C8EA'], e: '#FF7A4D', s: [
+    [1, 34,74, 58,62, 84,34, 92,4, 78,22, 56,38, 36,50], [3, 34,74, 36,50, 56,38, 60,46, 50,60], [0, 92,4, 84,34, 74,42, 80,24],
+    [4, 0,30, 14,34, 20,58, 0,64], [3, 14,34, 34,46, 40,72, 20,58], [2, 34,46, 40,72, 48,96, 44,64], [5, 0,30, 0,64, 5,62, 6,31],
+    [2, 0,64, 20,58, 40,72, 44,88, 26,86, 8,92, 0,92], [1, 40,72, 48,96, 46,122, 36,116, 34,98, 44,88],
+    [0, 8,92, 26,86, 44,88, 34,98, 16,104, 9,102], ['e', 13,95, 30,90, 38,91, 29,97, 16,100],
+    [3, 0,92, 8,92, 9,102, 7,128, 0,134], [2, 9,102, 16,104, 22,130, 12,146, 7,128], [1, 16,104, 34,98, 36,116, 34,140, 22,130], [0, 36,116, 46,122, 40,150, 34,140],
+    [4, 0,134, 7,128, 12,146, 9,168, 0,176], [2, 12,146, 22,130, 34,140, 28,160, 9,168], [1, 34,140, 40,150, 28,160], ['g', 1.5,108, 3,108, 3,126, 1.5,128], ['g', 14,140, 24,136, 25,138, 15,143], ['g', 14,149, 25,145, 26,147, 14,152]] },
+  { n: 'Frostmaw', t: 'The snow stops falling when it breathes in.', h: 196, c: ['#071A26', '#0F3042', '#1B4D66', '#2F7390', '#6AB3CC', '#D3F3FB'], e: '#7DF9FF', s: [
+    [1, 22,52, 40,8, 60,44, 54,74], [3, 28,50, 41,20, 50,48, 44,62], [0, 40,8, 60,44, 66,56, 50,16],
+    [4, 0,46, 22,52, 26,78, 10,86, 0,80], [3, 22,52, 54,74, 48,92, 26,78], [2, 54,74, 60,44, 72,86, 62,100, 48,92], [1, 72,86, 84,112, 66,120, 62,100], [0, 84,112, 78,138, 62,136, 66,120],
+    [5, 0,46, 0,80, 6,84, 7,48], [0, 12,88, 26,80, 48,92, 40,100, 20,98], ['e', 18,91, 28,85, 43,93, 36,97, 22,96],
+    [3, 0,80, 10,86, 12,88, 20,98, 16,124, 0,120], [2, 20,98, 40,100, 44,118, 30,134, 16,124], [1, 40,100, 62,100, 66,120, 62,136, 48,140, 44,118], [4, 0,86, 6,88, 9,118, 0,118],
+    [0, 0,120, 16,124, 13,136, 0,140], [2, 16,124, 30,134, 26,150, 13,136], [1, 30,134, 44,118, 48,140, 40,158, 26,150], [0, 0,140, 13,136, 26,150, 22,164, 0,168],
+    [5, 13,140, 19,144, 16,164], [5, 24,150, 29,152, 25,166], [5, 3,142, 8,141, 6,152], [2, 0,168, 22,164, 18,182, 0,186], [1, 22,164, 40,158, 30,178, 18,182]] },
+  { n: 'Thornback', t: 'Every scar grew back sharper.', h: 142, c: ['#07190F', '#0E2E1C', '#19502F', '#2A7A47', '#57B574', '#C3F2CB'], e: '#D9FF5A', s: [
+    [0, 6,40, 12,2, 20,44], [2, 6,40, 12,2, 12,42], [0, 26,46, 44,10, 40,58], [2, 26,46, 44,10, 35,52], [0, 46,64, 76,36, 56,80], [2, 46,64, 76,36, 52,72],
+    [4, 0,36, 20,42, 22,66, 0,70], [3, 20,42, 44,60, 44,82, 22,66], [2, 44,60, 60,84, 60,110, 44,82], [5, 0,36, 0,70, 5,69, 6,38],
+    [2, 0,70, 22,66, 26,92, 12,104, 0,98], [1, 22,66, 44,82, 46,104, 26,92], [0, 44,82, 60,110, 54,130, 46,104],
+    ['e', 12,78, 20,74, 22,84, 15,88], ['e', 27,80, 38,88, 40,98, 30,92], ['e', 7,90, 11,89, 11,95, 7,96], ['e', 46,96, 51,104, 50,112, 46,106],
+    [3, 0,98, 12,104, 14,128, 0,132], [1, 12,104, 26,92, 46,104, 40,126, 14,128], [0, 40,126, 46,104, 54,130, 46,146],
+    [4, 14,128, 28,127, 34,150, 22,182, 10,172, 20,152], [2, 28,127, 40,126, 46,146, 38,172, 22,182, 34,150], [5, 14,128, 20,152, 10,172, 14,150], [1, 0,132, 14,128, 14,150, 6,158, 0,156], ['g', 0,140, 7,138, 5,146, 0,148]] },
+  { n: 'The Gilded Husk', t: 'It was a king once. The crown remembers.', h: 42, c: ['#1C1206', '#3A270C', '#664614', '#9C7022', '#D9AB48', '#FFE9AE'], e: '#FF4D6D', s: [
+    [3, 0,44, 0,6, 9,30, 10,46], [4, 10,46, 24,12, 28,50], [2, 24,12, 28,50, 33,48], [3, 28,50, 48,24, 46,64], [1, 48,24, 46,64, 52,60], ['g', -4,34, 4,34, 0,42],
+    [5, 0,44, 10,46, 28,50, 46,64, 45,72, 28,60, 0,54], [3, 0,54, 28,60, 45,72, 46,80, 28,70, 0,64],
+    [4, 0,64, 16,67, 18,84, 0,90], [3, 16,67, 28,70, 46,80, 46,92, 34,86, 18,84], [2, 46,80, 52,104, 46,122, 42,104, 46,92],
+    [0, 12,94, 24,86, 40,92, 42,106, 30,114, 14,108], ['e', 22,97, 30,95, 34,101, 28,106, 21,103],
+    [4, 0,90, 12,94, 14,108, 8,122, 0,116], [0, 0,116, 8,122, 6,130, 0,126], [3, 14,108, 30,114, 30,130, 8,132, 8,122], [2, 30,114, 42,106, 46,122, 42,140, 30,130],
+    [5, 1,134, 8,133, 8,148, 1,149], [5, 9,133, 16,133, 16,147, 9,148], [4, 17,133, 24,132, 24,145, 17,147], [0, 0,130, 30,130, 28,150, 0,154], [5, 1,134, 8,133, 8,146, 1,147], [5, 10,133, 16,133, 16,145, 10,146], [4, 18,133, 24,132, 24,143, 18,144],
+    [3, 0,154, 28,150, 24,172, 0,180], [1, 30,130, 42,140, 36,160, 24,172, 28,150], [2, 0,160, 6,159, 5,176, 0,178]] },
+  { n: 'Nightglass Serpent', t: 'You see your own reflection, then the teeth.', h: 268, c: ['#120A24', '#221440', '#3B2468', '#5A3A98', '#9470D6', '#DCC9FF'], e: '#7DFF9B', s: [
+    [1, 30,30, 62,30, 86,62, 88,104, 70,146, 48,168, 40,120, 46,76], [2, 30,30, 62,30, 74,58, 46,76], [0, 86,62, 88,104, 70,146, 74,100], [3, 46,76, 74,58, 74,100, 58,110], [2, 58,110, 74,100, 70,146, 52,150, 48,128], ['g', 60,80, 68,76, 68,92, 62,96],
+    [4, 0,24, 18,28, 22,54, 0,58], [3, 18,28, 30,30, 46,76, 36,74, 22,54], [5, 0,24, 0,58, 5,57, 6,25], [2, 0,58, 22,54, 36,74, 24,84, 10,82, 0,86], [1, 36,74, 46,76, 44,104, 36,96, 24,84],
+    [0, 10,86, 24,84, 38,92, 34,102, 18,100], ['e', 16,92, 25,87, 34,93, 27,99, 19,97], ['5', 24,88, 26,88, 26.5,98, 24,98],
+    [3, 0,86, 10,82, 10,86, 18,100, 14,122, 0,126], [2, 18,100, 34,102, 32,124, 14,122], [1, 34,102, 44,104, 40,132, 32,124], [4, 0,90, 5,92, 6,120, 0,122],
+    [0, 0,126, 14,122, 32,124, 28,150, 14,158, 0,156], [5, 13,124, 20,124, 15,152], [5, 25,124, 29,124, 26,138], ['g', 0,140, 2,141, 3,164, 8,178, 5,177, 0,166], [2, 32,124, 40,132, 34,156, 20,168, 14,158, 28,150], [1, 0,156, 14,158, 20,168, 0,176]] },
+  { n: 'Ember Colossus', t: 'A mountain that got tired of standing still.', h: 14, c: ['#160C0A', '#2A1713', '#45261D', '#6B3A2A', '#A2624A', '#E8B79C'], e: '#FFB13D', s: [
+    [2, 0,26, 26,20, 34,44, 0,50], [3, 26,20, 52,30, 58,56, 34,44], [1, 52,30, 74,48, 76,74, 58,56], [4, 0,26, 26,20, 24,28, 0,34],
+    [0, 58,56, 76,74, 84,112, 66,104], [3, 0,50, 34,44, 38,66, 0,72], [2, 34,44, 58,56, 66,80, 38,66], ['g', 0,50, 34,44, 58,56, 57,58, 34,47, 0,53],
+    [0, 8,76, 38,68, 58,80, 52,96, 14,94], ['e', 16,84, 38,76, 50,84, 46,90, 20,90],
+    [4, 0,72, 8,75, 14,94, 12,118, 0,120], [2, 14,94, 52,96, 48,122, 12,118], [1, 52,96, 66,80, 66,104, 70,132, 48,122], ['g', 48,96, 52,96, 49,110, 54,124, 50,123, 45,110],
+    [0, 0,120, 12,118, 48,122, 44,142, 0,140], ['g', 4,126, 14,124, 14,136, 4,135], ['g', 18,125, 28,125, 27,137, 18,136], ['g', 32,126, 41,127, 39,137, 31,137],
+    [3, 0,140, 44,142, 38,172, 0,178], [1, 44,142, 48,122, 70,132, 60,162, 38,172], [2, 0,150, 20,150, 16,176, 0,178], ['g', 24,142, 27,142, 24,156, 29,172, 26,173, 21,156], [2, 66,104, 84,112, 82,140, 70,132]] },
+  { n: 'Grave Tide', t: 'The water pulled back. This is why.', h: 178, c: ['#04191C', '#0A2F33', '#12505A', '#1F787C', '#4FB8B4', '#C2F5EA'], e: '#FF5AC8', s: [
+    [4, 0,8, 20,14, 26,44, 0,50], [3, 20,14, 42,32, 48,64, 26,44], [2, 42,32, 54,58, 54,88, 48,64], [5, 0,8, 0,50, 5,49, 6,10], [3, 0,50, 26,44, 30,76, 0,80], [2, 26,44, 48,64, 46,88, 30,76],
+    ['g', 14,26, 20,24, 22,32, 16,34], ['g', 30,40, 36,42, 36,50, 31,48], ['g', 10,58, 16,57, 16,65, 10,66],
+    [0, 8,84, 30,76, 50,88, 44,104, 16,102], ['e', 14,92, 30,83, 44,90, 38,99, 20,98], ['0', 28,86, 31,86, 31,97, 28,97],
+    [4, 0,80, 8,82, 16,102, 10,120, 0,118], [1, 46,88, 54,88, 56,108, 44,104],
+    [3, 0,118, 10,120, 12,150, 4,186, 0,176], [2, 10,120, 16,102, 26,104, 28,132, 18,160, 24,190, 12,178, 12,150], [3, 26,104, 38,104, 46,130, 38,152, 48,176, 34,172, 28,150, 28,132], [2, 38,104, 56,108, 66,128, 60,146, 76,160, 58,162, 48,146, 46,130], [1, 56,108, 72,112, 90,136, 84,144, 70,130, 66,128],
+    [5, 17,128, 21,128, 21,133, 17,133], [5, 34,128, 38,130, 37,134, 33,133], [5, 52,126, 56,128, 55,132, 51,131], [0, 0,126, 5,128, 5,136, 0,138]] },
+  { n: 'Stormhorn', t: 'Thunder is just it walking.', h: 232, c: ['#0B0F2A', '#161D48', '#25307A', '#3B4AA8', '#7486E0', '#D5DCFF'], e: '#FFF27A', s: [
+    [3, 26,56, 48,44, 76,50, 92,34, 90,6, 98,36, 88,66, 60,74, 32,72], [1, 32,72, 60,74, 88,66, 72,82, 44,84], [5, 90,6, 98,36, 94,40, 92,34], ['g', 48,50, 51,49, 54,70, 51,71], ['g', 66,54, 69,54, 72,70, 69,71],
+    [4, 0,48, 26,56, 24,82, 0,88], [3, 26,56, 32,72, 44,84, 36,90, 24,82], [5, 0,48, 0,88, 6,86, 7,50], [1, 44,84, 62,88, 70,104, 48,102, 36,90],
+    [0, 12,92, 24,82, 36,90, 42,102, 20,104], ['e', 18,96, 26,89, 37,98, 30,101, 22,101],
+    [3, 0,88, 12,90, 20,104, 18,132, 0,128], [2, 20,104, 42,102, 38,130, 18,132], [1, 42,102, 48,102, 46,126, 38,130], [4, 0,92, 6,93, 8,126, 0,126],
+    [2, 0,128, 18,132, 26,150, 22,166, 0,170], [1, 18,132, 38,130, 36,152, 26,150], [0, 7,146, 16,144, 19,154, 10,158], [5, 0,160, 5,160, 7,176, 0,182, 0,177, 3,174, 2,164, 0,164], [0, 22,166, 26,150, 36,152, 28,172, 0,186, 0,170], ['g', 12,60, 16,59, 11,70, 17,69, 9,84, 11,73, 7,74]] }
+]
+const bossSvg = (b, cls = '', hurt = 0) => {
+  const pts = (a, m) => { let o = ''; for (let i = 0; i < a.length; i += 2) o += `${(100 + m * a[i]).toFixed(1)},${a[i + 1] + 4} `; return o.trim() }
+  let h = '', k = 0
+  for (const [sh, ...a] of b.s) for (const m of [-1, 1]) {
+    const cx = m * a.filter((_, i) => i % 2 === 0).reduce((x, y) => x + y, 0) / (a.length / 2), cy = a.filter((_, i) => i % 2).reduce((x, y) => x + y, 0) / (a.length / 2) - 96
+    const l = Math.hypot(cx, cy) || 1, v = `--x:${(cx / l * (60 + (k * 37) % 90)).toFixed(0)}px;--y:${(cy / l * (60 + (k * 53) % 90)).toFixed(0)}px;--r:${(k * 71) % 300 - 150}deg`
+    const lit = sh === 'e' || sh === 'g', n = Math.max(0, Math.min(5, +sh - (m > 0 && !lit && +sh > 0 ? .5 : 0)))
+    const fill = lit ? b.e : n % 1 ? `color-mix(in srgb,${b.c[Math.floor(n)]},${b.c[Math.ceil(n)]})` : b.c[n]
+    h += `<polygon class="${sh === 'e' ? 'be' : sh === 'g' ? 'bg' : 'bf'}" points="${pts(a, m)}" style="${v};fill:${fill}${lit ? '' : `;stroke:${fill}`}"/>`; k++
+  }
+  return `<svg class="boss ${cls}" viewBox="0 0 200 200" aria-hidden="true" style="--bc:${b.e};--bh:${b.c[4]}">${h}</svg>`
+}
+
+/* ================= the game layer: gates, auras, moments, haptics, focus mode ================= */
+
+/* ---------- vibration. iPhones have no vibrate call, but flipping a hidden switch gives the same tick ---------- */
+function buzz(p) {
+  if (S.settings.buzz === false) return
+  try {
+    if (navigator.vibrate) { navigator.vibrate(p); return }
+    if (!/iPhone|iPad|iPod/.test(navigator.userAgent)) return
+    const tap = () => { const l = document.createElement('label'), i = document.createElement('input'); l.setAttribute('aria-hidden', 'true'); l.style.display = 'none'; i.type = 'checkbox'; i.setAttribute('switch', ''); l.appendChild(i); document.head.appendChild(l); l.click(); l.remove() }
+    tap(); if (Array.isArray(p) && p.length > 2) { setTimeout(tap, 110); setTimeout(tap, 220) }
+  } catch (e) {}
+}
+
+/* ---------- more sound: each set in a row chimes a step higher, hits land with a thump ---------- */
+const SCALE = [0, 2, 4, 7, 9, 12, 14, 16, 19]
+function sfxSet(n, last) {
+  if (S.settings.sound === false || !ac) return
+  const f = 1047 * Math.pow(2, SCALE[Math.min(SCALE.length - 1, n)] / 12), t = ac.currentTime + .01
+  try { chime(f, t, .16, .45); chime(f * 1.5, t + .065, .26, .45); if (last) { chime(f * 2, t + .15, .5, .4); chime(f * 2.5, t + .22, .7, .28) } } catch (e) {}
+}
+let nzb = null
+function noise(at, len, f0, f1, vol) {
+  const out = sfxBus(); if (!out) return
+  if (!nzb || nzb.sampleRate !== ac.sampleRate) { nzb = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = nzb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1 }
+  const s = ac.createBufferSource(), b = ac.createBiquadFilter(), g = ac.createGain()
+  s.buffer = nzb; b.type = 'bandpass'; b.Q.value = .8; b.frequency.setValueAtTime(f0, at); b.frequency.exponentialRampToValueAtTime(f1, at + len)
+  g.gain.setValueAtTime(vol, at); g.gain.exponentialRampToValueAtTime(.0001, at + len)
+  s.connect(b); b.connect(g); g.connect(out); s.start(at, Math.random() * .5, len + .02)
+}
+function thump(at, vol, f = 260) {
+  const out = sfxBus(); if (!out) return
+  const o = ac.createOscillator(), g = ac.createGain()
+  o.type = 'triangle'; o.frequency.setValueAtTime(f, at); o.frequency.exponentialRampToValueAtTime(f * .28, at + .16)
+  g.gain.setValueAtTime(vol, at); g.gain.exponentialRampToValueAtTime(.0001, at + .2)
+  o.connect(g); g.connect(out); o.start(at); o.stop(at + .22)
+}
+function sfxHit(big) { if (S.settings.sound === false || !ac) return; try { const t = ac.currentTime + .01; noise(t, big ? .26 : .13, 3800, 700, big ? .55 : .3); thump(t + .02, big ? .8 : .45, big ? 220 : 300) } catch (e) {} }
+function sfxTick(up) { if (S.settings.sound === false || !ac) return; try { chime(up ? 2093 : 1568, ac.currentTime + .002, .035, .1) } catch (e) {} }
+function sfxShatter() {
+  if (S.settings.sound === false || !ac) return
+  try { const t = ac.currentTime + .01; for (let i = 0; i < 5; i++) thump(t + i * .15, .35 + i * .1, 200 + i * 18); noise(t + .85, .9, 6000, 500, .8); thump(t + .85, 1, 190); for (const [f, d] of [[2637, .9], [3136, .97], [3951, 1.05], [2093, 1.12]]) chime(f, t + d, .3, .16) } catch (e) {}
+}
+
+/* ---------- gates: one boss a week, and everything you log hits it ---------- */
+const DMG = { set: 100, pr: 250, fin: 200, cardio: 8, quest: 75, full: 75, food: 60, prot: 100 }, GATEXP = 100, GATE0 = '2026-12-21'
+const gateBoss = k => { const n = Math.round((parseDay(k) - parseDay(GATE0)) / 6048e5); return ((n % BOSS.length) + BOSS.length) % BOSS.length }
+const addDays = (k, n) => { const d = parseDay(k); d.setDate(d.getDate() + n); return today(d) }
+const gdM = {}
+function gateDmg(k) {
+  const a = active && weekKey(active.start) === k ? activeXP() : null, tag = ver + ':' + (a ? a.sets + ':' + a.prs : '') + today()
+  if (gdM[k] && gdM[k].tag === tag) return gdM[k]
+  const st = stats(), days = [...Array(7).keys()].map(i => addDays(k, i)), ix = new Map(days.map((d, i) => [d, i])), by = [0, 0, 0, 0, 0, 0, 0]
+  const p = { sets: 0, prs: 0, fin: 0, cardio: 0, quest: 0, food: 0 }, hit = (d, key, v) => { const i = ix.get(d); if (i == null || !v) return; by[i] += v; p[key] += v }
+  for (const w of st.ws) { const d = today(new Date(w.start)); if (!ix.has(d)) continue; hit(d, 'sets', setCount(w) * DMG.set); hit(d, 'prs', (st.prOf[w.id] || 0) * DMG.pr); hit(d, 'fin', DMG.fin) }
+  if (a) { const d = today(new Date(active.start)); hit(d, 'sets', a.sets * DMG.set); hit(d, 'prs', a.prs * DMG.pr) }
+  for (const c of S.cardio.values()) if (c && c.min > 0) hit(c.date, 'cardio', Math.round(Math.min(180, c.min) * DMG.cardio))
+  const t0 = today(), pg = protGoal(), x = dqIdx(), kc = {}, nf = {}
+  for (const e of S.food.values()) if (e && ix.has(e.date) && e.base) { kc[e.date] = (kc[e.date] || 0) + (e.base.k || 0) * (e.qty || 0); nf[e.date] = (nf[e.date] || 0) + 1 }
+  for (const d of days) {
+    if (d > t0) break
+    if (d >= DQ_START) { const qs = questsFor(d), dn = dqDone(d), n = qs.filter(q => dn.has(q)).length; hit(d, 'quest', n * DMG.quest + (n === qs.length ? DMG.full : 0)) }
+    if (nf[d] >= 3 || kc[d] >= 800) hit(d, 'food', DMG.food)
+    if (pg > 0 && x.prot[d] >= pg) hit(d, 'food', DMG.prot)
+  }
+  return gdM[k] = { tag, total: by.reduce((t, v) => t + v, 0), by, p }
+}
+// HP follows your own week: your plan, pulled toward what you've really been doing, plus a bit you make up with quests, cardio and food
+function gateHP(k) {
+  const pl0 = routineList().filter(r => String(r.id).startsWith('plan-') && r.items), st = stats()
+  let sets = pl0.reduce((t, r) => t + r.items.reduce((n, x) => n + (Number(x.sets) || 3), 0), 0), ws = pl0.length
+  const past = [1, 2, 3, 4].map(i => { const w0 = addDays(k, -7 * i), l = st.ws.filter(w => weekKey(w.start) === w0); return [l.length, l.reduce((t, w) => t + setCount(w), 0)] })
+  let n = 4; while (n && !past[n - 1][0]) n--
+  const aw = n ? past.slice(0, n).reduce((t, x) => t + x[0], 0) / n : 0, as = n ? past.slice(0, n).reduce((t, x) => t + x[1], 0) / n : 0
+  if (!ws) { ws = 3; sets = 27; if (n) { ws = aw; sets = as } }
+  const base = n ? Math.max(as * 95 + aw * DMG.fin, Math.min(sets * DMG.set + ws * DMG.fin, (as * DMG.set + aw * DMG.fin) * 1.2)) : (sets * DMG.set + ws * DMG.fin) * .85 * Math.max(.4, st.ws.length ? 1 : (7 - wdNow()) / 7)
+  return Math.max(1200, Math.round((base + (n ? 900 : 500)) / 50) * 50)
+}
+function gateNow() {
+  const k = weekKey(Date.now()), g = S.daily.get('g' + k)
+  return g && g.hp > 0 ? { k, hp: g.hp, b: BOSS[g.boss] ? g.boss : gateBoss(k), won: g.won || 0, saved: 1 } : { k, hp: gateHP(k), b: gateBoss(k), won: 0 }
+}
+const gateRank = hp => hp < 2600 ? 0 : hp < 4200 ? 1 : hp < 6200 ? 2 : hp < 8400 ? 3 : hp < 11000 ? 4 : 5
+const gatesWon = () => [...S.daily.values()].filter(d => d && d.won > 0 && d.hp > 0)
+const gateLeft = () => { const n = 6 - wdNow(); return n ? `${pl(n, 'day')} left` : 'Last day' }
+const gFrac = (g, d) => g.won ? 0 : Math.max(0, 1 - d.total / g.hp)
+const hpBar = (g, d, key) => `<span class="hp" role="img" aria-label="${g.won ? 'Beaten' : `${Math.ceil(gFrac(g, d) * 100)}% health left`}"><i class="hpg" data-w="${(gFrac(g, d) * 100).toFixed(1)}" data-k="${key}g"></i><i data-w="${(gFrac(g, d) * 100).toFixed(1)}" data-k="${key}"></i></span>`
+
+// the strip shown on Home and while you train
+function gateMini(where) {
+  const g = gateNow(), d = gateDmg(g.k), b = BOSS[g.b], pc = Math.ceil(gFrac(g, d) * 100)
+  if (where === 'home') return `<button class="win gmini${g.won ? ' won' : ''}" data-act="hub2" data-v="quests"><span class="gmi">${bossSvg(b, g.won ? 'down' : 'idle')}</span><span class="gmt"><small>${g.won ? 'Gate cleared' : `This week’s gate · ${gateLeft()}`}</small><b>${esc(b.n)}</b>${g.won ? `<small>+${GATEXP} XP earned. A new gate opens Monday.</small>` : hpBar(g, d, 'hpm')}</span><em>${g.won ? '✓' : pc + '%'}</em></button>`
+  return `<div class="gstrip${g.won ? ' won' : ''}" id="gstrip"><span class="gmi">${bossSvg(b, g.won ? 'down' : '')}</span><span class="gmt"><b>${esc(b.n)}</b>${g.won ? '<small>Beaten. Every set still earns XP.</small>' : hpBar(g, d, 'hpw')}</span><em>${g.won ? '✓' : Math.max(0, g.hp - d.total).toLocaleString()}</em></div>`
+}
+function vGate() {
+  const g = gateNow(), d = gateDmg(g.k), b = BOSS[g.b], mx = Math.max(1, ...d.by), t = wdNow(), ri = gateRank(g.hp)
+  const pk = addDays(g.k, -7), pg = S.daily.get('g' + pk), pd = pg && pg.hp ? gateDmg(pk) : null
+  const rows = [['Finished set', DMG.set], ['New record', DMG.pr], ['Finished workout', DMG.fin], ['Minute of cardio', DMG.cardio], ['Daily quest', DMG.quest], ['All three quests', DMG.full], ['Day of food logged', DMG.food], ['Protein target hit', DMG.prot]]
+  const src = [['Sets', d.p.sets], ['Records', d.p.prs], ['Workouts', d.p.fin], ['Cardio', d.p.cardio], ['Quests', d.p.quest], ['Food', d.p.food]].filter(x => x[1])
+  return `<section class="win sys gate${g.won ? ' won' : ''}" style="--bh:${b.c[4]};--bc:${b.e};--hue:${b.h}">
+  <div class="bar"><span>${g.won ? 'Gate cleared' : 'This week’s gate'}</span><span>${g.won ? 'New gate Monday' : gateLeft()}</span></div>
+  <div class="gart"><i class="gring" aria-hidden="true"></i><i class="gring r2" aria-hidden="true"></i>${bossSvg(b, g.won ? 'down' : 'idle')}</div>
+  <div class="gname"><b class="rkl r${ri} sm">${RANKL[ri]}</b><div><h2>${esc(b.n)}</h2><p>${esc(b.t)}</p></div></div>
+  ${g.won ? `<p class="gwon">Beaten ${esc(new Date(g.won).toLocaleDateString(undefined, { weekday: 'long' }))}. +${GATEXP} XP.</p>` : `${hpBar(g, d, 'hpq')}<p class="ghp"><b>${Math.max(0, g.hp - d.total).toLocaleString()}</b> of ${g.hp.toLocaleString()} HP left</p>`}
+  <details class="more"><summary>Damage log</summary><div class="gdays" role="img" aria-label="Damage by day: ${d.by.map((v, i) => `${WDL[i]} ${v}`).join(', ')}">${d.by.map((v, i) => `<span class="${i === t ? 'now' : i > t ? 'fut' : ''}"><small>${v ? (v >= 1000 ? r1(v / 1000) + 'k' : v) : ''}</small><i><u data-h="${(v / mx * 100).toFixed(1)}" data-k="gd${i}"></u></i><b>${WDL[i][0]}</b></span>`).join('')}</div>
+  ${src.length ? `<p class="gsrc">${src.map(([l, v]) => `<span>${l} <b>${v.toLocaleString()}</b></span>`).join('')}</p>` : '<p class="gsrc">Log anything and it takes damage.</p>'}
+  <p class="pg">What deals damage</p><div class="gdm">${rows.map(([l, v]) => `<span>${l}<b>${v}</b></span>`).join('')}</div><p class="src">Its health is set from your plan and your last few weeks, so a normal week of training gets it close and quests, cardio or food finish it. Nothing is lost if it gets away.</p></details>
+  ${pd ? `<p class="glast">Last week: ${esc(BOSS[pg.boss] ? BOSS[pg.boss].n : 'the boss')} ${pg.won ? 'was beaten' : `got away with ${Math.max(1, Math.ceil((1 - pd.total / pg.hp) * 100))}% health left`}.</p>` : ''}
+</section>`
+}
+function vShelf() {
+  const g = gateNow(), beat = new Set(gatesWon().map(x => x.boss))
+  return `<section class="win">
+  <div class="bar"><span>Bosses beaten</span><span>${beat.size} of ${BOSS.length}</span></div>
+  <div class="gshelf">${BOSS.map((x, i) => { const m = beat.has(i) || i === g.b; return `<span class="${beat.has(i) ? 'got' : i === g.b ? 'cur' : ''}">${bossSvg(x)}<small>${m ? esc(x.n.replace(/^The /, '')) : '???'}</small></span>` }).join('')}</div>
+  <p class="muted" style="margin:12px 0 0">A different boss each week. Beat all 8 for the Eclipse aura.</p>
+</section>`
+}
+
+/* ---------- auras: color themes for the whole app ---------- */
+// [id, name, how it's earned, progress, color change: hue, saturation, lightness, button darkness, and optionally a second hue for dark colors]
+const AURAS = [
+  ['azure', 'Azure', 'Where everyone starts', () => [1, 1], null],
+  ['umbra', 'Umbra', 'Reach level 5', g => [g.L, 5], [264, .95, 1.02, 1]],
+  ['verdant', 'Verdant', 'Clear your first gate', g => [g.gates, 1], [158, .82, .92, .66]],
+  ['bloodmoon', 'Bloodmoon', 'Reach level 15', g => [g.L, 15], [349, .88, 1, .94]],
+  ['wraith', 'Wraith', 'Clear 3 gates', g => [g.gates, 3], [214, .13, 1.06, .8]],
+  ['sovereign', 'Sovereign', 'Finish a week ranked S', g => [g.sweeks, 1], [41, .9, .94, .64]],
+  ['eclipse', 'Eclipse', 'Beat all 8 bosses', g => [g.bosses, 8], [38, .95, .98, .64, 275]]
+]
+let AUR = null, AURSRC = null, aurId = 'azure'
+const aurMemo = new Map()
+function tintC(r, g, b) {
+  const key = r << 16 | g << 8 | b, hit = aurMemo.get(key); if (hit !== undefined) return hit
+  const R = r / 255, G = g / 255, B = b / 255, mx = Math.max(R, G, B), mn = Math.min(R, G, B), l = (mx + mn) / 2, d = mx - mn
+  let out = null
+  if (d > .02) {
+    const s = d / (1 - Math.abs(2 * l - 1) || 1), h = (mx === R ? ((G - B) / d + 6) % 6 : mx === G ? (B - R) / d + 2 : (R - G) / d + 4) * 60
+    if (h > 182 && h < 238 && s > .1) {
+      const [th, ks, kl, mid, dark] = AUR, H = (dark != null && l < .38 ? dark : th) + (h - 208) * .35, S1 = Math.min(1, s * ks) * (l < .3 ? .92 : 1), L = Math.min(1, l * (l < .38 && th < 60 ? .82 : l < .62 && l >= .38 && s > .6 ? mid : kl))
+      const c = (1 - Math.abs(2 * L - 1)) * S1, hp = ((H % 360) + 360) % 360 / 60, x = c * (1 - Math.abs(hp % 2 - 1)), m = L - c / 2
+      const v = hp < 1 ? [c, x, 0] : hp < 2 ? [x, c, 0] : hp < 3 ? [0, c, x] : hp < 4 ? [0, x, c] : hp < 5 ? [x, 0, c] : [c, 0, x]
+      out = v.map(q => Math.round((q + m) * 255))
+    }
+  }
+  aurMemo.set(key, out); return out
+}
+const h2 = v => v.toString(16).padStart(2, '0')
+// rank colors (--rc and the C-rank body fill) keep their meaning; boss colors are written in capitals so they don't match
+const tint = s => AUR ? s.replace(/--(?:rc|pl):[^;}"]+|rgb\(74 197 255[^)]*\)|\.s3\b[^{}]*\{[^}]*\}|(#|%23)([0-9a-f]{6})\b|(#)([0-9a-f]{3})\b|(rgba?\()(\d+)([ ,]+)(\d+)([ ,]+)(\d+)/g, (m, a, x, a2, y, f, r, c1, g, c2, b) => {
+  if (x || y) { const q = x || y.replace(/./g, '$&$&'), o = tintC(parseInt(q.slice(0, 2), 16), parseInt(q.slice(2, 4), 16), parseInt(q.slice(4), 16)); return o ? (a || a2) + o.map(h2).join('') : m }
+  if (f) { const o = tintC(+r, +g, +b); return o ? f + o[0] + c1 + o[1] + c2 + o[2] : m }
+  return m
+}) : s
+function applyAura(id) {
+  const a = AURAS.find(x => x[0] === id) || AURAS[0]; if (a[0] === aurId && AURSRC) return
+  if (!AURSRC) { if (!a[4]) { aurId = a[0]; return } AURSRC = [...document.querySelectorAll('style')].map(e => [e, e.textContent]) }
+  AUR = a[4]; aurId = a[0]; aurMemo.clear()
+  const h = document.documentElement.style; if (AUR) h.setProperty('--dimf', `hue-rotate(${AUR[0] - 208}deg) saturate(${AUR[1] < .3 ? .15 : 1})`); else h.removeProperty('--dimf')
+  for (const [e, t] of AURSRC) { const n = tint(t); if (e.textContent !== n) e.textContent = n }
+  try { localStorage.setItem('iron-aura', a[0]) } catch (e) {}
+}
+try { applyAura(localStorage.getItem('iron-aura') || 'azure') } catch (e) {}
+let gsM = null
+function gameStats() {
+  if (gsM && gsM.ver === ver) return gsM
+  const w = gatesWon(), st = stats(), cur = weekKey(Date.now())
+  return gsM = { ver, L: st.lv.L, gates: w.length, bosses: new Set(w.map(x => x.boss)).size, sweeks: [...st.weeks].filter(k => (k < cur || wdNow() === 6) && weekData(k).gi === 5).length }
+}
+const auraHas = id => { const a = AURAS.find(x => x[0] === id); if (!a) return false; const [c, t] = a[3](gameStats()); return c >= t }
+const aurasGot = () => AURAS.filter(a => auraHas(a[0])).map(a => a[0])
+function auraSw(a) {
+  const keep = AUR, id = a[4]; AUR = id; aurMemo.clear()
+  const c = ['#0e3470', '#1f74e0', '#49c5ff', '#c8f1ff'].map(tint); AUR = keep; aurMemo.clear()
+  return `<i class="asw" aria-hidden="true" style="background:radial-gradient(circle at 50% 38%,${c.map(x => x.toUpperCase()).join(',').replace(/^([^,]+),([^,]+),([^,]+),([^,]+)$/, '$4 0 8%,$3 26%,$2 56%,$1 88%')});box-shadow:0 0 14px ${c[2].toUpperCase()}66,inset 0 0 0 1.5px ${c[3].toUpperCase()}"></i>`
+}
+function vAuras() {
+  const cur = aurId, g = gameStats(), got = aurasGot()
+  return `<section class="win sys">
+  <div class="bar"><span>Auras</span><span>${got.length} of ${AURAS.length} unlocked</span></div>
+  <p class="muted" style="margin:0 0 12px">An aura recolors the whole System. Earn more by leveling up and clearing gates.</p>
+  <div class="agrid">${AURAS.map(a => { const has = got.includes(a[0]), [c, t] = a[3](g); return has ? `<button class="acard${cur === a[0] ? ' eq' : ''}" data-act="aura" data-v="${a[0]}" aria-pressed="${cur === a[0]}">${auraSw(a)}<b>${a[1]}</b><small>${cur === a[0] ? 'Equipped' : 'Equip'}</small></button>` : `<div class="acard lock">${auraSw(a)}<b>${a[1]}</b><small>${a[2]}</small><span class="abar"><i data-w="${Math.min(100, (c || 0) / t * 100).toFixed(1)}" data-k="au-${a[0]}"></i></span></div>` }).join('')}</div>
+</section>`
+}
+function equipAura(id, el) {
+  if (!auraHas(id)) return
+  const r = el && !RM() ? el.getBoundingClientRect() : null
+  setSettingSoon({ aura: id })
+  const go = () => { applyAura(id); render(true) }
+  buzz(15); sfx('title')
+  if (!r) return go()
+  const w = document.createElement('div'); w.className = 'awave'; w.style.cssText = `left:${r.left + r.width / 2}px;top:${r.top + r.height / 2}px`; document.body.appendChild(w)
+  setTimeout(go, 260); setTimeout(() => w.remove(), 900)
+}
+
+/* ---------- moments: the big messages, one at a time ---------- */
+let MQ = [], MB = 0, mT = 0, mK = ''
+function moment(m) { if (MQ.some(x => x.k === m.k && x.t === m.t)) return; MQ.push(m); if (MB && mK === 'go') mEnd(); setTimeout(mFlush, 260) }
+function mEnd() { clearTimeout(mT); mK = ''; $('mom').classList.remove('on'); mT = setTimeout(() => { MB = 0; mFlush() }, 220) }
+function mFlush() {
+  if (MB || !MQ.length || document.querySelector('dialog[open]') || $('win').open) return
+  MQ.sort((a, b) => (b.k === 'gate') - (a.k === 'gate'))
+  const m = MQ.shift()
+  if (m.k === 'gate') return gateKill(m.g)
+  const e = $('mom'), ms = m.ms || 2100; MB = 1; mK = m.k
+  e.className = 'mom ' + (m.c || ''); e.innerHTML = `<div class="momb">${m.i ? `<span class="momi">${m.i}</span>` : ''}<p><small>${esc(m.h)}</small><b>${esc(m.t)}</b>${m.s ? `<span>${esc(m.s)}</span>` : ''}</p></div>`
+  void e.offsetWidth; e.classList.add('on'); $('toast').classList.remove('on')
+  if (m.f) sfx(m.f); buzz(m.b || [20, 40, 20])
+  clearTimeout(mT); mT = setTimeout(mEnd, ms)
+}
+let WS = null, wsAt = 0
+// compares now with a moment ago and celebrates what changed
+function watch() {
+  if (!ready) return
+  const g = gateNow(), d = gateDmg(g.k), st = stats(), gl = nutri(), t = today(), x = dqIdx(), pg = gl && gl.p > 0 ? gl.p : 0
+  const qs = questsFor(t), qd = dqDone(t), n = { c: S.workouts.size + S.food.size + S.cardio.size + S.body.size, q: qs.every(q => qd.has(q)) ? 1 : 0, k: g.k, L: st.lv.L, pro: pg && x.prot[t] >= pg ? 1 : 0, au: aurasGot(), dmg: d.total, day: t }
+  const any = st.ws.length || S.food.size || S.cardio.size || S.body.size || active
+  if (!g.saved && any) setTimeout(() => { if (!S.daily.get('g' + g.k)) { put('daily', 'g' + g.k, { date: g.k, hp: g.hp, boss: g.b, updated: parseDay(g.k).getTime() }) } }, 0)      // dated Monday so it never replaces a win from another device
+  if (!wsAt) { wsAt = Date.now(); setTimeout(goLink, 60) }
+  // a whole log arriving at once (signing in, restoring a backup) isn't something to celebrate
+  const old = WS && Math.abs(WS.c - n.c) < 9 ? WS : null; WS = n
+  if (!g.won && any && d.total >= g.hp) {
+    const w = Date.now(), au0 = (old || n).au
+    put('daily', 'g' + g.k, { date: g.k, hp: g.hp, boss: g.b, won: w, updated: w })
+    const L = stats().lv.L; WS.L = L; WS.au = aurasGot(); hdr()
+    moment({ k: 'gate', t: g.k, g: { ...g, won: w, up: L > n.L ? L : 0, au: WS.au.filter(a => !au0.includes(a)) } })
+    if (old && n.L > old.L) moment({ k: 'level', h: 'Level up', t: `Level ${n.L}`, s: `You’re a level ${n.L} ${rank(n.L)}`, i: badgeHTML(n.L, .02), c: 'lvl', f: 'level', ms: 2600 })
+    return
+  }
+  if (!old || Date.now() - wsAt < 2500 || old.day !== n.day) return
+  if (n.L > old.L) moment({ k: 'level', h: 'Level up', t: `Level ${n.L}`, s: rank(n.L) !== rank(old.L) ? `New rank: ${rank(n.L)}` : `You’re a level ${n.L} ${rank(n.L)}`, i: badgeHTML(n.L, st.lv.into / st.lv.need), c: 'lvl', f: 'level', ms: 2800, b: [30, 60, 30, 60, 80] })
+  if (n.q && !old.q) moment({ k: 'q', h: 'All clear', t: 'Daily quests done', s: `+${DQB} bonus XP and ${DMG.full} damage`, c: 'ok', f: 'quest' })
+  if (n.pro && !old.pro) moment({ k: 'pro', h: 'Target reached', t: 'Protein hit', s: `${r0(x.prot[t])} g today, ${DMG.prot} damage`, c: 'ok', f: 'quest' })
+  for (const a of n.au) if (!old.au.includes(a)) { const q = AURAS.find(y => y[0] === a); moment({ k: 'aura', h: 'Aura unlocked', t: q[1], s: 'Equip it in Quests, under Rewards', i: auraSw(q), f: 'title' }) }
+  if (n.dmg > old.dmg && !(tab === 'train' && active)) hitNote(n.dmg - old.dmg)
+}
+// a small damage number near the plus button when something outside a workout lands
+function hitNote(v) {
+  if (RM()) return
+  const f = document.createElement('div'); f.className = 'hitn'; f.setAttribute('aria-hidden', 'true'); f.innerHTML = `${bossSvg(BOSS[gateNow().b], 'hurt')}<b>−${v.toLocaleString()}</b>`
+  document.body.appendChild(f); setTimeout(() => f.remove(), 1500); setTimeout(() => sfxHit(), 120)
+}
+function gateKill(g) {
+  const w = $('win'), b = BOSS[g.b], still = RM(), next = g.au.map(a => AURAS.find(x => x[0] === a))
+  w.innerHTML = `<div class="gk" style="--bh:${b.c[4]};--bc:${b.e};--hue:${b.h}"><div class="gkart"><i class="gkf"></i><i class="gkw"></i>${bossSvg(b, still ? 'down' : 'kill')}${still ? '' : `<b class="rkl r${gateRank(g.hp)} gks">${RANKL[gateRank(g.hp)]}</b>`}</div>
+  <div class="gkt"><p class="kick">Gate cleared</p><h2>${esc(b.n)} is down</h2><p class="gkx">+${GATEXP} XP</p>
+  ${g.up ? `<p class="gkr">Level up. You’re now level ${g.up}.</p>` : ''}
+  ${next.map(a => `<div class="gka">${auraSw(a)}<p><small>Aura unlocked</small><b>${a[1]}</b></p><button class="btn go sm" data-act="aura" data-v="${a[0]}">Equip</button></div>`).join('')}
+  <p class="muted">${gatesWon().length === 1 ? 'Your first gate. ' : `That’s ${gatesWon().length} gates cleared. `}The next one opens Monday.</p>
+  <button class="btn go wide big" data-act="gkdone">Claim</button></div></div>`
+  try { w.showModal() } catch (e) { w.setAttribute('open', '') }
+  if (!still) sfxShatter()
+  buzz(still ? 40 : [40, 100, 40, 100, 60, 90, 160]); setTimeout(() => sfx('level'), still ? 0 : 1500)
+  setTimeout(() => { const x = w.querySelector('.gkx'); if (x) countUp(x, 700) }, still ? 0 : 1500)
+}
+
+/* ---------- numbers and rings move from where they were ---------- */
+const LV = {}
+function alive(m) {
+  const anim = !ANIM && !RM(); let i = 0
+  for (const el of m.querySelectorAll('.ring .rf, .ga .g1')) {
+    const k = tab + ':r' + i++, to = el.getAttribute('stroke-dasharray'), was = LV[k]; LV[k] = to
+    if (!anim || !was || was === to) continue
+    el.style.transition = 'none'; el.setAttribute('stroke-dasharray', was); el.getBoundingClientRect()
+    requestAnimationFrame(() => { el.style.transition = 'stroke-dasharray .75s cubic-bezier(.2,.8,.2,1)'; el.setAttribute('stroke-dasharray', to) })
+  }
+  i = 0
+  for (const el of m.querySelectorAll('.ring .rc b, .mac2>b, .ga .gr b, .ghp b, .gstrip em, .gmini em')) {
+    const t = el.firstChild, k = tab + ':n' + i++; if (!t || t.nodeType !== 3) continue
+    const x = t.data.match(/^(\D*)([\d,]+)(\D*)$/), to = x ? +x[2].replace(/,/g, '') : null, was = LV[k]; LV[k] = to
+    if (!anim || to == null || was == null || was === to) continue
+    const t0 = performance.now(), f = now => { if (!el.isConnected) return; const q = Math.max(0, Math.min(1, (now - t0) / 650)); t.data = x[1] + Math.round(was + (to - was) * (1 - Math.pow(1 - q, 3))).toLocaleString() + x[3]; if (q < 1) requestAnimationFrame(f) }
+    f(t0); el.classList.add('chg')
+  }
+}
+
+/* ---------- your usual: what you nearly always have at this meal, in one tap ---------- */
+function usual(m) {
+  const t = today(), days = new Set(), seen = new Map()
+  for (let i = 1; i <= 21; i++) {
+    const d = addDays(t, -i), es = foodEntries(d).filter(e => e.meal === m && e.base); if (!es.length) continue
+    days.add(d)
+    for (const e of es) { const k = e.name.toLowerCase() + '|' + e.unit + '|' + e.qty, x = seen.get(k) || { n: 0, e, d: new Set() }; if (!x.d.has(d)) { x.d.add(d); x.n++ } seen.set(k, x) }
+  }
+  if (days.size < 3) return []
+  return [...seen.values()].filter(x => x.n >= Math.max(3, days.size * .5)).sort((a, b) => b.n - a.n).slice(0, 6).map(x => x.e)
+}
+function usualRow() {
+  const m = mealNow(), d = today(); if (foodEntries(d).some(e => e.meal === m)) return ''
+  const es = usual(m); if (!es.length) return ''
+  return `<button class="supq usual" data-act="usual" data-v="${m}"><i aria-hidden="true"></i><span>Usual ${mealName(m).toLowerCase().replace(/s$/, '')}: ${esc(es.map(e => e.name.toLowerCase()).join(', '))}</span><b>Log ${fmtK(sumE(es).k)} cal</b></button>`
+}
+
+/* ---------- focus mode: one set at a time ---------- */
+let FOC = -1, FR = null, FDIR = 0
+const focusOn = () => S.settings.wview !== 'list'
+const focusLive = () => tab === 'train' && !!active && active.items.length > 0 && focusOn()
+const segUp = it => `<i>${it.sets.map(s => `<u class="${s.done ? s.pr ? 'pr' : 'on' : ''}"></u>`).join('')}</i>`
+function vFocus() {
+  const A = active.items; if (FOC < 0) { const nk = nextKey(); FOC = nk ? +nk.split(':')[0] : 0 } FOC = Math.max(0, Math.min(A.length - 1, FOC))
+  if (FR && !(A[FR.i] && A[FR.i].sets[FR.j] && A[FR.i].sets[FR.j].done)) FR = null
+  const i = FR ? FR.i : FOC, it = A[i], k = kd(it.kind), j = it.sets.findIndex(s => !s.done), last = stats().last[it.ex] || [], sl = DEMO[it.ex], ax = activeXP()
+  const allDone = !nextKey(), note = (S.settings.notes || {})[it.ex]
+  const nav = `<div class="fnav" role="group" aria-label="Exercises">${A.map((x, q) => `<button data-act="fgo" data-v="${q}" aria-label="${esc(x.ex)}, ${x.sets.filter(s => s.done).length} of ${x.sets.length} sets done" aria-pressed="${q === i}">${segUp(x)}</button>`).join('')}<button class="fadd" data-act="addex" aria-label="Add exercise">+</button></div>`
+  const head = `<div class="fex"><button class="fdemo" data-act="guide" data-ex="${esc(it.ex)}" aria-label="How to do ${esc(it.ex)}">${sl ? `<img src="${demoSrc(sl, 1)}" alt="">${demoFrame(sl, 2, ' fd2')}${demoFrame(sl, 3, ' fd3')}` : '<svg class="fph" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18v12M13 14v20M13 24h22M35 14v20M40 18v12"/></svg>'}</button><div><h2>${esc(it.ex)}</h2><p>${FR ? `Set ${FR.j + 1} done` : j < 0 ? 'All sets done' : `Set ${j + 1} of ${it.sets.length}`}</p></div><button class="mini" data-act="exmenu" data-i="${i}" aria-label="Options for ${esc(it.ex)}">•••</button></div>`
+  let body
+  if (FR) body = focRest(it, i, FR.j)
+  else if (j < 0) {
+    const nk = nextKey(), nx = nk ? A[+nk.split(':')[0]] : null
+    body = `<div class="fdone"><p class="fclr">${allDone ? 'Every set is done' : 'Exercise clear'}</p><p class="ts">${allDone ? `${pl(ax.sets, 'set')}, +${ax.xp} XP${ax.prs ? `, ${pl(ax.prs, 'new record')}` : ''}. Finish to lock it in.` : `Next up: ${esc(nx.ex)}`}</p>${allDone ? '<button class="btn go wide big fgo" data-act="finish">Finish workout</button>' : `<button class="btn go wide big fgo" data-act="fgo" data-v="${nk.split(':')[0]}">Go to ${esc(nx.ex)}</button>`}<button class="btn ghost wide" data-act="addset" data-i="${i}">Add another set</button></div>`
+  } else {
+    const s = it.sets[j], ph = phFor(it, j, last), p = last[j] || last[last.length - 1], st = stats().best[it.ex], v = f => s[f] != null ? s[f] : ph && ph[f] != null ? ph[f] : null
+    const t = targetFor(it), pw = k === 'w' && v('w') > 0 ? plates(it.ex, v('w')) : null, beat = st && k === 'w' && v('w') != null && v('r') != null && score(k, { w: v('w'), r: v('r') }) > st.v
+    body = `<div class="fset" data-i="${i}" data-j="${j}">
+    <p class="ftgt">${[t.deload ? 'Offload week, keep it easy' : t.prog ? `Up from ${fmt(t.prog)} ${unitW()}. You hit every rep last time` : t.reps ? `Aim for ${/^\d+(–\d+)?$/.test(t.reps) ? t.reps + ' reps' : t.reps}` : '', !t.deload && t.rir && t.w != null ? `leave ${t.rir} in the tank` : ''].filter(Boolean).map(esc).join(', ')}${p ? `<span>Last time ${esc(short(k, p))}</span>` : ''}</p>
+    ${FIELDS[k].map(f => `<div class="fst"><button data-act="qa" data-i="${i}" data-j="${j}" data-f="${f}" data-d="-1" aria-label="${esc(lab(f))} down">−</button><label><input id="f-${esc(it.id)}-${j}-${f}" data-f="${f}" data-i="${i}" data-j="${j}" inputmode="${f === 'r' || f === 's' ? 'numeric' : 'decimal'}" autocomplete="off" enterkeyhint="done" value="${v(f) != null ? esc(fmt(v(f))) : ''}" placeholder="0" aria-label="${esc(lab(f))}, set ${j + 1}"><small>${esc(f === 'w' ? unitW() : lab(f).toLowerCase())}</small></label><button data-act="qa" data-i="${i}" data-j="${j}" data-f="${f}" data-d="1" aria-label="${esc(lab(f))} up">+</button></div>`).join('')}
+    <p class="fpl" id="fpl">${focPlates(it, pw, beat)}</p>
+    <button class="btn go wide big fgo" data-act="chk" data-i="${i}" data-j="${j}"><span>Set done</span></button></div>`
+  }
+  const wu = !FR && j === 0 ? focWarm(it) : ''
+  return `<section class="foc win sys${FDIR ? FDIR > 0 ? ' inr' : ' inl' : ''}${FR ? ' resting2' : ''}">
+  <div class="ftop"><span id="elapsed">${clock((Date.now() - active.start) / 1000)}</span><b>${esc(active.name)}</b><span>${ax.sets}/${A.reduce((n, x) => n + x.sets.length, 0)} sets</span></div>
+  ${gateMini('train')}${nav}${head}${note ? `<button class="exnote" data-act="note" data-ex="${esc(it.ex)}">${esc(note)}</button>` : ''}${body}${wu}
+</section>
+<div class="row end ffoot"><button class="btn ghost" data-act="wview" data-v="list">List view</button>${allDone && !FR ? '<button class="btn ghost" data-act="discard">Discard</button>' : '<button class="btn" data-act="finish">Finish workout</button>'}</div>`
+}
+const focPlates = (it, pw, beat) => beat ? '<b class="gold">This would be a new record</b>' : pw && pw.length ? `Each side of the bar: <b>${pw.map(fmt).join(' + ')}</b>` : ''
+// keeps the plate line right while the numbers change
+function focPl(i, j) {
+  const e = $('fpl'); if (!e || !active) return
+  const it = active.items[i], s = it && it.sets[j]; if (!s || kd(it.kind) !== 'w') return
+  const ph = phFor(it, j, stats().last[it.ex] || []), w = s.w ?? (ph && ph.w), r = s.r ?? (ph && ph.r), st = stats().best[it.ex]
+  e.innerHTML = focPlates(it, w > 0 ? plates(it.ex, w) : null, st && w != null && r != null && score('w', { w, r }) > st.v)
+}
+// the damage line on the finished-workout sheet
+function finDmg(w, prs) {
+  const g = gateNow(), d = gateDmg(g.k), v = setCount(w) * DMG.set + prs * DMG.pr + DMG.fin, b = BOSS[g.b]
+  return `<div class="findmg">${bossSvg(b, g.won ? 'down' : '')}<div><p>You hit <b>${esc(b.n)}</b> for <b>${v.toLocaleString()}</b>${g.won ? '. It’s down.' : ''}</p>${g.won ? '' : hpBar(g, d, 'hpf')}</div></div>`
+}
+function focWarm(it) {
+  const m = tgtLine(it).match(/<details class="wu">[\s\S]*<\/details>/); return m ? m[0] : ''
+}
+function focRest(it, i, j) {
+  const s = it.sets[j], k = kd(it.kind), cur = rirOf(s), rate = k === 'w' || k === 'b', nk = it.sets.some(x => !x.done) ? i + ':' + it.sets.findIndex(x => !x.done) : nextKey()
+  const [ni, nj] = nk ? nk.split(':').map(Number) : [-1], nx = nk ? active.items[ni] : null, ph = nx && phFor(nx, nj, stats().last[nx.ex] || []), ns = nx && nx.sets[nj]
+  const nv = nx ? Object.fromEntries(FIELDS[kd(nx.kind)].map(f => [f, ns[f] ?? (ph ? ph[f] : null)])) : null, has = nv && Object.values(nv).some(x => x != null)
+  const pu = k === 'w' && cur != null && nx === it ? pushFor(it, j) : null, ch = pu && Math.abs(pu.w - pu.cur) > 1e-9 && pu.typed !== pu.w
+  const C = 2 * Math.PI * 88, left = rest ? Math.max(0, (rest.end - Date.now()) / 1000) : 0
+  return `<div class="frest">
+    <div class="fring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="t" cx="100" cy="100" r="88"/><circle class="p" id="frp" cx="100" cy="100" r="88" stroke-dasharray="${rest ? (left / rest.total * C).toFixed(1) : 0} ${C.toFixed(1)}"/></svg><div><small id="frl">Rest</small><b id="frt">${rest ? clock(left) : 'Go!'}</b><span class="frb"><button data-act="rest" data-v="-15" aria-label="15 seconds less">−15</button><button data-act="rest" data-v="15" aria-label="15 seconds more">+15</button></span></div></div>
+    ${rate ? `<div class="fstr" role="group" aria-label="How hard was that set"><p>${cur == null ? 'How many more could you have done?' : `${strainOf(cur)[1]} set logged`}</p><div class="sbtns">${STRAIN.map(([v, l, n]) => `<button class="sb s${v}" data-act="rir" data-i="${i}" data-j="${j}" data-v="${v}" aria-pressed="${cur === v}"><b>${n}</b><small>${l}</small></button>`).join('')}</div></div>` : ''}
+    <div class="fnx">${nx ? `<p><small>${nx === it ? `Next, set ${nj + 1}` : 'Next exercise'}</small><b>${nx === it ? '' : esc(nx.ex) + (has ? ', ' : '')}${has ? esc(short(kd(nx.kind), nv)) : ''}</b></p>${ch ? `<button class="btn sm" data-act="push" data-i="${i}" data-j="${pu.nx}" data-v="${pu.w}">${pu.w > pu.cur ? 'Go up to' : 'Drop to'} ${esc(fmt(pu.w))} ${unitW()}</button>` : ''}` : '<p><small>That was the last one</small><b>Every set is done</b></p>'}</div>
+    <button class="btn go wide big fgo" data-act="fnext"><span>${nx ? 'Start next set' : 'Wrap up'}</span></button>
+    <button class="linkbtn fundo" data-act="chk" data-i="${i}" data-j="${j}">Undo that set</button>
+  </div>`
+}
+function focNext() {
+  const nk = nextKey(), from = FR ? FR.i : FOC; FR = null
+  if (active && active.items[from] && active.items[from].sets.some(s => !s.done)) FOC = from
+  else if (nk) FOC = +nk.split(':')[0]
+  FDIR = FOC > from ? 1 : FOC < from ? -1 : 0
+  if (rest) stopRest()
+  render(true); FDIR = 0
+}
+function focGo(v) {
+  if (!active) return; const from = FR ? FR.i : FOC, n = active.items.length; v = Math.max(0, Math.min(n - 1, v)); if (v === from && !FR) return
+  FR = null; FOC = v; FDIR = v > from ? 1 : -1; buzz(8); render(true); FDIR = 0
+}
+function focTick(left) {
+  const p = $('frp'), t = $('frt'); if (!p || !t || !rest) return
+  const C = 2 * Math.PI * 88
+  if (rest.over) { t.textContent = 'Go!'; $('frl').textContent = 'Rest over'; p.setAttribute('stroke-dasharray', `${C} ${C}`); p.classList.add('go'); if (Date.now() - rest.over > 1400) focNext(); return }
+  t.textContent = clock(left); p.setAttribute('stroke-dasharray', `${(Math.max(0, Math.min(1, left / rest.total)) * C).toFixed(1)} ${C.toFixed(1)}`)
+  p.classList.toggle('low', left <= 10)
+}
+// what happens on screen when a set lands
+function hitFx(s, n, last) {
+  const g = gateNow(), v = s.pr ? DMG.set + DMG.pr : DMG.set, st = $('gstrip')
+  sfxSet(n, last); if (!g.won) sfxHit(s.pr); buzz(s.pr ? [30, 50, 60] : 25)
+  if (RM()) return
+  const f = document.querySelector('.foc') || document.querySelector('.set.pop')
+  if (f && f.classList.contains('foc')) { const z = document.createElement('i'); z.className = 'slash' + (s.pr ? ' pr' : ''); f.appendChild(z); setTimeout(() => z.remove(), 600) }
+  if (st) {
+    st.classList.add('hit'); setTimeout(() => st.classList.remove('hit'), 520)
+    const b = st.querySelector('.gmi').getBoundingClientRect(), d = document.createElement('span'); d.className = 'dmgn' + (s.pr ? ' pr' : ''); d.textContent = g.won ? '+10 XP' : '−' + v; d.style.left = b.left + b.width + 4 + 'px'; d.style.top = b.top + 6 + 'px'
+    if (b.bottom > 40) { document.body.appendChild(d); setTimeout(() => d.remove(), 1100) }
+  }
+}
+// hold a plus or minus to keep stepping
+let holdT = 0, holdOn = false
+const holdEnd = () => { clearTimeout(holdT); holdT = 0 }
+document.addEventListener('pointerdown', e => {
+  holdOn = false; const b = e.target.closest && e.target.closest('[data-act="qa"],[data-act="pstep"]'); if (!b) return
+  const go = ms => { holdT = setTimeout(() => { if (!b.isConnected) return; holdOn = true; act(b.dataset.act, b); go(Math.max(55, ms * .9)) }, ms) }
+  clearTimeout(holdT); holdT = setTimeout(() => go(130), 330)
+})
+for (const n of ['pointerup', 'pointercancel', 'scroll']) addEventListener(n, holdEnd, { passive: true, capture: true })
+document.addEventListener('click', e => { if (holdOn && e.target.closest && e.target.closest('[data-act="qa"],[data-act="pstep"]')) { holdOn = false; e.stopImmediatePropagation(); e.preventDefault() } }, true)
+document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('[data-act="qa"],[data-act="pstep"]')) e.preventDefault() })
+// swipe between exercises
+let swX = null, swY = 0
+document.addEventListener('touchstart', e => { const t = e.touches[0]; swX = focusLive() && !document.querySelector('dialog[open]') && e.target.closest && e.target.closest('.foc') && !e.target.closest('input,.fnav') ? t.clientX : null; swY = t.clientY }, { passive: true })
+document.addEventListener('touchend', e => { if (swX == null) return; const t = e.changedTouches[0], dx = t.clientX - swX, dy = t.clientY - swY; swX = null; if (Math.abs(dx) > 70 && Math.abs(dy) < 50) focGo((FR ? FR.i : FOC) + (dx < 0 ? 1 : -1)) }, { passive: true })
+
+function gameAct(a, el) {
+  const v = el.dataset.v
+  switch (a) {
+    case 'fgo': focGo(+v); if (rest) stopRest(); return true
+    case 'fnext': buzz(10); focNext(); return true
+    case 'wview': setSettingSoon({ wview: v === 'list' ? 'list' : 'focus' }); FR = null; window.scrollTo(0, 0); render(true); return true
+    case 'aura': { equipAura(v, el); if ($('win').open) $('win').close(); return true }
+    case 'gkdone': $('win').close(); render(true); return true
+    case 'usual': { const es = usual(v); if (es.length) addMany(es.map(e => copyOf(e, v, today())), `Usual ${mealName(v).toLowerCase().replace(/s$/, '')} added`); return true }
+    case 'gbuzz': setSettingSoon({ buzz: v === 'on' }); if (v === 'on') buzz(30); openSettings(); return true
+  }
+  return false
+}
+// opened from an app-icon shortcut: ?go=train, food, scan, weight or cardio
+function goLink() {
+  let g = ''; try { g = new URLSearchParams(location.search).get('go') || ''; if (g) history.replaceState(null, '', location.pathname) } catch (e) {}
+  if (!g) return
+  if (g === 'train') { if (active) act('resume', document.body); else { const ni = nextInfo(); if (ni && ni.k === 0 && ni.r) begin(ni.r); else { tab = 'train'; render(true) } } }
+  else if (g === 'food') openAdd(mealNow())
+  else if (g === 'scan') { fp = { meal: mealNow() }; startScan() }
+  else if (g === 'weight') openPlus(true)
+  else if (g === 'cardio') openCardio(null)
 }
 
 
