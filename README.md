@@ -18,7 +18,7 @@ A free workout, nutrition and strength-rank tracker styled like a game system.
 - A one-minute setup that builds your calorie target and weekly workout plan
 - Workout logging with rest timer, strain ratings and suggested weights, and a shareable card when you finish
 - Routine builder, muscle map with exercise guides, and E to S strength ranks for each lift and muscle
-- Calorie and macro tracking with the USDA food database, about 585,000 packaged products (searchable, by store, or by barcode), restaurant menus and a goal planner
+- Calorie and macro tracking with the USDA food database, about 573,000 packaged products (searchable, sortable by store, or by barcode, including store-weighed packages), restaurant menus and a goal planner
 - Your real maintenance calories, worked out from what you ate and how your weight moved
 - Saved meals, one-tap repeats, and a quick-log button for food, cardio and body weight
 - Cardio log, daily quests, titles, levels, a training calendar and a weekly report
