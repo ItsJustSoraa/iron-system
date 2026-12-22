@@ -18,7 +18,7 @@ A free workout, nutrition and strength-rank tracker styled like a game system.
 - A one-minute setup that builds your calorie target and weekly workout plan
 - Workout logging with rest timer, strain ratings and suggested weights, and a shareable card when you finish
 - Routine builder, muscle map with exercise guides, and E to S strength ranks for each lift and muscle
-- Calorie and macro tracking with the USDA food database, barcode scanning and a goal planner
+- Calorie and macro tracking with the USDA food database, about 585,000 packaged products (searchable, by store, or by barcode), restaurant menus and a goal planner
 - Your real maintenance calories, worked out from what you ate and how your weight moved
 - Saved meals, one-tap repeats, and a quick-log button for food, cardio and body weight
 - Cardio log, daily quests, titles, levels, a training calendar and a weekly report
@@ -33,6 +33,7 @@ A free workout, nutrition and strength-rank tracker styled like a game system.
 - Accounts and sync: [Firebase](https://firebase.google.com) JavaScript SDK (Apache 2.0, see `vendor/firebase-LICENSES.txt`)
 - Barcode reading: [zxing-wasm](https://github.com/Sec-ant/zxing-wasm) (MIT, see `vendor/zxing-wasm-LICENSE.txt`), built from [ZXing C++](https://github.com/zxing-cpp/zxing-cpp) (Apache 2.0); [html5-qrcode](https://github.com/mebjas/html5-qrcode) as a fallback (Apache 2.0, see `vendor/html5-qrcode-LICENSE.txt`)
 - Reading Nutrition Facts photos on the device: [Tesseract.js](https://github.com/naptha/tesseract.js) and [Tesseract OCR](https://github.com/tesseract-ocr/tesseract) with its English model (Apache 2.0, see `vendor/tess/LICENSE.txt`)
-- Packaged food lookups: [Open Food Facts](https://world.openfoodfacts.org), available under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/)
+- Packaged products (`food/stores/` and `food/b/`): USDA FoodData Central [Global Branded Food Products Database](https://fdc.nal.usda.gov/) (public domain) and [Open Food Facts](https://world.openfoodfacts.org), read from the October 2026 US build by [CodeJetNet/food-data](https://github.com/CodeJetNet/food-data) and checked against the USDA’s December 2025 file. Because it includes Open Food Facts data, this combined product database is available under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/). Store and brand names belong to their owners; this project isn’t affiliated with them.
+- Barcodes not in that data are looked up on Open Food Facts
 
 The science behind the training and nutrition numbers is listed inside the app.

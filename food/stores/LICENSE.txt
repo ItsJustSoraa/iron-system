@@ -1,0 +1,3 @@
+Packaged product data. Sources: USDA FoodData Central, Global Branded Food Products Database (public domain, https://fdc.nal.usda.gov) and Open Food Facts (https://world.openfoodfacts.org).
+Contains information from Open Food Facts, made available under the Open Database License (ODbL) 1.0: https://opendatacommons.org/licenses/odbl/1-0/
+This combined database is available under the same licence.

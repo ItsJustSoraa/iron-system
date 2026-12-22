@@ -1443,6 +1443,18 @@ body.resting .npill{bottom:calc(212px + env(safe-area-inset-bottom,0px))}
 .nr.ok,.nr.low,.nr.bad,.nr.part,.nr.info{margin:0;border-color:var(--qline);background:none}.nr.bad>b{color:#ff9aa4}
 .stick .btn{flex:1}
 
+/* groceries */
+.gcats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.gcats button{display:grid;gap:2px;align-content:center;min-height:60px;padding:9px 12px;border:1px solid rgb(140 205 255 / .34);background:rgb(24 66 138 / .3);color:inherit;text-align:start}
+.gcats b{font:600 15.5px/1.2 var(--sys);color:#fff}.gcats small{font-size:13px;color:#93b3d2;font-variant-numeric:tabular-nums}
+.gcrumb{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;margin-top:8px}.gcrumb b{font:700 17px var(--sys);color:#fff}.gcrumb .linkbtn{text-decoration:none;min-height:40px}
+.rchip.more{color:var(--hit);border-style:dashed}
+.pnote .linkbtn{min-height:34px}
+.rx{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:8px -18px 2px;padding:0 18px 4px;-webkit-overflow-scrolling:touch}.rx::-webkit-scrollbar{display:none}.rx .rchip{flex:none}
+@media (pointer:fine){.rx{flex-wrap:wrap;margin-inline:0;padding-inline:0;max-height:140px;overflow:hidden auto;scrollbar-width:thin}}
+.chips.mchips[aria-label=Meal]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.chips.mchips[aria-label=Meal] .chip{padding:6px 2px;font-size:14px;letter-spacing:0}
+.fres .pg{margin:16px 0 4px}.fres .pg:first-child{margin-top:14px}
+
 /* site: Home Screen safe areas and camera */
 body{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .rest{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
@@ -3205,7 +3217,7 @@ function openAdd(meal) {
   sheet(`<div class="sh-head"><h2>Add food</h2><button class="mini" data-act="close">Close</button></div>
   ${mealChips()}
   <label class="sr" for="fq">Search foods</label>
-  <input id="fq" type="search" autocomplete="off" placeholder="Search foods or restaurants">
+  <input id="fq" type="search" autocomplete="off" placeholder="Search foods, brands or restaurants">
   <div class="facts small f4"><button class="btn sm" data-act="fscan">Scan barcode</button><button class="btn sm" data-act="flabel">Label photo</button><button class="btn sm" data-act="fdesc">Describe a meal</button><button class="btn sm" data-act="fquick">Quick add</button></div>
   <div id="fres" class="fres" aria-live="polite"></div>`)
   foodResults()
@@ -3219,26 +3231,27 @@ function foodResults() {
   const lib = libList().filter(x => !x.items).filter(x => !ql || (x.name + ' ' + (x.brand || '')).toLowerCase().includes(ql))
   if (!q) {
     const rec = recentFoods()
-    h += addedBar() + mealRows('')
+    h += addedBar() + storeChips() + chainChips() + mealRows('')
     if (rec.length) h += recentRows(rec)
     h += quickRows()
   }
   if (q) h += mealRows(ql)
   if (lib.length) h += `<p class="pg">My foods</p>` + lib.slice(0, 15).map(x => `<button class="fres-i" data-act="fpick" data-src="lib" data-id="${esc(x.id)}"><span><b>${esc(x.name)}</b><small>${libLine(x)}</small></span><em>${r0(x.serv.k)} cal</em></button>`).join('')
-  if (q) { const mr = menuSearch(q); if (mr.length) h += `<p class="pg">Restaurants</p>` + mr.map(e => mRow(e)).join('') }
   if (q) {
-    if (!FOODS) h += '<p class="muted">Loading the food database…</p>'
-    else {
-      const r = searchFoods(q)
-      h += `<p class="pg">USDA foods</p>` + (r.length ? r.map(f => { const p = f.por[0]; return `<button class="fres-i" data-act="fpick" data-src="usda" data-id="${f.id}"><span><b>${esc(f.name)}</b><small>${p ? `${esc(p[0])}, ${r0(kcalAt(f, p[1]))} cal · ` : ''}${f.k} cal per 100 g</small></span><em>${f.k}</em></button>` }).join('') : `<p class="muted">Nothing matches “${esc(q)}”. Try fewer words, or describe the meal instead.</p>`)
-    }
-  } else h += chainChips()
+    const mr = menuSearch(q), all = FOODS ? searchFoods(q) : [], r = uMore === q ? all : all.slice(0, 10), t0 = gTok(q)[0]
+    const plain = t0 && all.slice(0, 3).some(f => gnorm(f.name).startsWith(gPre(t0)))
+    const rest = mr.length ? `<p class="pg">Restaurants</p>` + (plain ? mr.slice(0, 5) : mr).map(e => mRow(e)).join('') : ''
+    const usda = !FOODS ? '<p class="muted">Loading the food database…</p>' : r.length ? `<p class="pg">USDA foods</p>` + r.map(f => { const p = f.por[0]; return `<button class="fres-i" data-act="fpick" data-src="usda" data-id="${f.id}"><span><b>${esc(f.name)}</b><small>${p ? `${esc(p[0])}, ${r0(kcalAt(f, p[1]))} cal · ` : ''}${f.k} cal per 100 g</small></span><em>${f.k}</em></button>` }).join('') + (all.length > r.length ? `<button class="linkbtn rdm" data-act="umore">Show ${all.length - r.length} more USDA foods</button>` : '') : `<p class="muted">No basic food matches “${esc(q)}”.</p>`
+    h += '<div id="gres1"></div>' + (plain ? usda + '<div id="gres2"></div>' + rest : rest + usda + '<div id="gres2"></div>')
+  }
   box.innerHTML = h
+  if (q) gKick(q)
 }
 
 /* ---- add: portion ---- */
 function unitsFor(src, id) {
   if (src === 'menu') return menuUnits(id)
+  if (src === 'store') { const p = GP.get(String(id)); return p ? gUnits(p) : null }
   if (src === 'usda') {
     const f = FOODS && FOODS.find(x => x.id === +id); if (!f) return null
     const u = g => ({ k: f.k * g / 100, p: f.p * g / 100, c: f.c * g / 100, f: f.f * g / 100, fib: f.fib * g / 100, na: f.na * g / 100, g })
@@ -3254,6 +3267,7 @@ async function openPortion(src, id, entryId, copy) {
   if (e && (e.src === 'quick' || e.src === 'ai' || !e.ref)) info = { name: e.name, brand: e.brand, units: [{ l: e.unit, ...e.base }] }
   else {
     if (src === 'usda' && !FOODS) { sheet('<h2>Loading…</h2><p class="muted">Opening the food database.</p>'); await loadFoods() }
+    if (src === 'store' && id && !GP.has(String(id))) await gSoon(gByCode(parseInt(id, 36)), 2500)
     info = unitsFor(src, id)
     if (src === 'usda' && !MICRO) loadMicro().then(() => portionCalc())
     if (!info && e) info = { name: e.name, brand: e.brand, units: [{ l: e.unit, ...e.base }] }
@@ -3285,7 +3299,7 @@ function portionCalc() {
   const o = $('pprev'); if (!o || !fp || !fp.units) return
   const u = fp.units[+($('punit') || {}).value || 0], q = num(($('pqty') || {}).value) || 0
   o.innerHTML = `<b>${fmtK(u.k * q)}</b><span>cal</span><span>Protein ${r1(u.p * q)} g</span><span>Carbs ${r1(u.c * q)} g</span><span>Fat ${r1(u.f * q)} g</span>${portionExtra(u, q)}`
-  const pn = $('pnote'); if (pn) pn.textContent = u.x ? sizeNote(u) : ''
+  const pn = $('pnote'); if (pn) { const gp = fp.src === 'store' && !fp.edit && GP.get(String(fp.ref)); if (gp) pn.innerHTML = gNote(gp); else pn.textContent = u.x ? sizeNote(u) : '' }
   const b = $('paddb'); if (b && !fp.edit) b.textContent = 'Add to ' + mealName(fp.meal).toLowerCase()
   pchips()
 }
@@ -3732,7 +3746,10 @@ async function handleCode(raw, fmt) {
   const x = S.foods.get('b' + code)
   if (x) { openPortion('lib', x.id); return }
   fp = { meal: (fp && fp.meal) || mealNow() }
-  sheet(`<div class="sh-head"><h2>Looking it up</h2><button class="mini" data-act="close">Close</button></div><p class="scanning">Finding barcode ${esc(code)} on Open Food Facts…</p>`)
+  sheet(`<div class="sh-head"><h2>Looking it up</h2><button class="mini" data-act="close">Close</button></div><p class="scanning">Finding barcode ${esc(code)}…</p>`)
+  const g = await gSoon(gByCode(code), 6000)
+  if (!dlg.open && !dlg.hasAttribute('open')) return
+  if (g) { openPortion('store', g.id); return }
   const tries = [code]; if (code.length === 13 && code[0] === '0') tries.push(code.slice(1))
   let prod = null, failed = false
   for (const c of tries) {
@@ -5399,7 +5416,7 @@ function restoreText(t) {
   pendingRestore = { ws, rs, bs, cs, ds, ss, fl, fd, settings: j.settings }
   sheet(`<h2>Restore this backup?</h2><p>It has ${pl(ws.length, 'session')}, ${pl(rs.length, 'routine')} and ${bs.length} body ${bs.length === 1 ? 'entry' : 'entries'}. Matching entries here are replaced; everything else stays.</p><div class="row end"><button class="btn ghost" data-act="close">Cancel</button><button class="btn go" data-act="dorestore">Restore</button></div>`)
 }
-const cleanItem = i => ({ name: String(i.name || 'Food').slice(0, 120), src: ['usda', 'lib', 'ai', 'quick', 'menu'].includes(i.src) ? i.src : 'quick', unit: String(i.unit || 'serving').slice(0, 60), qty: Number(i.qty), base: cleanBase(i.base), ...(i.ref ? { ref: String(i.ref) } : {}), ...(i.brand ? { brand: String(i.brand).slice(0, 60) } : {}), ...(Number(i.g) > 0 ? { g: Number(i.g) } : {}), ...(i.est ? { est: true } : {}) })
+const cleanItem = i => ({ name: String(i.name || 'Food').slice(0, 120), src: ['usda', 'lib', 'ai', 'quick', 'menu', 'store'].includes(i.src) ? i.src : 'quick', unit: String(i.unit || 'serving').slice(0, 60), qty: Number(i.qty), base: cleanBase(i.base), ...(i.ref ? { ref: String(i.ref) } : {}), ...(i.brand ? { brand: String(i.brand).slice(0, 60) } : {}), ...(Number(i.g) > 0 ? { g: Number(i.g) } : {}), ...(i.est ? { est: true } : {}) })
 async function doRestore() {
   const p = pendingRestore; if (!p) return
   pendingRestore = null
@@ -5412,7 +5429,7 @@ async function doRestore() {
   for (const d of p.ds || []) await put('daily', 'd' + d.date, { date: d.date, done: d.done.filter(x => DQ[x]).slice(0, 6), updated: Date.now() })
   for (const d of p.ss || []) await put('daily', 's' + d.date, { date: d.date, taken: Object.fromEntries(Object.entries(d.taken).filter(([, v]) => Number(v) > 0).slice(0, 30).map(([k, v]) => [String(k).slice(0, 30), Math.min(4, Math.round(Number(v)))])), updated: Date.now() })
   const nn = v => { const n = Number(v); return isFinite(n) && n >= 0 ? n : 0 }
-  for (const e of p.fl || []) await put('foodlog', String(e.id), { date: e.date, at: Number(e.at) || parseDay(e.date).getTime(), meal: MEALS.some(m => m[0] === e.meal) ? e.meal : 'snack', name: String(e.name || 'Food').slice(0, 120), src: ['usda', 'lib', 'ai', 'quick', 'menu'].includes(e.src) ? e.src : 'quick', ...(e.ref ? { ref: String(e.ref) } : {}), ...(e.brand ? { brand: String(e.brand).slice(0, 60) } : {}), unit: String(e.unit || 'serving').slice(0, 60), qty: nn(e.qty), base: cleanBase(e.base), ...(e.est ? { est: true } : {}), updated: Date.now() })
+  for (const e of p.fl || []) await put('foodlog', String(e.id), { date: e.date, at: Number(e.at) || parseDay(e.date).getTime(), meal: MEALS.some(m => m[0] === e.meal) ? e.meal : 'snack', name: String(e.name || 'Food').slice(0, 120), src: ['usda', 'lib', 'ai', 'quick', 'menu', 'store'].includes(e.src) ? e.src : 'quick', ...(e.ref ? { ref: String(e.ref) } : {}), ...(e.brand ? { brand: String(e.brand).slice(0, 60) } : {}), unit: String(e.unit || 'serving').slice(0, 60), qty: nn(e.qty), base: cleanBase(e.base), ...(e.est ? { est: true } : {}), updated: Date.now() })
   for (const x of p.fd || []) await put('foods', String(x.id), { name: String(x.name).slice(0, 100), serving: String(x.serving || 'serving').slice(0, 40), serv: cleanBase(x.serv), ...(Number(x.grams) > 0 ? { grams: Number(x.grams) } : {}), ...(x.brand ? { brand: String(x.brand).slice(0, 60) } : {}), ...(x.barcode ? { barcode: String(x.barcode).replace(/\D/g, '').slice(0, 14) } : {}), ...(Array.isArray(x.items) && x.items.length ? { how: 'meal', items: x.items.filter(i => i && i.base && Number(i.qty) > 0).slice(0, 30).map(cleanItem) } : {}), updated: Date.now() })
   if (p.settings && typeof p.settings === 'object') await put('meta', 'settings', cleanSettings(p.settings))
   closeSheet(); toast('Backup restored'); render(true)
@@ -5475,6 +5492,7 @@ function act(a, el) {
   if (a === 'resume') { tab = 'train'; closeSheet(); render(true); const n = document.querySelector('.set.next'); if (n) n.scrollIntoView({ block: 'center' }); return }
   if (!ready) return
   if (newAct(a, el)) return
+  if (gAct(a, el)) return
   if (nutrAct(a, el)) return
   if (easyAct(a, el)) return
   if (a === 'rchain') { openChain(v); return }
@@ -5551,7 +5569,7 @@ function act(a, el) {
     case 'fday': { const x = parseDay(foodDay || today()); x.setDate(x.getDate() + (+v || 0)); const d = today(x); foodDay = d >= today() ? null : d; render(true); break }
     case 'fadd': openAdd(v); break
     case 'fmeal': if (fp && MEALS.some(m => m[0] === v)) { fp.meal = v; for (const x of dlg.querySelectorAll('[data-act=fmeal]')) x.setAttribute('aria-pressed', String(x.dataset.v === v)); portionCalc(); if (Array.isArray(fp.est)) describeList(); const xb = dlg.querySelector('[data-act=xsave][data-v="1"]'); if (xb) xb.textContent = 'Save and add to ' + mealName(v).toLowerCase() } break
-    case 'fpick': { const sr = el.dataset.src; if ((sr === 'usda' || sr === 'lib' || sr === 'menu') && el.dataset.id) openPortion(sr, el.dataset.id); else if (el.dataset.e) openPortion(sr, '', el.dataset.e, true); break }
+    case 'fpick': { const sr = el.dataset.src; if ((sr === 'usda' || sr === 'lib' || sr === 'menu' || (sr === 'store' && (GP.has(el.dataset.id) || !el.dataset.e))) && el.dataset.id) openPortion(sr, el.dataset.id); else if (el.dataset.e) openPortion(sr, '', el.dataset.e, true); break }
     case 'padd': portionSave(); break
     case 'fedit': { const e = S.food.get(id); if (e) openPortion(e.src, e.ref, id); break }
     case 'fdel': { const copy = clone(S.food.get(id) || {}); if (!copy.base) break; delete copy.id; del('foodlog', id); closeSheet(); render(true); undoable('Entry deleted', () => { put('foodlog', id, copy); render(true) }); break }
@@ -5612,6 +5630,7 @@ document.addEventListener('input', e => {
   if (t.closest && t.closest('.cform')) { cCalc(); return }
   if (t.id === 'fq') { foodResults(); return }
   if (t.id === 'mq') { chainResults(); return }
+  if (t.id === 'gq') { gMax = 60; storeResults(); return }
   if (t.id === 'pqty') { portionCalc(); return }
   if (['gage', 'grate', 'ggoal', 'gcardio'].includes(t.id)) { goalOut(); return }
   if (['hcm', 'hft', 'hin'].includes(t.id)) { setHeight(); return }
@@ -6297,7 +6316,7 @@ function menuSearch(q, max = 14, only) {
 const MSZL = /\b(small|medium|large|regular|kids|junior|mini|value|tall|grande|venti|trenta|short|solo|doppio|family|individual|route 44|cup|bowl)\b|^\d/i
 const mRow = (e, inChain) => { const u = e.it[1], first = mUnit(u[mDef(e.it)]); return `<button class="fres-i" data-act="fpick" data-src="menu" data-id="${esc(e.id)}"><span><b>${esc(e.it[0])}</b><small>${inChain ? '' : esc(e.ch.n) + ' · '}${esc(first.l)}${u.length > 1 ? ` · ${u.length} ${u.every(r => MSZL.test(r[0])) ? 'sizes' : 'options'}` : ''}</small></span><em>${fmtK(first.k)}</em></button>` }
 function chainChips() {
-  return `<p class="pg">Restaurants</p><div class="rchips">${MENUS.map(c => `<button class="rchip" data-act="rchain" data-v="${esc(c.id)}">${esc(c.n)}</button>`).join('')}</div>`
+  return `<p class="pg">Restaurants</p><div class="rchips rx">${MENUS.map(c => `<button class="rchip" data-act="rchain" data-v="${esc(c.id)}">${esc(c.n)}</button>`).join('')}</div>`
 }
 let mChainOpen = null
 function openChain(id) {
@@ -6931,7 +6950,7 @@ ${lib.length ? `<section class="win">
   ${(foodsAll ? lib : lib.slice(0, 5)).map(x => `<div class="hist"><div><b style="font-weight:650">${esc(x.name)}</b><small>${libLine(x)}${x.barcode ? ' · barcode ' + esc(x.barcode) : ''}</small></div><button class="btn sm" data-act="flibedit" data-id="${esc(x.id)}">Edit</button></div>`).join('')}
   ${lib.length > 5 ? `<button class="linkbtn" data-act="foodsall">${foodsAll ? 'Show fewer' : `Show all ${lib.length}`}</button>` : ''}
 </section>` : ''}
-<p class="muted fsrc">Food search uses the USDA National Nutrient Database for Standard Reference (Release 28), values per 100 g and household portions. Restaurant menus come from each chain’s published US nutrition information (fall 2026); tap a restaurant to see its source.</p>`
+<p class="muted fsrc">Food search uses the USDA National Nutrient Database for Standard Reference (Release 28), values per 100 g and household portions. Packaged products come from the USDA’s FoodData Central branded foods and <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener noreferrer">Open Food Facts</a> (Open Database License). Restaurant menus come from each chain’s published US nutrition information (fall 2026); tap a restaurant to see its source.</p>`
 }
 function vMissing(t, g) {
   if (!g) return `<section class="win"><div class="bar"><span>What you’re missing</span></div><p class="muted" style="margin:0 0 12px">Set a calorie goal and this shows exactly how much protein, carbs, fat and fiber you still need today.</p><div class="facts"><button class="btn go" data-act="fgoals">Set your goal</button><button class="btn" data-act="tab" data-v="nutr">Vitamins and minerals</button></div></section>`
@@ -7209,6 +7228,245 @@ function newAct(a, el) {
 }
 let histAll = false
 document.addEventListener('submit', e => { if (e.target.dataset && e.target.dataset.form === 'w') { e.preventDefault(); quickWeight() } })
+
+
+/* ================= groceries: store brands and every packaged product ================= */
+// Data: USDA FoodData Central branded foods (public domain) and Open Food Facts (ODbL). Built by stores/build_stores.py and pack.py.
+const STORES = [
+  ["costco", "Costco", "Kirkland Signature", 2190],
+  ["kroger", "Fred Meyer & Kroger", "Also QFC, Ralphs, King Soopers, Smith’s and Fry’s: they all carry the same store brands", 10853],
+  ["safeway", "Safeway & Albertsons", "Also Vons, Jewel-Osco and Shaw’s: they all carry the same store brands", 7559],
+  ["walmart", "Walmart", "Great Value, Marketside, bettergoods", 10418],
+  ["target", "Target", "Good & Gather, Market Pantry, Favorite Day", 8973],
+  ["traderjoes", "Trader Joe’s", "", 5349],
+  ["winco", "WinCo Foods", "", 1128],
+  ["wholefoods", "Whole Foods", "365 and Whole Foods Market", 5576],
+  ["samsclub", "Sam’s Club", "Member’s Mark", 2608],
+  ["aldi", "Aldi", "Simply Nature, Millville, Clancy’s, Specially Selected", 8640],
+  ["sprouts", "Sprouts", "", 2765],
+  ["newseasons", "New Seasons Market", "", 323],
+  ["amazon", "Amazon Fresh", "Happy Belly, Amazon Grocery", 855],
+  ["heb", "H-E-B", "Central Market, Hill Country Fare", 6772],
+  ["publix", "Publix", "GreenWise", 3043],
+  ["wegmans", "Wegmans", "", 6238],
+  ["meijer", "Meijer", "True Goodness, Frederik’s", 6600],
+  ["hyvee", "Hy-Vee", "", 3962],
+  ["lidl", "Lidl", "", 1843],
+  ["ahold", "Stop & Shop, Giant, Food Lion", "Also Hannaford and Martin’s", 10589],
+  ["shoprite", "ShopRite", "Bowl & Basket, Wholesome Pantry", 4056],
+  ["gianteagle", "Giant Eagle", "Market District", 3288],
+  ["harristeeter", "Harris Teeter", "", 2446],
+  ["smartfinal", "Smart & Final", "First Street, Sun Harvest", 2029],
+  ["stater", "Stater Bros.", "", 1445],
+  ["raleys", "Raley’s", "", 1797],
+  ["bjs", "BJ’s Wholesale", "Wellsley Farms", 1024],
+  ["winndixie", "Winn-Dixie", "SE Grocers", 1604],
+  ["foodclub", "Food Club stores", "Full Circle, Culinary Tours, That’s Smart at many regional stores", 5142],
+  ["cub", "Essential Everyday stores", "Cub, Shoppers, Wild Harvest and many independents", 4313],
+  ["bestchoice", "Best Choice stores", "Price Chopper, Homeland, independents", 3802],
+  ["weis", "Weis", "", 2948],
+  ["marketbasket", "Market Basket", "", 2022],
+  ["westernfamily", "Western Family stores", "Harmons, Associated Food Stores, Market of Choice", 2544],
+  ["savemart", "Save Mart", "Sunny Select, Lucky", 910],
+  ["dollargeneral", "Dollar stores", "Clover Valley, Family Gourmet", 2266],
+  ["convenience", "7-Eleven, CVS and Walgreens", "7-Select, Gold Emblem, Nice!", 3760]
+]
+const GCAT = ['Dairy and eggs', 'Meat and fish', 'Fruit and veg', 'Bread and bakery', 'Breakfast', 'Meals and deli', 'Frozen', 'Pasta, rice, beans', 'Snacks', 'Sweets', 'Sauces and spreads', 'Baking and spices', 'Drinks', 'Other']
+const GCOL = ['k', 'p', 'c', 'f', 'sf', 'tf', 'ch', 'na', 'fib', 'sug', 'as', 'ca', 'fe', 'ka', 'vd']
+const GP = new Map(), gFiles = new Map()          // products seen so far, by barcode; files in flight or loaded
+const gnorm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’'‘`]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim()
+function gFile(path, text) {
+  if (!gFiles.has(path)) gFiles.set(path, fetch('food/' + path).then(r => { if (r.status === 404) return null; if (!r.ok) throw new Error(path + ' ' + r.status); return text ? r.text() : r.json() }).catch(e => { gFiles.delete(path); throw e }))
+  return gFiles.get(path)
+}
+// one line of data: barcode|name|brand|category|serving|size|calories and the other numbers in GCOL order
+function gRow(line, brands, st) {
+  const a = line.split('|'), id = a[0], had = GP.get(id); if (had) return had
+  const v = {}; GCOL.forEach((k, i) => { const x = a[6 + i]; if (x !== undefined && x !== '') v[k] = parseFloat(x) })
+  const p = { id, code: String(parseInt(id, 36)), n: a[1], b: brands[+a[2]] || '', c: parseInt(a[3], 36) || 0, d: a[4] || '', w: parseFloat(a[5]) || 0, ml: /m$/.test(a[5] || ''), v, off: /o$/.test(a[6] || ''), pk: parseFloat(a[21]) || 0, st }
+  GP.set(id, p)
+  return p
+}
+const gServ = p => !p.w ? (p.ml ? '100 ml' : '100 g') : `${p.d || '1 serving'} (${fmt(p.w)} ${p.ml ? 'ml' : 'g'})`
+function gUnits(p) {
+  const at = (g, l, gr) => { const o = { l }, s = g / (p.w || 100); if (gr) o.g = gr; for (const k in p.v) o[k] = s === 1 ? p.v[k] : p.v[k] * s; return o }
+  const ou = p.ml ? 29.5735 : 28.3495, ol = p.ml ? 'fl oz' : 'oz', u = [p.w ? at(p.w, gServ(p), p.ml ? 0 : p.w) : at(100, p.ml ? '100 ml' : '100 g', p.ml ? 0 : 100)]
+  if (p.pk) u.push(at(p.pk, `whole package (${fmt(p.pk)} ${p.ml ? 'ml' : 'g'})`, p.ml ? 0 : p.pk))
+  if (p.d !== '1 ' + ol) u.push(at(ou, ol, p.ml ? 0 : ou))
+  u.push(at(1, p.ml ? 'ml' : 'g', p.ml ? 0 : 1))
+  return { name: p.n, brand: p.b, units: u, off: p.off }
+}
+
+/* ---- search over every product (the website carries the full index; the Claude version has the store lists) ---- */
+let gMeta = null, gQual = null
+const gReady = () => gMeta || (gMeta = Promise.all([gFile('b/meta.json'), gFile('b/q.txt', true)]).then(([m, q]) => { if (!m || !q) return null; gQual = q; return m }).catch(() => { gMeta = null; return null }))
+const GSTOP = new Set('a an and as at by de for from in into of on or the to with n s no'.split(' '))
+const gTok = q => gnorm(q).split(' ').filter(t => t && !GSTOP.has(t)).map(t => t.slice(0, 14))
+const gPre = t => t.length > 4 && t.endsWith('ies') ? t.slice(0, -3) : t.length > 3 && t.endsWith('s') && !t.endsWith('ss') ? t.slice(0, -1) : t
+function gIds(b64) {
+  const s = atob(b64), out = []; let last = -1, x = 0, sh = 0
+  for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); x |= (c & 127) << sh; if (c & 128) sh += 7; else { last += x; out.push(last); x = 0; sh = 0 } }
+  return out
+}
+async function gRowAt(m, i) {
+  const f = await gFile('b/r/' + Math.floor(i / m.s).toString(36) + '.json'), j = i % m.s
+  return f && f.r[j] ? gRow(f.r[j], f.b, f.s ? f.s[j] : -1) : null
+}
+async function gSearch(q, max = 16) {
+  const m = await gReady(); if (!m) return gFew(q, max)
+  const toks = [...new Set(gTok(q))].slice(0, 8); if (!toks.some(t => t.length > 2)) return []
+  const split = new Set(m.split), n = toks.length, hit = new Map()
+  const key = p => p.length < 2 ? '' : split.has(p.slice(0, 2)) && p.length > 2 ? p.slice(0, 3) : p.slice(0, 2)
+  const files = await Promise.all(toks.map(t => { const k = key(gPre(t)); return k ? gFile('b/i/' + k + '.json') : null }))
+  toks.forEach((t, ti) => {
+    const f = files[ti], p = gPre(t), bit = 1 << ti; if (!f) return
+    for (const wk in f) {
+      const main = wk.endsWith('*'), w = main ? wk.slice(0, -1) : wk
+      const exact = w === t || w === p || w === p + 's' || w === p + 'y' || w === p + 'ies'
+      if (!exact && !(p.length > 2 && w.startsWith(p))) continue
+      const pts = (exact ? 9 : 0) + (main ? 10 : 0)
+      for (const id of gIds(f[wk])) { const o = hit.get(id); if (!o) hit.set(id, [bit, pts, pts]); else if (!(o[0] & bit)) { o[0] |= bit; o[1] += pts; o[2] = pts } else if (pts > o[2]) { o[1] += pts - o[2]; o[2] = pts } }
+    }
+  })
+  const bits = x => { let c = 0; while (x) { c += x & 1; x >>= 1 } return c }
+  const pick = need => { const c = []; for (const [id, [b, ex]] of hit) if (bits(b) >= need) c.push([gQual.charCodeAt(id) - 35 + ex, id]); return c }
+  let cand = pick(n); if (!cand.length && n > 2) cand = pick(n - 1)
+  cand.sort((a, b) => b[0] - a[0] || a[1] - b[1])
+  const top = cand.slice(0, 30), rows = await Promise.all(top.map(([, id]) => gRowAt(m, id).catch(() => null)))
+  const fav = STORES.findIndex(s => s[0] === gFav()), qs = gnorm(q)
+  const out = rows.map((p, i) => {
+    if (!p) return null
+    const bt = (gnorm(p.b) + (p.st >= 0 ? ' ' + gnorm(STORES[p.st][1]) : '')).split(' '), brand = toks.some(t => bt.some(w => w === t || w === gPre(t) || (t.length > 3 && w.startsWith(t))))
+    return { p, brand, s: top[i][0] + (brand ? 14 : 0) + (gnorm(p.n).startsWith(qs) ? 8 : 0) + (p.st >= 0 && p.st === fav ? 5 : 0) }
+  }).filter(Boolean).sort((a, b) => b.s - a.s)
+  const dup = {}, res = out.map(x => x.p).filter(p => { const k = gnorm(p.b + p.n); dup[k] = (dup[k] || 0) + 1; return dup[k] < 3 }).slice(0, max)
+  res.brand = out.slice(0, 5).some(x => x.brand)
+  return res
+}
+// a scanned barcode, checked against the label data before asking Open Food Facts
+async function gByCode(code) {
+  const c = Number(code); if (!(c > 0)) return null
+  const id = c.toString(36); if (GP.has(id)) return GP.get(id)
+  const m = await gReady(); if (!m) return null
+  const t = await gFile(`b/c/${c % m.bc}.txt`, true); if (!t) return null
+  const i = (',' + t).indexOf(',' + id + '.'); if (i < 0) return null
+  const p = await gRowAt(m, parseInt(t.slice(i + id.length + 1).split(',')[0], 36))
+  if (p) GP.set(id, p)
+  return p
+}
+const gSoon = (pr, ms) => Promise.race([pr.catch(() => null), new Promise(r => setTimeout(() => r(null), ms))])
+
+/* ---- showing them ---- */
+const gFav = () => { try { return localStorage.getItem('iron-store') || '' } catch (e) { return '' } }
+const gItem = (p, st) => `<div class="frow2"><button class="fres-i" data-act="fpick" data-src="store" data-id="${esc(p.id)}"><span><b>${esc(p.n)}</b><small>${esc([st && gnorm(p.b) === gnorm(st[1]) ? '' : p.b, gServ(p)].filter(Boolean).join(' · '))}</small></span><em>${fmtK(p.v.k)}</em></button><button class="qadd" data-act="gadd" data-id="${esc(p.id)}" aria-label="Add ${esc(p.n)}">+</button></div>`
+let uMore = ''
+function storeChips() {
+  const f = gFav(), l = [...STORES].sort((a, b) => (b[0] === f) - (a[0] === f))
+  return `<p class="pg">Grocery stores</p><div class="rchips rx">${l.map(s => `<button class="rchip" data-act="gstore" data-v="${s[0]}">${esc(s[1])}</button>`).join('')}</div>`
+}
+let gQ = '', gRes = null, gT = 0, gSeq = 0
+function gKick(q) {
+  if (gQ === q) return gShow()
+  gQ = q; gRes = null; clearTimeout(gT)
+  const seq = ++gSeq
+  if (gTok(q).join('').length < 3) { gRes = []; return gShow() }
+  gShow()
+  gT = setTimeout(async () => { const r = await gSearch(q).catch(() => null); if (seq !== gSeq) return; gRes = r || []; gShow() }, 220)
+}
+function gShow() {
+  const a = $('gres1'), b = $('gres2'); if (!a || !b) return
+  const h = gRes && gRes.length ? `<p class="pg">Grocery products</p>` + gRes.map(p => gItem(p)).join('') : ''
+  // a plain food (chicken breast, egg) leads with the USDA basics; a brand leads with its products
+  const t0 = gTok(gQ)[0], first = !!(gRes && gRes.brand) && !(FOODS && t0 && searchFoods(gQ).slice(0, 3).some(f => gnorm(f.name).startsWith(gPre(t0))))
+  a.innerHTML = first ? h : ''
+  b.innerHTML = gRes === null ? '<p class="scanning" style="margin-top:14px">Checking grocery products…</p>' : first ? '' : h
+}
+let gSt = null, gData = null, gCat = -1, gMax = 60, gsQ = '', gsR = null
+async function openStore(id) {
+  const s = STORES.find(x => x[0] === id); if (!s) return
+  if (gSt !== id) { gCat = -1; gData = null }
+  gSt = id; gMax = 60; gsQ = ''; gsR = null
+  try { localStorage.setItem('iron-store', id) } catch (e) {}
+  fp = { ...(fp || {}), meal: (fp && fp.meal) || mealNow() }
+  sheet(`<div class="sh-head"><h2>${esc(s[1])}</h2><button class="mini" data-act="close">Close</button></div>
+  ${mealChips()}
+  <label class="sr" for="gq">Search ${esc(s[1])}</label>
+  <input id="gq" type="search" autocomplete="off" placeholder="Search ${fmtK(s[3])} products">
+  <div id="gbox" class="fres" aria-live="polite"><p class="scanning">Loading ${fmtK(s[3])} products…</p></div>
+  <p class="src">${s[2] ? esc(s[2]) + '. ' : ''}These are the store’s own brands. Name brands show up when you search. Nutrition comes from product labels in the USDA’s branded food database and from Open Food Facts, which anyone can edit, so check it against your package.</p>
+  <div class="row"><button class="btn ghost" data-act="fadd" data-v="${esc(fp.meal)}">Back</button></div>`)
+  if (!gData) {
+    try {
+      const d = await gStore(id); if (gSt !== id) return
+      gData = d
+    } catch (e) {
+      const b = $('gbox'); if (b && gSt === id) b.innerHTML = `<p class="muted">Couldn’t load this store. Check your connection.</p><button class="btn sm" data-act="gstore" data-v="${id}">Try again</button>`
+      return
+    }
+  }
+  storeResults()
+}
+// products in a list that match every word, best first
+function gMatch(list, toks, qs) {
+  return list.map(p => {
+    if (!p.x) p.x = gnorm(p.n + ' ' + p.b).split(' ')
+    let sc = 0
+    for (const t of toks) { const e = gPre(t); let b = 0; for (const w of p.x) { if (w === t || w === e || w === e + 's') { b = 3; break } if (w.startsWith(e)) b = 2 } if (!b) return null; sc += b }
+    return [sc * 4 - p.x.length + (p.x.join(' ').startsWith(qs) ? 6 : 0) + (p.w ? 2 : 0), p]
+  }).filter(Boolean).sort((a, b) => b[0] - a[0]).map(x => x[1])
+}
+const gStore = id => gFile(`stores/${id}.json`).then(f => f ? f.r.map(l => gRow(l, f.b, STORES.findIndex(s => s[0] === id))) : [])
+// without the full index, look through the last store used and a few big ones
+async function gFew(q, max) {
+  const ids = [...new Set([gFav(), 'costco', 'kroger', 'safeway', 'traderjoes'].filter(Boolean))], ls = await Promise.all(ids.map(id => gStore(id).catch(() => [])))
+  const res = gMatch(ls.flat(), gTok(q), gnorm(q)).slice(0, max); res.brand = false
+  return res
+}
+function storeResults() {
+  const box = $('gbox'), s = STORES.find(x => x[0] === gSt); if (!box || !s || !gData) return
+  const q = (($('gq') || {}).value || '').trim(), toks = gTok(q)
+  if (!toks.length && gCat < 0) {
+    const n = GCAT.map(() => 0); for (const p of gData) n[p.c]++
+    box.innerHTML = `<div class="gcats">${GCAT.map((c, i) => n[i] ? `<button data-act="gcat" data-v="${i}"><b>${c}</b><small>${fmtK(n[i])}</small></button>` : '').join('')}</div>`
+    return
+  }
+  let l = gCat >= 0 ? gData.filter(p => p.c === gCat) : gData
+  if (toks.length) {
+    l = gMatch(l, toks, gnorm(q))
+  }
+  if (toks.length && gsQ !== q) {
+    gsQ = q; gsR = null; clearTimeout(gT); const seq = ++gSeq
+    gT = setTimeout(async () => { const r = await gSearch(q, 24).catch(() => null); if (seq !== gSeq || gsQ !== q) return; gsR = (r || []).filter(p => p.st < 0).slice(0, 10); if (gsR.length) storeResults() }, 300)
+  }
+  box.innerHTML = `${gCat >= 0 ? `<div class="gcrumb"><b>${GCAT[gCat]}</b><button class="linkbtn" data-act="gcat" data-v="-1">All categories</button></div>` : ''}
+  ${l.length ? l.slice(0, gMax).map(p => gItem(p, s)).join('') : `<p class="muted">No ${esc(s[1])} brand product matches “${esc(q)}”${gCat >= 0 ? ' in this category' : ''}.</p>`}
+  ${l.length > gMax ? `<button class="linkbtn rdm" data-act="gmore">Show more (${fmtK(l.length - gMax)} left)</button>` : ''}
+  ${toks.length && gsR && gsR.length ? `<p class="pg">Name brands</p>${gsR.map(p => gItem(p)).join('')}` : ''}`
+}
+function gAdd(id) {
+  const p = GP.get(id); if (!p) return
+  if (!p.w) { openPortion('store', id); return }
+  instantAdd(makeDoc('store', id, p.n, p.b, gUnits(p).units[0], 1), `${p.n}, ${p.d || '1 serving'}`)
+  const b = dlg.querySelector(`.qadd[data-id="${id}"]`); if (b) { b.textContent = '✓'; b.classList.add('done') }
+}
+const gNote = p => `${p.off ? 'From Open Food Facts, which anyone can edit.' : 'From the label data in the USDA’s branded food database.'} <button type="button" class="linkbtn" data-act="gfix">Doesn’t match your package?</button>`
+// opens the numbers in the product form; the saved copy wins from then on, for scans too
+function gFix() {
+  const p = fp && GP.get(String(fp.ref)); if (!p) return
+  openProduct({ barcode: p.code.length <= 8 ? p.code.padStart(8, '0') : p.code.padStart(13, '0'), how: 'label', name: p.n, brand: p.b, serving: gServ(p), grams: p.ml ? null : p.w || 100, serv: { ...p.v } })
+}
+function gAct(a, el) {
+  const v = el.dataset.v
+  switch (a) {
+    case 'gstore': openStore(v); return true
+    case 'gcat': gCat = +v; gMax = 60; storeResults(); return true
+    case 'gmore': gMax += 120; storeResults(); return true
+    case 'gadd': gAdd(el.dataset.id); return true
+    case 'gfix': gFix(); return true
+    case 'umore': { uMore = gQ; const y = dlg.scrollTop; foodResults(); dlg.scrollTop = y; return true }
+  }
+  return false
+}
 
 
 /* ---------- accounts and sync (website) ---------- */
