@@ -7299,8 +7299,9 @@ const GCAT = ['Dairy and eggs', 'Meat and fish', 'Fruit and veg', 'Bread and bak
 const GCOL = ['k', 'p', 'c', 'f', 'sf', 'tf', 'ch', 'na', 'fib', 'sug', 'as', 'ca', 'fe', 'ka', 'vd']
 const GP = new Map(), gFiles = new Map()          // products seen so far, by barcode; files in flight or loaded
 const gnorm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’'‘`]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim()
+let gVer = ''
 function gFile(path, text) {
-  if (!gFiles.has(path)) gFiles.set(path, fetch('food/' + path).then(r => { if (r.status === 404) return null; if (!r.ok) throw new Error(path + ' ' + r.status); return text ? r.text() : r.json() }).catch(e => { gFiles.delete(path); throw e }))
+  if (!gFiles.has(path)) gFiles.set(path, fetch('food/' + path + (path.startsWith('b/') && gVer ? '?v=' + gVer : ''), path === 'b/meta.json' ? { cache: 'no-cache' } : {}).then(r => { if (r.status === 404) return null; if (!r.ok) throw new Error(path + ' ' + r.status); return text ? r.text() : r.json() }).catch(e => { gFiles.delete(path); throw e }))
   return gFiles.get(path)
 }
 // one line of data: barcode|name|brand|category|serving|size|calories and the other numbers in GCOL order
@@ -7324,7 +7325,15 @@ function gUnits(p) {
 
 /* ---- search over every product (the website carries the full index; the Claude version has the store lists) ---- */
 let gMeta = null, gQual = null
-const gReady = () => gMeta || (gMeta = Promise.all([gFile('b/meta.json'), gFile('b/q.txt', true)]).then(([m, q]) => { if (!m || !q) return null; gQual = q; return m }).catch(() => { gMeta = null; return null }))
+const gReady = () => gMeta || (gMeta = gFile('b/meta.json').then(async m => { if (!m) return null; gVer = m.v || ''; const q = await gFile('b/q.txt', true); if (!q) return null; gQual = q; return m }).catch(() => { gMeta = null; return null }))
+// the index is replaced now and then. Old and new files don't mix (a barcode could point at the wrong row), so on a mismatch drop them all and load again
+function gSame(v, m) {
+  if (v === m.v) return
+  gMeta = null; gVer = ''; for (const k of [...gFiles.keys()]) if (k.startsWith('b/')) gFiles.delete(k)
+  throw new Error('stale')
+}
+const gAgain = fn => fn().catch(e => { if (e && e.message === 'stale') return fn(); throw e })
+const gSkip = e => { if (e && e.message === 'stale') throw e; return null }
 const GSTOP = new Set('a an and as at by de for from in into of on or the to with n s no'.split(' '))
 const gTok = q => gnorm(q).replace(/^(?!.*\b(diet|cherry)\b)(.*)\bcoke\b/, '$2coca cola').split(' ').filter(t => t && !GSTOP.has(t)).map(t => t.slice(0, 14))
 const gPre = t => t.length > 4 && t.endsWith('ies') ? t.slice(0, -3) : t.length > 3 && t.endsWith('s') && !t.endsWith('ss') ? t.slice(0, -1) : t
@@ -7335,6 +7344,7 @@ function gIds(b64) {
 }
 async function gRowAt(m, i) {
   const f = await gFile('b/r/' + Math.floor(i / m.s).toString(36) + '.json'), j = i % m.s
+  if (f) gSame(f.v, m)
   return f && f.r[j] ? gRow(f.r[j], f.b, f.s ? f.s[j] : -1) : null
 }
 // edit distance where swapping two neighbouring letters counts once
@@ -7384,12 +7394,14 @@ function gFit(p, toks) {
   if (nw.some(w => GFLAV.test(w) && !st.includes(gPre(w)))) s -= 8
   return s
 }
-async function gSearch(q, max = 16, fixed) {
+const gSearch = (q, max, fixed) => gAgain(() => gSearch0(q, max, fixed))
+async function gSearch0(q, max = 16, fixed) {
   const m = await gReady(); if (!m) return gFew(q, max)
   const toks = [...new Set(gTok(q))].slice(0, 8); if (!toks.some(t => t.length > 2)) return []
   const split = new Set(m.split), n = toks.length, hit = new Map()
   const key = p => p.length < 2 ? '' : split.has(p.slice(0, 2)) && p.length > 2 ? p.slice(0, 3) : p.slice(0, 2)
   const files = await Promise.all(toks.map(t => { const k = key(gPre(t)); return k ? gFile('b/i/' + k + '.json') : null }))
+  for (const f of files) if (f) gSame(f._v, m)
   const seen = toks.map(() => 0)
   toks.forEach((t, ti) => {
     const f = files[ti], p = gPre(t), bit = 1 << ti; if (!f) return
@@ -7403,7 +7415,7 @@ async function gSearch(q, max = 16, fixed) {
   })
   if (!fixed && seen.some((c, i) => c < 500 && toks[i].length > 3)) {
     const words = await gVocab(), nt = toks.map((t, i) => seen[i] < 500 && gFixWord(t, words, Math.log2(seen[i] || 1)) || t)
-    if (nt.some((t, i) => t !== toks[i])) { const r = await gSearch(nt.join(' '), max, true); if (r.length) { r.fix = nt.join(' '); return r } }
+    if (nt.some((t, i) => t !== toks[i])) { const r = await gSearch0(nt.join(' '), max, true); if (r.length) { r.fix = nt.join(' '); return r } }
   }
   const bits = x => { let c = 0; while (x) { c += x & 1; x >>= 1 } return c }
   const pick = need => { const c = []; for (const [id, [b, ex]] of hit) if (bits(b) >= need) c.push([gQual.charCodeAt(id) - 35 + ex, id]); return c }
@@ -7411,7 +7423,7 @@ async function gSearch(q, max = 16, fixed) {
   let cand = pick(n); const all = cand.length > 0; if (!all && live) cand = pick(live); if (!cand.length && live > 2) cand = pick(live - 1)
   if (!cand.length && live === 2) { const r = seen.indexOf(Math.min(...seen.filter(c => c > 0))); cand = [...hit].filter(([, h]) => !(h[0] & (1 << r))).map(([id, h]) => [gQual.charCodeAt(id) - 35 + h[1], id]) }
   cand.sort((a, b) => b[0] - a[0] || a[1] - b[1])
-  const pool = Math.max(30, Math.min(120, max * 2)), top = cand.slice(0, pool), rows = await Promise.all(top.map(([, id]) => gRowAt(m, id).catch(() => null)))
+  const pool = Math.max(30, Math.min(120, max * 2)), top = cand.slice(0, pool), rows = await Promise.all(top.map(([, id]) => gRowAt(m, id).catch(gSkip)))
   const fav = STORES.findIndex(s => s[0] === gFav()), qs = gnorm(q)
   const has = (ws, t) => ws.some(w => w === t || gPre(w) === gPre(t))
   // when many brands put these same words in the name (greek yogurt, string cheese), a brand that happens to contain one gets no lift
@@ -7426,11 +7438,13 @@ async function gSearch(q, max = 16, fixed) {
   return res
 }
 // a scanned barcode, checked against the label data before asking Open Food Facts
-async function gByCode(code) {
+const gByCode = code => gAgain(() => gByCode0(code))
+async function gByCode0(code) {
   const c = Number(code); if (!(c > 0)) return null
   const id = c.toString(36); if (GP.has(id)) return GP.get(id)
   const m = await gReady(); if (!m) return null
   const t = await gFile(`b/c/${c % m.bc}.txt`, true); if (!t) return null
+  gSame(t.slice(1, t.indexOf(',')), m)
   const i = (',' + t).indexOf(',' + id + '.'); if (i < 0) return null
   const p = await gRowAt(m, parseInt(t.slice(i + id.length + 1).split(',')[0], 36))
   if (p) GP.set(id, p)
@@ -7643,8 +7657,12 @@ async function openWeighed(code, ask) {
   <input id="wq" type="search" autocomplete="off" placeholder="Chicken thighs">
   <div id="wres" class="fres" aria-live="polite"></div>
   <div class="row"><button class="btn ghost" data-act="gwnew">Read the label instead</button></div>`)
-  const m = await gReady(), w = m && await gFile('b/w.json').catch(() => null)
-  const ids = w && w[pre] ? w[pre].split(',').map(x => parseInt(x, 36)) : [], rows = (await Promise.all(ids.map(i => gRowAt(m, i).catch(() => null)))).filter(Boolean)
+  let w = null
+  const rows = await gAgain(async () => {
+    const m = await gReady(); w = m && await gFile('b/w.json').catch(() => null); if (!w || !w[pre]) return []
+    gSame(w._v, m)
+    return (await Promise.all(w[pre].split(',').map(x => gRowAt(m, parseInt(x, 36)).catch(gSkip)))).filter(Boolean)
+  }).catch(() => [])
   const box = $('wlist'); if (!box || gW.code !== code) return
   const fav = STORES.findIndex(s => s[0] === gFav())
   rows.sort((a, b) => (b.st >= 0 && b.st === fav) - (a.st >= 0 && a.st === fav))
